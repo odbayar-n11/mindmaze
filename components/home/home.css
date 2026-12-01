@@ -404,39 +404,44 @@ html[data-theme='dark'] .page-home .why-card::before {
   }
 }
 
-/* ---------------------------------------------------------------- Part 01: traditional script column */
-.page-home .why-mn {
-  flex: 0 0 auto;
-  height: 420px;
+/* ---------------------------------------------------------------- cover: traditional script on the right
+   (sections/Hero.tsx) "Mongolian heritage" at the top and "Smart future" at the bottom, staggered either side of a
+   thin line, all in black on the pale cream of that side of the picture */
+.page-home #top .hero-mn {
+  position: absolute;
+  z-index: 1;
+  right: clamp(32px, 5vw, 89px);
+  top: 50%;
+  translate: 0 -50%;
+  height: min(440px, 56vh);
   display: flex;
   gap: 18px;
   align-items: flex-start;
+  pointer-events: none;
 }
-.page-home .why-mn-a,
-.page-home .why-mn-b {
+.page-home #top .hero-mn-a,
+.page-home #top .hero-mn-b {
   writing-mode: vertical-lr;
   font-family: 'Noto Sans Mongolian', serif;
   line-height: 1;
-  color: var(--hm-script);
-}
-.page-home .why-mn-a {
-  font-size: 22px;
-}
-.page-home .why-mn-b {
-  align-self: flex-end;
-  font-size: 24px;
   white-space: nowrap;
+  color: #111214;
 }
-.page-home .why-mn-line {
+.page-home #top .hero-mn-a {
+  font-size: 24px;
+}
+.page-home #top .hero-mn-b {
+  align-self: flex-end;
+  font-size: 26px;
+}
+.page-home #top .hero-mn-line {
   width: 1px;
   align-self: stretch;
-  background: var(--hm-line);
+  background: #111214; /* a black hairline between the two white script lines */
 }
 @media (max-width: 760px) {
-  .page-home .why-mn {
-    height: 220px;
-    width: 100%;
-    justify-content: center;
+  .page-home #top .hero-mn {
+    display: none;
   }
 }
 
@@ -927,4 +932,306 @@ html[data-theme='dark'] .page-home .inv-btn {
 /* the Contact card: the same panel as "What we serve", without the mountains pattern */
 .page-home .contact-card::before {
   display: none;
+}
+
+/* a role label drawn over the one printed on a team poster (Team.tsx, person.tag), copying its look: a
+   cream paper slip with a strip of pink tape, the role in italic serif. Placed where the poster's own
+   label sits (posters are 4:5, like the card), sized from the card width, zooming with the photo. */
+.page-home .tm-tag-layer {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.page-home .tm-tag {
+  position: absolute;
+  left: 11.6%;
+  top: 83.1%;
+  display: flex;
+  align-items: center;
+  height: 5.6%;
+  padding: 0 2.6cqw 0 2.4cqw;
+  background: #f6efe6;
+  box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.25);
+  font: italic 400 3.4cqw/1 'Instrument Serif', Georgia, serif;
+  color: #2a2a2e;
+  white-space: nowrap;
+}
+.page-home .tm-tag::before {
+  content: '';
+  position: absolute;
+  left: -1.6cqw;
+  top: 0.3cqw;
+  width: 5cqw;
+  height: 3cqw;
+  background: rgba(196, 150, 140, 0.92);
+  transform: rotate(-16deg);
+}
+
+/* ---------------------------------------------------------------- "Puzzle Playground" poster cards (sections/Play.tsx)
+   Three paper posters between the cover and Part 01, in the style of a poster series: a title and a small mark on
+   top, three short lines, a huge black number with a blue drawing over it, a quote in the lower right and one
+   big word at the bottom. Type scales with the card (container units). */
+.page-home .play {
+  position: relative;
+  padding: clamp(88px, 9vw, 150px) max(clamp(24px, 5vw, 64px), calc((100% - 1360px) / 2)) clamp(8px, 2vw, 24px);
+  background: var(--hm-bg);
+}
+.page-home .play-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 48px;
+}
+.page-home .play-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+.page-home .play-sq {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: var(--hm-red);
+}
+.page-home .play-lead {
+  margin: 0;
+  flex: 0 1 440px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--hm-muted);
+}
+.page-home .play-cards {
+  margin-top: clamp(28px, 3vw, 44px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 28px;
+}
+.page-home .play-card {
+  --pl-ink: #111214;
+  --pl-blue: #0b56a6;
+  --pl-paper: #ffffff;
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 5 / 6; /* shorter than a 5:7 poster */
+  overflow: hidden;
+  border-radius: 18px; /* the same rounding as the approach cards */
+  display: block;
+  background: var(--pl-paper);
+  color: var(--pl-ink);
+  border: 1px solid #e3e5e8;
+  box-shadow: 0 18px 40px -24px rgba(17, 18, 20, 0.35);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  text-decoration: none;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
+}
+html[data-theme='dark'] .page-home .play-card {
+  border-color: transparent;
+}
+.page-home a.play-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 50px -22px rgba(17, 18, 20, 0.45);
+}
+.page-home a.play-card:focus-visible {
+  outline: 3px solid #e2574c;
+  outline-offset: 4px;
+}
+.page-home .play-card.is-soon {
+  cursor: default;
+}
+.page-home .pl-top {
+  position: absolute;
+  top: 5cqw;
+  left: 6cqw;
+  right: 6cqw;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4cqw;
+  z-index: 2;
+}
+.page-home .play-card h3 {
+  margin: 0;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 9.6cqw;
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: -0.02em !important;
+  text-transform: none;
+  color: var(--pl-ink) !important;
+}
+/* the MindMaze mark from the header, printed black */
+.page-home .pl-mark {
+  display: block;
+  flex: none;
+  align-self: center;
+  height: 4.6cqw;
+  width: auto;
+  filter: brightness(0);
+}
+.page-home .pl-meta {
+  position: absolute;
+  top: 18cqw;
+  left: 6cqw;
+  margin: 0;
+  z-index: 2;
+  font-size: 4.2cqw;
+  line-height: 1.15;
+}
+.page-home .pl-meta b {
+  font-weight: 500;
+  color: var(--pl-blue);
+}
+.page-home .play-card.is-soon .pl-meta b {
+  display: inline-block;
+  margin-top: 1.6cqw;
+  padding: 0.8cqw 2.4cqw;
+  background: var(--pl-blue);
+  color: #fff;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 3.6cqw;
+}
+.page-home .pl-num {
+  position: absolute;
+  left: -4cqw;
+  right: -4cqw;
+  top: 33cqw;
+  text-align: center;
+  font-size: 52cqw;
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--pl-ink);
+  z-index: 0;
+}
+.page-home .pl-art {
+  position: absolute;
+  left: 25cqw;
+  top: 32cqw;
+  width: 50cqw;
+  height: 50cqw;
+  z-index: 1;
+  fill: var(--pl-blue);
+  overflow: visible;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.page-home .pl-art .pl-stroke {
+  fill: none;
+  stroke: var(--pl-blue);
+}
+.page-home .pl-art .pl-paper {
+  fill: var(--pl-paper);
+}
+.page-home a.play-card:hover .pl-art {
+  transform: rotate(-4deg) scale(1.03);
+}
+.page-home .pl-quote {
+  position: absolute;
+  right: 6cqw;
+  bottom: 21cqw;
+  max-width: 62cqw;
+  margin: 0;
+  z-index: 2;
+  text-align: right;
+  font-size: 4.2cqw;
+  line-height: 1.15;
+}
+.page-home .pl-word {
+  position: absolute;
+  left: 6cqw;
+  right: 6cqw;
+  bottom: 4cqw;
+  margin: 0;
+  z-index: 2;
+  text-align: center;
+  font-size: 15cqw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-home .play-card,
+  .page-home .pl-art {
+    transition: none;
+  }
+  .page-home a.play-card:hover,
+  .page-home a.play-card:hover .pl-art {
+    transform: none;
+  }
+}
+
+/* coming-soon posters look switched off: flat grey paper with a dashed edge and no shadow, the number, drawing
+   and words faded to grey, and the label a quiet outlined tag instead of a blue button */
+.page-home .play-card.is-soon {
+  --pl-paper: #f3f4f6;
+  background: var(--pl-paper);
+  border: 1.5px dashed #c9ced5;
+  box-shadow: none;
+}
+html[data-theme='dark'] .page-home .play-card.is-soon {
+  --pl-paper: #1c2230;
+  --pl-ink: #8a93a6;
+  border-color: #3a4256;
+}
+.page-home .play-card.is-soon .pl-num,
+.page-home .play-card.is-soon .pl-word {
+  opacity: 0.18;
+}
+.page-home .play-card.is-soon .pl-art {
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+.page-home .play-card.is-soon .pl-top,
+.page-home .play-card.is-soon .pl-quote {
+  opacity: 0.5;
+}
+.page-home .play-card.is-soon .pl-meta {
+  color: color-mix(in srgb, var(--pl-ink) 55%, transparent);
+}
+.page-home .play-card.is-soon .pl-meta b {
+  background: transparent;
+  border: 1.5px solid currentColor;
+  color: var(--pl-ink);
+}
+
+/* the burr drawing on the live poster, larger (its view is cropped to the drawing), over a light grey number */
+.page-home .play-card .pl-art.pl-burr {
+  left: 15cqw;
+  top: 30cqw;
+  width: 70cqw;
+  height: 54cqw;
+}
+.page-home a.play-card .pl-num {
+  top: 24cqw;
+  font-size: 70cqw; /* larger too, so it still shows around the bigger drawing */
+  color: #b4b8bf;
+}
+
+/* "What we serve" card */
+/* a calmer, even layout: the text centred on the same middle line as the photos, a touch narrower so its lines end evenly, rounded photos, a fainter mountains band */
+.page-home .why-card > div:has(> h2) {
+  align-self: center;
+  max-width: 600px;
+}
+.page-home .why-card > div:has(> h2) p {
+  margin-top: 20px !important;
+  font-size: clamp(20px, 1.7vw, 24px) !important;
+  line-height: 1.55 !important;
+  text-wrap: pretty;
+}
+.page-home .why-card .vloop img {
+  border-radius: 14px;
+}
+.page-home .why-card::before {
+  opacity: 0.1;
+}
+/* the photo column fills the right side of the card, reaching its right padding, instead of stopping at 400px */
+.page-home .why-card > .vloop {
+  flex: 1 1 400px !important;
+  max-width: 600px;
+  margin-left: auto;
 }

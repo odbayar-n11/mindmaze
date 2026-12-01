@@ -1,0 +1,73 @@
+/* TRIAL, matching the homepage (easy to undo: remove the import of this file in MindMazeSite.tsx): the /puzzles
+   titles in bold Poppins, in sentence case instead of capitals, and each section's heading, eyebrow and
+   description centred on the page. Smaller text keeps Instrument Serif. Poppins has no Cyrillic, so Mongolian
+   titles fall back, letter by letter, to Montserrat. The hero keeps its left-aligned title (the burr is on its
+   right), and the contact footer keeps its two-column layout. */
+.mm.mm :is(h1, h2),
+.mm.mm :is(h1, h2) * {
+  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif !important;
+}
+.mm.mm :is(h1, h2) {
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.04 !important;
+}
+.mm :is(#moments, #games, #schools, #edu, #impact, #contact) h2 {
+  font-size: clamp(36px, 4.6vw, 72px) !important;
+}
+
+/* section heads: eyebrow, title and description stacked and centred */
+.mm.mm .head {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+}
+.mm.mm .head > div,
+.mm.mm .head .lede {
+  flex: none;
+}
+.mm.mm .head .eyebrow {
+  justify-content: center;
+  margin-inline: auto;
+}
+.mm.mm :is(.head .lede, .edu-intro) {
+  max-width: 46ch;
+  margin-inline: auto;
+  text-align: center;
+}
+.mm.mm .edu-head {
+  justify-items: center;
+  text-align: center;
+}
+
+/* Impact: the question centred above its skill tags */
+.mm.mm #impact .split {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+}
+.mm.mm #impact .skills {
+  justify-content: center;
+  max-width: 900px;
+}
+
+/* titles run on one wide line (the blue part follows on the same line instead of always breaking under it), and
+   descriptions run wider, so short headings don't leave empty space on both sides */
+.mm.mm :is(.head, .edu-head, #impact .split, .mm-footer) h2 {
+  max-width: 22ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.mm.mm :is(.head, .edu-head, #impact .split) h2 {
+  max-width: none;
+}
+.mm.mm :is(.head, .edu-head, #impact .split) h2 em {
+  display: inline;
+}
+.mm.mm :is(.head .lede, .edu-intro) {
+  max-width: 860px;
+  text-wrap: balance;
+}

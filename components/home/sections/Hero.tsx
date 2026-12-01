@@ -31,6 +31,17 @@ export default function Hero({ v }: { v: HomeVals }) {
         <span aria-hidden="true" className="hero-rule" />
         <p className="hero-lead">{t.heroLead}</p>
       </div>
+      {/* traditional Mongolian script on the right of the cover: "Mongolian heritage" and "Smart future", staggered
+          either side of a thin line (moved here from the What we serve card) */}
+      <div className="hero-mn">
+        <span lang="mn-Mong" aria-hidden="true" className="hero-mn-a">
+          ᠮᠣᠩᠭᠣᠯ ᠥᠪ ᠰᠣᠶᠣᠯ
+        </span>
+        <span aria-hidden="true" className="hero-mn-line" />
+        <span lang="mn-Mong" aria-label="Ухаалаг ирээдүй (Smart future)" className="hero-mn-b">
+          ᠤᠬᠠᠭᠠᠯᠠᠭ ᠢᠷᠡᠭᠡᠳᠦᠢ
+        </span>
+      </div>
     </section>
   );
 }

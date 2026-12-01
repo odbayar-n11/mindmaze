@@ -8,6 +8,7 @@ import { homeContent } from './content';
 import { animateEye } from './eye';
 import { CENTER, LABEL_AT, PROVINCES, projectsByProvince } from './map-data';
 import './home.css';
+import './home-poppins.css'; // trial: Poppins + centred section heads (delete this line to undo)
 
 type Props = Record<string, never>;
 type State = { lang: Lang; hoverProv: string | null };

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import HoloBurr from '@/components/hologram/HoloBurr';
 
 export const metadata: Metadata = {
-  title: 'Hologram burr',
+  title: 'Hologram Puzzle',
   description: 'Solve a six-piece burr puzzle in the air with your hands: a hologram puzzle controlled by your camera.',
 };
 

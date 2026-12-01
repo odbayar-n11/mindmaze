@@ -13,6 +13,7 @@ export default function Team({ v }: { v: HomeVals }) {
       }}
     >
       <div
+        className="sec-head"
         style={{
           padding: '0 max(clamp(24px, 5vw, 64px), calc((100% - 1360px) / 2))',
           display: 'flex',
@@ -24,28 +25,6 @@ export default function Team({ v }: { v: HomeVals }) {
       >
         <div>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: '10px' }}>
-            <span
-              style={{
-                fontFamily: "'Instrument Serif', Georgia, serif",
-                fontWeight: '700',
-                fontSize: '24px',
-                paddingBottom: '4px',
-              }}
-            >
-              {t.part}
-            </span>
-            <span
-              style={{
-                fontFamily: "'Instrument Serif', Georgia, serif",
-                fontWeight: '700',
-                fontSize: 'clamp(30px, 3.4vw, 46px)',
-                lineHeight: '1',
-                letterSpacing: '0.02em',
-                color: 'var(--hm-red)',
-              }}
-            >
-              05
-            </span>
             <h2
               style={{
                 margin: '0 0 0 clamp(14px, 2vw, 28px)',
@@ -62,7 +41,7 @@ export default function Team({ v }: { v: HomeVals }) {
             </h2>
           </div>
         </div>
-        <p style={{ margin: '0', fontSize: '18px', color: 'var(--hm-muted)' }}>{t.teamLead}</p>
+        <p className="sec-lead" style={{ margin: '0', fontSize: '18px', color: 'var(--hm-muted)' }}>{t.teamLead}</p>
       </div>
       <div style={{ marginTop: '56px' }}>
         <h3
@@ -143,6 +122,12 @@ export default function Team({ v }: { v: HomeVals }) {
                         objectPosition: 'center 30%',
                       }}
                     />
+                  ) : null}
+                  {m.tag ? (
+                    // a paper label over the one printed on the poster, for a role that changed later (home.css .tm-tag)
+                    <div className="zoom tm-tag-layer" aria-hidden="true">
+                      <span className="tm-tag">{m.tag}</span>
+                    </div>
                   ) : null}
                   {m.noPhoto ? (
                     <div

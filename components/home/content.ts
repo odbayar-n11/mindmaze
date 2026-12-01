@@ -1,6 +1,7 @@
 import { pick, type Lang } from '@/lib/lang';
 
-type Person = { ini: string; name: string; role: string; img?: string; poster?: boolean };
+/** tag: a role label drawn over the poster's own printed label (when the role changed after the poster was made) */
+type Person = { ini: string; name: string; role: string; img?: string; poster?: boolean; tag?: string };
 type Photo = { img: string; w: string; alt: string };
 
 const flag = (on: boolean) => (on ? 'true' : 'false') as 'true' | 'false';
@@ -10,11 +11,14 @@ export function homeContent(lang: Lang) {
   const L = pick(lang);
 
   const t = {
-    part: L('Part.', 'Хэсэг'),
     heroPlace: L('Mongolia', 'Монгол'),
     heroLead: L('MindMaze is a cultural anchor promoting Mongolian cultural heritage and cognitive exercises with traditional puzzle games.', 'MindMaze бол уламжлалт оньсон тоглоомоор дамжуулан Монголын соёлын өв болон оюун ухааны дасгалыг түгээн дэлгэрүүлдэг соёлын тулгуур юм.'),
     learnMore: L('Learn more', 'Дэлгэрэнгүй'),
-    whyEyebrow: L('WHAT WE SERVE', 'БИДНИЙ ҮЙЛЧИЛДЭГ ЗҮЙЛ'),
+    playNow: L('Play now', 'Тоглох'),
+    comingSoon: L('Coming soon', 'Тун удахгүй'),
+    playTitle: L('Puzzle Playground', 'Оньсогын талбай'),
+    playLead: L('Try MindMaze puzzles right here on your screen: some to play now, more on the way.', 'MindMaze-ийн оньсогыг яг энд, дэлгэцэн дээрээ туршаарай: заримыг нь одоо тоглож болно, бусад нь удахгүй.'),
+    whyEyebrow: L('What we serve', 'Бидний үйлчилдэг зүйл'),
     whyA: L('MindMaze was founded to ignite curiosity, sharpen focus, and restore the joy of ', 'MindMaze нь хүүхдийн сониуч занг сэрээж, анхаарлыг нь хурцалж, '),
     whyHi: L('hands-on play', 'гараараа тоглох баяр баясгаланг'),
     whyB: L('. We bring educational value to young minds through cultural games that are slowly being forgotten.', ' сэргээх зорилгоор байгуулагдсан. Бид мартагдаж буй соёлын тоглоомуудаар дамжуулан бяцхан хүүхдүүдэд боловсролын үнэ цэнийг хүргэдэг.'),
@@ -124,6 +128,12 @@ export function homeContent(lang: Lang) {
     { puz: true, code: false, bg: 'linear-gradient(135deg, #4F0808 0%, #7E0E0E 55%, #A81A15 100%)', glow: 'radial-gradient(55% 75% at 88% 18%, rgba(255,150,120,0.30) 0%, rgba(255,150,120,0) 70%)', fg: '#FFFFFF', sub: 'rgba(255,255,255,0.80)', link: '#F5B9A8', more: '/puzzles', title: L('Traditional puzzle lessons', 'Уламжлалт оньсогын хичээл'), text: L('Hands-on sessions with interlocking wood, string-and-ring puzzles and puzzle locks. Students slow down, test ideas and finish what they start.', 'Модон түгжээ, утас цагирагтай оньсого, оньсон цоожоор гар ажиллагаатай хичээл. Сурагчид тайван бодож, санаагаа туршиж, эхэлснээ дуусгаж сурдаг.') },
     { puz: false, code: true, bg: 'linear-gradient(135deg, #0D1A2B 0%, #15304A 58%, #1F4566 100%)', glow: 'radial-gradient(55% 75% at 88% 18%, rgba(132,178,226,0.30) 0%, rgba(132,178,226,0) 70%)', fg: '#FFFFFF', sub: 'rgba(255,255,255,0.74)', link: '#8FB4D8', more: '/coding', title: L('Coding classes', 'Кодлолын хичээл'), text: L('For kids who already live online, we turn screen time into making time: break a problem down, try, debug, repeat.', 'Онлайн орчинд өсөж буй хүүхдүүдэд дэлгэцийн цагийг бүтээх цаг болгоно: асуудлыг задлах, туршиж үзэх, алдаагаа засах, давтах.') }
   ];
+  // poster cards between the cover and Part 01 (sections/Play.tsx): play pages, one live and two still to come
+  const playCards = [
+    { n: '01', art: 'burr', href: '/puzzles/hologram', title: L('Hologram Puzzle', 'Голограм оньсого'), word: L('hologram', 'голограм'), quote: L('“Pull a wooden burr apart in the air, with nothing but your hands.”', '“Модон оньсогыг агаарт, зөвхөн гараараа задлаарай.”') },
+    { n: '02', art: 'riddle', href: '', title: L('Riddles', 'Оньсого таавар'), word: L('riddles', 'таавар'), quote: L('“Every good riddle hides its answer in plain sight.”', '“Сайн таавар хариултаа нүдэн дээр нуудаг.”') },
+    { n: '03', art: 'code', href: '', title: L('Code Puzzles', 'Кодын оньсого'), word: L('codes', 'код'), quote: L('“Crack the code, and the lock opens by itself.”', '“Кодыг тайлбал цоож өөрөө нээгдэнэ.”') },
+  ];
   // the three steps of how MindMaze came to be (Part 02)
   const storyBeats = [
     { sq: 'var(--hm-navy)', title: L('The spark', 'Эхлэл'), text: L('Many of us grew up untangling string puzzles and wooden locks at our grandparents’ homes. Years later, we realised how much patience and logic they had quietly taught us.', 'Бидний ихэнх нь өвөө эмээгийндээ утсан оньсого, модон түгжээ тайлж өссөн. Олон жилийн дараа тэд бидэнд хичнээн их тэвчээр, логикийг чимээгүйхэн зааж өгснийг ойлгосон.') },
@@ -147,7 +157,7 @@ export function homeContent(lang: Lang) {
     { ini: 'АӨ', name: L('Anujin Ulziidelger', 'Анужин Өлзийдэлгэр'), role: L('Founder & President, Teacher', 'Үүсгэн байгуулагч, Ерөнхийлөгч, Багш'), img: '/media/anujin-teacher.jpg', poster: true },
     { ini: 'ЭГ', name: L('Erkhem Ganzorig', 'Эрхэм Ганзориг'), role: L('Chief Technology Officer, Teacher', 'Технологийн захирал, Багш'), img: '/media/erkhem-teacher.jpg', poster: true },
     { ini: 'МЧ', name: L('Michid-Erdene Chadraabal', 'Мичид-Эрдэнэ Чадраабал'), role: L('Teacher', 'Багш'), img: '/media/michid-erdene-teacher.jpg', poster: true },
-    { ini: 'ОН', name: L('Odbayar Nyambayar', 'Одбаяр Нямбаяр'), role: L('Website Developer, Teacher', 'Вэб хөгжүүлэгч, Багш'), img: '/media/odbayar-teacher.jpg', poster: true }
+    { ini: 'НО', name: L('Nomu-luun Olonbayar', 'Номуулун Олонбаяр'), role: L('Teacher', 'Багш'), img: '/media/nomuluun-olonbayar.jpg', poster: true }
   ] as Person[]
   ).map(person);
   const members = (
@@ -155,7 +165,7 @@ export function homeContent(lang: Lang) {
     { ini: 'ДУ', name: L('Dulguun Uuganbaatar', 'Дөлгөөн Ууганбаатар'), role: L('UW Chapter Leader, Teacher', 'Вашингтоны их сургуулийн салбарын ахлагч, Багш'), img: '/media/dulguun-teacher.jpg', poster: true },
     { ini: 'МБ', name: L('Munkhdalai Batbayar', 'Мөнхдалай Батбаяр'), role: L('School Administrator, Teacher', 'Сургуулийн администратор, Багш'), img: '/media/munkhdalai-teacher.jpg', poster: true },
     { ini: 'УГ', name: L('Undram Ganzorig', 'Ундрам Ганзориг'), role: L('School Administrator, Teacher', 'Сургуулийн администратор, Багш'), img: '/media/undram-teacher.jpg', poster: true },
-    { ini: 'НО', name: L('Nomu-luun Olonbayar', 'Номуулун Олонбаяр'), role: L('Teacher', 'Багш'), img: '/media/nomuluun-olonbayar.jpg', poster: true }
+    { ini: 'ОН', name: L('Odbayar Nyambayar', 'Одбаяр Нямбаяр'), role: L('Website Developer, Teacher', 'Вэб хөгжүүлэгч, Багш'), tag: L('Website Developer, Teacher', 'Вэб хөгжүүлэгч, Багш'), img: '/media/odbayar-teacher.jpg', poster: true }
   ] as Person[]
   ).map(person);
   // Sliding rows repeat the people until each half is wider than a big screen; repeats are hidden from screen readers.
@@ -166,5 +176,5 @@ export function homeContent(lang: Lang) {
   };
   const membersLoop = loopOf(leads.concat(members)); // one row: lead members first, then the team
 
-  return { t, nav, vPhotos, stats, programs, success, progCards, storyBeats, involve, membersLoop };
+  return { t, nav, vPhotos, stats, programs, success, progCards, playCards, storyBeats, involve, membersLoop };
 }

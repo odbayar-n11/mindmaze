@@ -1,5 +1,6 @@
 import type { HomeVals } from './HomePage';
 import Hero from './sections/Hero';
+import Play from './sections/Play';
 import About from './sections/About';
 import Story from './sections/Story';
 import Approach from './sections/Approach';
@@ -27,6 +28,7 @@ export default function HomeView({ v }: { v: HomeVals }) {
         <div aria-hidden="true" className="orn" />
         {/* everything below the hero sits inset from the page edges */}
         <div className="home-body">
+          <Play v={v} />
           <About v={v} />
           <Story v={v} />
           <Approach v={v} />

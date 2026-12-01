@@ -12,6 +12,7 @@ import Edu from './Edu';
 import Impact from './Impact';
 import Footer from './Footer';
 import './mindmaze.css';
+import './mindmaze-poppins.css'; // trial: Poppins titles + centred section heads, like the homepage (delete to undo)
 
 // one typeface for headings and text, as on the homepage: Instrument Serif, exposed as --body
 // (mindmaze.css points --display at it too). It has no Cyrillic, so the Mongolian text falls back
@@ -43,8 +44,8 @@ export default function MindMazeSite() {
               <div className="horse-fade" />
             </div>
             <MomentsStrip />
-            <Games />
             <Schools />
+            <Games />
             <Edu />
             <Impact />
           </div>

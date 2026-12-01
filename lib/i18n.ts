@@ -10,6 +10,7 @@ export type Lang = 'en' | 'mn';
 const EN = {
   // nav
   nav_puzzles: 'puzzles',
+  nav_schools: 'schools',
   nav_why: 'games',
   nav_edu: 'edu',
   nav_impact: 'impact',
@@ -23,7 +24,7 @@ const EN = {
   hint: 'Scroll to assemble · drag to turn',
 
   // games
-  e3: '02 — Mongolian puzzles',
+  e3: '03 — Mongolian puzzles',
   g_a: 'Games our',
   g_b: 'ancestors played.',
   g_l: 'Carved from wood and bone, Mongolian puzzles lock, interlock and untangle — tests of logic, patience and dexterity.',
@@ -43,7 +44,7 @@ const EN = {
   g5s: 'Interlocking burr',
 
   // schools
-  e4: '03 — Schools',
+  e4: '02 — Schools',
   h4a: 'Curriculum adopted',
   h4b: 'in 3 schools.',
   sc0: '21st Secondary School of Ulaanbaatar',
@@ -140,6 +141,7 @@ export type Dict = Record<TKey, string>;
 const MN: Dict = {
   // nav
   nav_puzzles: 'Оньсого',
+  nav_schools: 'Сургууль',
   nav_why: 'Тоглоом',
   nav_edu: 'Сургалт',
   nav_impact: 'Үр нөлөө',
@@ -153,7 +155,7 @@ const MN: Dict = {
   hint: 'Гүйлгээд угсар · чирээд эргүүл',
 
   // games
-  e3: '02 — Монгол оньсон тоглоом',
+  e3: '03 — Монгол оньсон тоглоом',
   g_a: 'Өвөг дээдсийн',
   g_b: 'өв тоглоом.',
   g_l: 'Мод, ясаар урласан монгол оньсон тоглоомыг угсарч, задалж, ээдрээг нь тайлдаг. Эдгээр нь сэтгэн бодох чадвар, тэвчээр, гарын ур дүйг сорьдог.',
@@ -173,7 +175,7 @@ const MN: Dict = {
   g5s: 'Олон модоор угсардаг оньс',
 
   // schools
-  e4: '03 — Сургуулиуд',
+  e4: '02 — Сургуулиуд',
   h4a: 'Хөтөлбөр маань',
   h4b: '3 сургуульд хэрэгжиж байна.',
   sc0: 'Улаанбаатар хотын 21-р сургууль',

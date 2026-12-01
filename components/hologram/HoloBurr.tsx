@@ -315,8 +315,8 @@ export default function HoloBurr() {
             </div>
           )}
           <ThemeToggle />
-          <Link href="/puzzles" className="holo-back">
-            ← {t('Puzzles', 'Оньсого')}
+          <Link href="/#play" className="holo-back">
+            ← {t('Home', 'Нүүр')}
           </Link>
         </div>
       </header>

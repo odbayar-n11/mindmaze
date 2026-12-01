@@ -15,43 +15,10 @@ export default function About({ v }: { v: HomeVals }) {
     >
       {/* Part 01 sits in a card (home.css, .why-card) */}
       <div className="why-card" style={{ display: 'flex', flexWrap: 'wrap', gap: '40px 48px', alignItems: 'center' }}>
-        <div className="why-mn">
-          <span lang="mn-Mong" aria-hidden="true" className="why-mn-a">
-            ᠮᠣᠩᠭᠣᠯ ᠥᠪ ᠰᠣᠶᠣᠯ
-          </span>
-          <span aria-hidden="true" className="why-mn-line" />
-          <span lang="mn-Mong" aria-label="Ухаалаг ирээдүй (Smart future)" className="why-mn-b">
-            ᠤᠬᠠᠭᠠᠯᠠᠭ ᠢᠷᠡᠭᠡᠳᠦᠢ
-          </span>
-        </div>
         <div style={{ flex: '1 1 380px', minWidth: '0' }}>
-          <div style={{ display: 'flex', alignItems: 'flex-end', gap: '10px' }}>
-            <span
-              style={{
-                fontFamily: "'Instrument Serif', Georgia, serif",
-                fontWeight: '700',
-                fontSize: '24px',
-                paddingBottom: '4px',
-              }}
-            >
-              {t.part}
-            </span>
-            <span
-              style={{
-                fontFamily: "'Instrument Serif', Georgia, serif",
-                fontWeight: '700',
-                fontSize: 'clamp(30px, 3.4vw, 46px)',
-                lineHeight: '1',
-                letterSpacing: '0.02em',
-                color: 'var(--hm-red)',
-              }}
-            >
-              01
-            </span>
-          </div>
           <h2
             style={{
-              margin: '28px 0 0',
+              margin: '0',
               fontFamily: "'Instrument Serif', Georgia, serif",
               fontWeight: '400',
               fontSize: 'clamp(34px, 4vw, 56px)',

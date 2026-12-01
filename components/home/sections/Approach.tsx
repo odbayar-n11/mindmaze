@@ -1,13 +1,13 @@
 import type { HomeVals } from '../HomePage';
 import { PartLabel } from './PartLabel';
 
-/** Part 03 · Our approach: lead text and two gradient cards (each one a link to its page) with art in the bottom-right corner. */
+/** Part 03 · Our approach: lead text and two gradient cards (each one a link to its page) with art in the bottom-right corner */
 export default function Approach({ v }: { v: HomeVals }) {
   const { progCards, t } = v;
   return (
     <section id="our-programs" className="approach">
       <div className="approach-head">
-        <PartLabel n="03" part={t.part} title={`${t.progA} ${t.progB}`} />
+        <PartLabel title={`${t.progA} ${t.progB}`} />
         <p className="approach-lead">{t.progLead}</p>
       </div>
       <div className="pcards">

@@ -7,6 +7,7 @@ import { useLang } from "./LanguageProvider";
 
 const LINKS: { id: string; key: TKey }[] = [
   { id: "puzzles", key: "nav_puzzles" },
+  { id: "schools", key: "nav_schools" },
   { id: "games", key: "nav_why" },
   { id: "edu", key: "nav_edu" },
   { id: "impact", key: "nav_impact" },

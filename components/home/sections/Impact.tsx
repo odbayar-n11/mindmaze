@@ -29,6 +29,7 @@ export default function Impact({ v }: { v: HomeVals }) {
       }}
     >
       <div
+        className="sec-head"
         style={{
           padding: '0 max(clamp(24px, 5vw, 64px), calc((100% - 1360px) / 2))',
           display: 'flex',
@@ -40,28 +41,6 @@ export default function Impact({ v }: { v: HomeVals }) {
       >
         <div>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: '10px' }}>
-            <span
-              style={{
-                fontFamily: "'Instrument Serif', Georgia, serif",
-                fontWeight: '700',
-                fontSize: '24px',
-                paddingBottom: '4px',
-              }}
-            >
-              {t.part}
-            </span>
-            <span
-              style={{
-                fontFamily: "'Instrument Serif', Georgia, serif",
-                fontWeight: '700',
-                fontSize: 'clamp(30px, 3.4vw, 46px)',
-                lineHeight: '1',
-                letterSpacing: '0.02em',
-                color: 'var(--hm-red)',
-              }}
-            >
-              04
-            </span>
             <h2
               style={{
                 margin: '0 0 0 clamp(14px, 2vw, 28px)',
@@ -78,6 +57,9 @@ export default function Impact({ v }: { v: HomeVals }) {
             </h2>
           </div>
         </div>
+        <p className="sec-lead" style={{ margin: '0', fontSize: '19px', lineHeight: '1.6', color: 'var(--hm-muted)' }}>
+          {t.programsLead}
+        </p>
       </div>
       {/* full screen width: pulled out past the page inset on both sides */}
       <div
@@ -211,32 +193,6 @@ export default function Impact({ v }: { v: HomeVals }) {
           id="programs"
           style={{ display: 'flex', flexWrap: 'wrap', gap: '32px 72px', alignItems: 'flex-start' }}
         >
-          <div style={{ flex: '1 1 320px', minWidth: '0' }}>
-            <span
-              aria-hidden="true"
-              style={{ display: 'block', width: '92px', height: '18px', backgroundColor: 'var(--hm-navy)' }}
-            />
-            <div
-              style={{
-                marginTop: '24px',
-                fontFamily: "'Instrument Serif', Georgia, serif",
-                fontSize: '26px',
-              }}
-            >
-              {t.programsEyebrow}
-            </div>
-            <p
-              style={{
-                margin: '12px 0 0',
-                fontSize: '19px',
-                lineHeight: '1.6',
-                color: 'var(--hm-muted)',
-                maxWidth: '360px',
-              }}
-            >
-              {t.programsLead}
-            </p>
-          </div>
           <div style={{ flex: '2 1 560px', minWidth: '0', display: 'flex', flexDirection: 'column' }}>
             {programs?.map((item, i) => (
               <div

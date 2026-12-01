@@ -12,6 +12,7 @@ export default function Involved({ v }: { v: HomeVals }) {
       }}
     >
       <div
+        className="sec-head"
         style={{
           display: 'flex',
           flexWrap: 'wrap',
@@ -21,32 +22,8 @@ export default function Involved({ v }: { v: HomeVals }) {
         }}
       >
         <div style={{ minWidth: '0' }}>
-          <div style={{ display: 'flex', alignItems: 'flex-end', gap: '10px' }}>
-            <span
-              style={{
-                fontFamily: "'Instrument Serif', Georgia, serif",
-                fontWeight: '700',
-                fontSize: '24px',
-                paddingBottom: '4px',
-              }}
-            >
-              {t.part}
-            </span>
-            <span
-              style={{
-                fontFamily: "'Instrument Serif', Georgia, serif",
-                fontWeight: '700',
-                fontSize: 'clamp(30px, 3.4vw, 46px)',
-                lineHeight: '1',
-                letterSpacing: '0.02em',
-                color: 'var(--hm-red)',
-              }}
-            >
-              06
-            </span>
-          </div>
           <div
-            style={{ marginTop: '28px', fontFamily: "'Instrument Serif', Georgia, serif", fontSize: '26px' }}
+            style={{ marginTop: '0', fontFamily: "'Instrument Serif', Georgia, serif", fontSize: '26px' }}
           >
             {t.involvedEyebrow}
           </div>
@@ -65,7 +42,7 @@ export default function Involved({ v }: { v: HomeVals }) {
             {t.involvedA} {t.involvedB}
           </h2>
         </div>
-        <p style={{ margin: '0', flex: '0 1 440px', fontSize: '19px', lineHeight: '1.65', color: 'var(--hm-muted)' }}>
+        <p className="sec-lead" style={{ margin: '0', flex: '0 1 440px', fontSize: '19px', lineHeight: '1.65', color: 'var(--hm-muted)' }}>
           {t.involvedLead}
         </p>
       </div>

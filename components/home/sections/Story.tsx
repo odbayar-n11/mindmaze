@@ -7,7 +7,7 @@ export default function Story({ v }: { v: HomeVals }) {
   return (
     <section id="story" className="story">
       <div className="story-head">
-        <PartLabel n="02" part={t.part} title={t.storyTitle} />
+        <PartLabel title={t.storyTitle} />
         <p className="story-lead">{t.storyLead}</p>
       </div>
       <div className="story-row">
