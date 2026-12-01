@@ -1,0 +1,31 @@
+/* Navbar links (SiteHeader.tsx; the /puzzles header has the same in mindmaze.css): a short coral line
+   grows under a link on hover, and stays under the link of the section you are scrolling through. */
+.site-header .navlink {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.site-header .navlink::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 18px;
+  height: 2px;
+  margin-left: -9px;
+  border-radius: 2px;
+  background: #e2574c;
+  opacity: 0;
+  transform: scaleX(0.3);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.site-header .navlink:hover::after,
+.site-header .navlink:focus-visible::after,
+.site-header .navlink.is-active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .navlink::after {
+    transition: none;
+  }
+}

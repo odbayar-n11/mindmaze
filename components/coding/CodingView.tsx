@@ -8,11 +8,12 @@ import Projects from './sections/Projects';
 import Questions from './sections/Questions';
 import Apply from './sections/Apply';
 import Footer from './sections/Footer';
+import { fontVars, headFont } from './fonts';
 
 /** Markup of the "Coding 2" design. Each section lives in ./sections. */
 export default function CodingView({ v }: { v: CodingVals }) {
   return (
-    <div className="page-coding">
+    <div className={`page-coding ${fontVars}`} style={{ ['--head-font' as string]: headFont }}>
       <Hero v={v} />
       <WhyCoding v={v} />
       <WhatWeTeach v={v} />

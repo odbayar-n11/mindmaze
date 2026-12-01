@@ -37,6 +37,7 @@ export function homeContent(lang: Lang) {
     involvedEyebrow: L('Get involved', 'Нэгдээрэй'),
     involvedA: L('Bring MindMaze', 'MindMaze-г'),
     involvedB: L('to you', 'танд хүргэе'),
+    involvedWhere: L('Across Mongolia', 'Монгол даяар'),
     involvedLead: L('We work with schools across Mongolia, student volunteers and organisations who care about how children learn.', 'Бид Монгол даяарх сургууль, сайн дурын оюутнууд болон хүүхдийн суралцахуйд анхаардаг байгууллагуудтай хамтран ажилладаг.'),
     contactTitle: L('Contact', 'Холбоо барих'),
     contactLead: L('Have a question, want to bring MindMaze to your school, or support our work? Write to us — we would love to hear from you.', 'Асуулт байна уу? MindMaze-г сургуульдаа авчрах эсвэл бидний ажлыг дэмжихийг хүсвэл бидэнд бичээрэй.'),
@@ -146,7 +147,7 @@ export function homeContent(lang: Lang) {
     { ini: 'АӨ', name: L('Anujin Ulziidelger', 'Анужин Өлзийдэлгэр'), role: L('Founder & President, Teacher', 'Үүсгэн байгуулагч, Ерөнхийлөгч, Багш'), img: '/media/anujin-teacher.jpg', poster: true },
     { ini: 'ЭГ', name: L('Erkhem Ganzorig', 'Эрхэм Ганзориг'), role: L('Chief Technology Officer, Teacher', 'Технологийн захирал, Багш'), img: '/media/erkhem-teacher.jpg', poster: true },
     { ini: 'МЧ', name: L('Michid-Erdene Chadraabal', 'Мичид-Эрдэнэ Чадраабал'), role: L('Teacher', 'Багш'), img: '/media/michid-erdene-teacher.jpg', poster: true },
-    { ini: 'ОН', name: L('Odbayar Nyambayar', 'Одбаяр Нямбаяр'), role: L('Teacher', 'Багш'), img: '/media/odbayar-teacher.jpg', poster: true }
+    { ini: 'ОН', name: L('Odbayar Nyambayar', 'Одбаяр Нямбаяр'), role: L('Website Developer, Teacher', 'Вэб хөгжүүлэгч, Багш'), img: '/media/odbayar-teacher.jpg', poster: true }
   ] as Person[]
   ).map(person);
   const members = (

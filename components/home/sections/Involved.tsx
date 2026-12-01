@@ -78,65 +78,22 @@ export default function Involved({ v }: { v: HomeVals }) {
         }}
       >
         {involve?.map((g, i) => (
-          <article
-            key={i}
-            style={{
-              background: 'var(--hm-card)',
-              padding: '0 32px 34px',
-              display: 'flex',
-              flexDirection: 'column',
-            }}
-          >
-            <span
-              aria-hidden="true"
-              style={{ display: 'block', width: '96px', height: '18px', background: g.sq }}
-            />
-            <h3
-              style={{
-                margin: '32px 0 0',
-                fontFamily: "'Instrument Serif', Georgia, serif",
-                fontWeight: '400',
-                fontSize: '26px',
-                letterSpacing: '0.02em',
-                textTransform: 'uppercase',
-              }}
-            >
-              {g.title}
-            </h3>
-            <p style={{ margin: '14px 0 0', fontSize: '19px', lineHeight: '1.6', color: 'var(--hm-muted)' }}>
-              {g.text}
+          <article key={i} className="inv-card">
+            <p className="inv-name">
+              <b>{g.title}</b>
+              <small>{t.involvedEyebrow}</small>
             </p>
-            <ul
-              style={{
-                margin: '18px 0 0',
-                paddingLeft: '18px',
-                fontSize: '18px',
-                lineHeight: '1.9',
-                color: 'var(--hm-muted)',
-              }}
-            >
-              {g.points?.map((pt, j) => <li key={j}>{pt}</li>)}
-            </ul>
-            <div style={{ flex: '1', minHeight: '24px' }} />
-            <a
-              href="#contact"
-              style={{
-                alignSelf: 'flex-start',
-                display: 'inline-flex',
-                alignItems: 'center',
-                minHeight: '48px',
-                background: 'var(--hm-ink)',
-                color: 'var(--hm-bg)',
-                textDecoration: 'none',
-                fontWeight: '600',
-                fontSize: '14px',
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                padding: '0 22px',
-              }}
-            >
-              {g.cta}
-            </a>
+            <h3 className="inv-title">{g.text}</h3>
+            <ul className="inv-tags">{g.points?.map((pt, j) => <li key={j}>{pt}</li>)}</ul>
+            <div className="inv-foot">
+              <div className="inv-where">
+                <b>MindMaze</b>
+                <small>{t.involvedWhere}</small>
+              </div>
+              <a href="#contact" className="inv-btn">
+                {g.cta}
+              </a>
+            </div>
           </article>
         ))}
       </div>

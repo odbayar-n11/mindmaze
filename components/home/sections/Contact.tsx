@@ -11,7 +11,8 @@ export default function Contact({ v }: { v: HomeVals }) {
         padding: 'clamp(64px, 7vw, 112px) max(clamp(24px, 5vw, 64px), calc((100% - 1360px) / 2))',
       }}
     >
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '48px 64px' }}>
+      {/* in a card like "What we serve" (.why-card in home.css) */}
+      <div className="why-card contact-card" style={{ display: 'flex', flexWrap: 'wrap', gap: '48px 64px' }}>
         <div style={{ flex: '1 1 380px', minWidth: '0', display: 'flex', gap: '32px' }}>
           <div
             aria-hidden="true"

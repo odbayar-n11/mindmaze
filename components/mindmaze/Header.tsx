@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { TKey } from "@/lib/i18n";
 import ThemeToggle from "../navigation/ThemeToggle";
 import { useLang } from "./LanguageProvider";
@@ -12,11 +12,27 @@ const LINKS: { id: string; key: TKey }[] = [
   { id: "impact", key: "nav_impact" },
 ];
 
-/** Sticky header: logo, section nav that follows the page, EN/MN toggle, Contact, scroll progress. */
+/** Fixed header (like the homepage's): logo, section nav that follows the page, EN/MN toggle, Contact, scroll progress. */
 export default function Header() {
   const { lang, setLang, t } = useLang();
   const [active, setActive] = useState("puzzles");
   const progress = useRef<HTMLDivElement>(null);
+  const header = useRef<HTMLElement>(null);
+
+  // the header is fixed, so the page needs its height (it wraps to two rows on phones) to start below it
+  useLayoutEffect(() => {
+    const el = header.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const update = () => root.style.setProperty("--mm-header-h", `${el.getBoundingClientRect().height}px`);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--mm-header-h");
+    };
+  }, []);
 
   // highlight the link of the section crossing the middle of the screen
   useEffect(() => {
@@ -55,7 +71,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="mm-header">
+    <header className="mm-header" ref={header}>
       <div className="progress" ref={progress} />
       <nav className="wrap nav" aria-label="Main">
         <div className="nav-start">

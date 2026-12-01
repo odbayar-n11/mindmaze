@@ -1,8 +1,10 @@
 'use client';
 
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import PinnedHeader from './PinnedHeader';
 import ThemeToggle from './ThemeToggle';
+// kept out of app/globals.css: its last block is an unclosed media query, so rules added there don't apply
+import './navlinks.css';
 
 type Link = { href: string; label: string };
 
@@ -15,6 +17,45 @@ const SPACINGS = [
   { ls: 0.1, gap: 20 },
   { ls: 0.06, gap: 16 },
 ];
+
+/**
+ * Which section of the page you are in: the last linked section whose top has passed a line a third of
+ * the way down the screen (the last one once you reach the bottom). Returns that link's href.
+ */
+function useActiveSection(links: Link[]) {
+  const [active, setActive] = useState<string | null>(null);
+  const hrefs = links.map((l) => l.href).join('|');
+  useEffect(() => {
+    const targets = hrefs
+      .split('|')
+      .filter((h) => h.startsWith('#') && h.length > 1)
+      .map((h) => ({ href: h, el: document.getElementById(h.slice(1)) }))
+      .filter((t): t is { href: string; el: HTMLElement } => !!t.el);
+    if (!targets.length) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.33;
+      let current = targets[0].href;
+      for (const t of targets) if (t.el.getBoundingClientRect().top <= line) current = t.href;
+      const de = document.documentElement;
+      if (window.scrollY + window.innerHeight >= de.scrollHeight - 4) current = targets[targets.length - 1].href;
+      setActive((a) => (a === current ? a : current));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [hrefs]);
+  return active;
+}
 
 /**
  * Keeps the links on one row at any width, zoom or language, so the bar never changes shape.
@@ -107,6 +148,7 @@ export default function SiteHeader({
   const startRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   useFitLinks(navRef, startRef, endRef, links);
+  const active = useActiveSection(links);
   const on = { background: '#F3EFE6', color: '#0B1528' };
   const off = { background: 'transparent', color: '#F3EFE6' };
   const langBtn = {
@@ -160,7 +202,8 @@ export default function SiteHeader({
         {links.map((item) => (
           <a
             key={item.href}
-            className="navlink"
+            className={item.href === active ? 'navlink is-active' : 'navlink'}
+            aria-current={item.href === active ? 'location' : undefined}
             href={item.href}
             style={{ padding: '12px 0', color: '#F3EFE6', textDecoration: 'none', whiteSpace: 'nowrap' }}
           >

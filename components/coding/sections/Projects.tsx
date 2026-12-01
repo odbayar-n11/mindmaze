@@ -34,9 +34,6 @@ export default function Projects({ v }: { v: CodingVals }) {
             {t.pT2}
           </h2>
           <p>{t.shapedLead}</p>
-          <a href="#reel" className="proj-btn">
-            {t.seeProjects}
-          </a>
         </div>
         <figure id="reel" className="proj-reel">
           <FilmReel projects={v.projects} viewLabel={t.viewP} alt={t.stripAlt} padX="0" />

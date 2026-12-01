@@ -38,7 +38,9 @@ export default function ScrollReveal() {
         const cs = getComputedStyle(el);
         if (cs.position === 'absolute' || cs.position === 'fixed' || cs.display === 'none' || cs.display === 'inline') return;
         if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.tagName === 'svg') return;
-        if (el.closest('header, nav, [aria-hidden="true"]')) return;
+        // data-no-reveal: blocks with their own motion (e.g. the sliding photo strip on /puzzles, far wider
+        // than the screen, so it could never reach the visibility threshold) opt out
+        if (el.closest('header, nav, [aria-hidden="true"], [data-no-reveal]')) return;
         const r = el.getBoundingClientRect();
         if (r.height < 20 || r.top < vh * 0.9) return; // already visible: leave it
         el.dataset.srIdx = String(i);

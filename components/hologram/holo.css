@@ -1,0 +1,445 @@
+/* /puzzles/hologram (HoloBurr.tsx), in the same look as the other MindMaze pages: the /puzzles
+   palette (white or navy, following the site's light/dark setting), Instrument Serif for text,
+   Helvetica Neue Bold capitals for titles with the second line in blue, square buttons and cards,
+   and the square-icon eyebrow. The camera picture fills the screen when it is on. Scoped under .holo. */
+.holo {
+  --bg: #ffffff;
+  --bg-2: #f6f3ec;
+  --line: #ddd5c4;
+  --ink: #0e1a3a;
+  --ink-2: #4a5470;
+  --blue: #0b56a6;
+  --coral: #e2574c;
+  --panel: rgba(255, 255, 255, 0.86);
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --title: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip; /* never scrolls inside, even when a focused button sits near an edge */
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 19px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color-scheme: light;
+}
+html[data-theme='dark'] .holo {
+  --bg: #0d1324;
+  --bg-2: #141c33;
+  --line: #26304a;
+  --ink: #eef1f8;
+  --ink-2: #a7b0c6;
+  --blue: #5aa2f0;
+  --panel: rgba(13, 19, 36, 0.86);
+  color-scheme: dark;
+}
+.holo-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* a mirror, so moving your right hand moves the one on the right */
+  filter: grayscale(0.6) contrast(0.95) brightness(1.05);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+html[data-theme='dark'] .holo-video {
+  filter: grayscale(0.6) brightness(0.6);
+}
+.holo[data-mode='camera'] .holo-video {
+  opacity: 1;
+}
+/* a faint floor grid in the page's line colour, shown without the camera */
+.holo-grid {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -10%;
+  height: 60%;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(500px) rotateX(62deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+  transition: opacity 0.6s ease;
+}
+.holo[data-mode='camera'] .holo-grid {
+  opacity: 0;
+}
+.holo-gl,
+.holo-hands {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.holo-gl {
+  cursor: grab;
+  filter: drop-shadow(0 18px 24px rgba(14, 26, 58, 0.25)); /* the wooden bars cast a soft shadow */
+}
+.holo-gl:active {
+  cursor: grabbing;
+}
+.holo-hands {
+  pointer-events: none;
+}
+/* the camera picture gets a soft wash of the page colour at the edges */
+.holo-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, color-mix(in srgb, var(--bg) 70%, transparent) 100%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.holo[data-mode='camera'] .holo-scan {
+  opacity: 1;
+}
+
+/* the eyebrow: a small square and spaced capitals, as on /puzzles */
+.holo-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.holo-eyebrow i {
+  width: 13px;
+  height: 13px;
+  border: 2px solid currentColor;
+  flex: none;
+}
+.holo h1 {
+  margin: 0;
+  font-family: var(--title);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+}
+.holo h1 em {
+  font-style: normal;
+  color: var(--blue);
+}
+
+/* top bar */
+.holo-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: max(20px, env(safe-area-inset-top)) clamp(16px, 4vw, 64px) 0;
+  pointer-events: none;
+}
+.holo-top > * {
+  pointer-events: auto;
+}
+.holo-title {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.holo-title h1 {
+  font-size: clamp(26px, 2.6vw, 38px);
+}
+.holo-side {
+  margin-left: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.holo-back,
+.holo .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--ink);
+}
+.holo-back {
+  padding: 0 18px;
+  font: 600 13px/1 var(--serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.holo .theme-toggle {
+  width: 44px;
+  padding: 0;
+  cursor: pointer;
+}
+.holo-back:hover,
+.holo .theme-toggle:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.holo-stats {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 26px;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.holo-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.holo-stats small {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.holo-stats b {
+  font: 700 24px/1 var(--title);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.holo-stats .holo-bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 3px;
+  margin-top: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.holo-bar i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  transition: width 0.4s ease;
+}
+
+/* bottom: the hint and the buttons */
+.holo-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px max(24px, env(safe-area-inset-bottom));
+  pointer-events: none;
+  text-align: center;
+}
+.holo-bottom p {
+  margin: 0;
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.holo-bottom p.solved {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.holo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+/* buttons: square, 15px spaced capitals, blue (or outlined), as on /puzzles */
+.holo button:not(.theme-toggle) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--ink);
+  font: 600 15px/1 var(--serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+.holo button:not(.theme-toggle):hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--blue);
+}
+.holo button.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.holo button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.holo button:focus-visible,
+.holo-back:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* "Solved" appearing once, in the title type */
+.holo-solved {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  translate: -50% 0;
+  font: 700 clamp(40px, 7vw, 98px) / 1 var(--title);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--blue);
+  pointer-events: none;
+  animation: holo-solved 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes holo-solved {
+  from { opacity: 0; translate: -50% 26px; }
+  to { opacity: 1; translate: -50% 0; }
+}
+
+/* the start screen */
+.holo-intro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+}
+.holo-card {
+  width: min(600px, 100%);
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  box-shadow: 0 24px 60px -30px rgba(14, 26, 58, 0.35);
+}
+.holo-card .holo-eyebrow {
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.holo-card h1 {
+  margin-bottom: 18px;
+  font-size: clamp(32px, 4vw, 52px);
+}
+.holo-card p {
+  margin: 0 0 18px;
+  font-size: clamp(18px, 1.5vw, 20px);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.holo-howto {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 18px;
+  color: var(--ink-2);
+}
+.holo-howto b {
+  display: inline-block;
+  min-width: 150px;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.holo-card .holo-actions {
+  justify-content: flex-start;
+}
+.holo-error {
+  padding: 10px 14px;
+  border: 1px solid var(--coral);
+  color: var(--coral) !important;
+}
+.holo-card .holo-note {
+  margin: 18px 0 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+@media (max-width: 640px) {
+  .holo-top {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .holo-title .holo-eyebrow {
+    display: none;
+  }
+  .holo-side {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .holo-stats {
+    padding: 8px 12px;
+  }
+  .holo-stats b {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo-solved {
+    animation: none;
+  }
+}
+
+/* the level picker, styled like the buttons */
+.holo-level select {
+  min-height: 48px;
+  padding: 0 40px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--panel)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a8199' stroke-width='1.6'/%3E%3C/svg%3E")
+    no-repeat right 16px center;
+  color: var(--ink);
+  font: 400 17px/1 var(--serif);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.holo-level select:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+.holo-best {
+  font: 400 15px var(--serif);
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.holo .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.holo-stats {
+  grid-template-columns: repeat(3, auto);
+}

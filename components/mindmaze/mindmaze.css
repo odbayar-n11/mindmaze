@@ -13,14 +13,9 @@
   --ink-2: #a7b0c6;
   --blue: #5aa2f0;
   --amber: #f0a447;
-  --wood-1: #fbf5ec;
-  --wood-2: #efe2cf;
-  --wood-3: #e5d3bb;
-  --wood-ink: #2a1a0c;
-  --wood-ink-2: #7a6650;
-  --shadow: rgba(0, 0, 0, 0.6);
-  /* --display and --body come from next/font (DM Serif Display, Instrument Serif) */
-  --nav-h: 74px;
+  /* --body comes from next/font (Instrument Serif); headings use the same face, as on the homepage */
+  --display: var(--body);
+  --nav-h: 66px; /* same bar height as the homepage and /coding header */
   color-scheme: dark;
   color: var(--ink);
   font-family: var(--body), Georgia, 'Times New Roman', serif;
@@ -83,36 +78,33 @@ body:has(.mm)::before {
   }
 }
 
-/* Mongolian key pattern (meander), fixed behind everything, softened in the middle */
+/* waves (public/img/hero-waves.jpg), fixed behind the first part (the later sections cover it with
+   the bird painting). The picture is navy waves on white: in light mode the white disappears into the
+   white page (multiply); in dark mode it is inverted to light waves on black and the black drops out
+   (screen), leaving light-blue waves on navy. Softened in the middle so the text and puzzle stay clear. */
 .mm .khee {
   position: fixed;
   inset: 0;
   z-index: -2;
   overflow: hidden;
   pointer-events: none;
+  mix-blend-mode: screen;
 }
 .mm .khee::before {
   content: '';
   position: absolute;
-  inset: -60%;
-  background: var(--pattern);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Cpath%20d%3D%27M0%203H45V45H9V15H33V33H21V24%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273.2%27%20stroke-linecap%3D%27square%27/%3E%3Cpath%20d%3D%27M48%203H45%27%20stroke%3D%27black%27%20stroke-width%3D%273.2%27/%3E%3C/svg%3E")
-    0 0/56px 56px repeat;
-  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Cpath%20d%3D%27M0%203H45V45H9V15H33V33H21V24%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273.2%27%20stroke-linecap%3D%27square%27/%3E%3Cpath%20d%3D%27M48%203H45%27%20stroke%3D%27black%27%20stroke-width%3D%273.2%27/%3E%3C/svg%3E")
-    0 0/56px 56px repeat;
-  transform: rotate(45deg);
-  filter: blur(0.4px);
-}
-.mm .khee::after {
-  content: '';
-  position: absolute;
   inset: 0;
-  background: radial-gradient(
-    70% 60% at 50% 50%,
-    var(--bg) 30%,
-    color-mix(in srgb, var(--bg) 55%, transparent) 72%,
-    transparent 100%
-  );
+  background: url('/img/hero-waves.jpg') center bottom / 100% auto no-repeat;
+  filter: invert(1) hue-rotate(180deg) brightness(0.75);
+  opacity: 0.3; /* a soft texture, like the key pattern it replaces */
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 45%, rgba(0, 0, 0, 0.35) 30%, #000 85%);
+  mask-image: radial-gradient(70% 60% at 50% 45%, rgba(0, 0, 0, 0.35) 30%, #000 85%);
+}
+html[data-theme='light'] .mm .khee {
+  mix-blend-mode: multiply;
+}
+html[data-theme='light'] .mm .khee::before {
+  filter: none;
 }
 
 /* 3D stage */
@@ -153,13 +145,18 @@ body:has(.mm)::before {
   width: 72%;
   height: 72%;
   object-fit: contain;
-  filter: drop-shadow(0 30px 40px var(--shadow));
 }
 
-/* header */
+/* header: fixed like the homepage's (PinnedHeader), so it never moves, not even when the page
+   bounces past its top; the page starts below it (--mm-header-h is measured by Header.tsx) */
+.mm {
+  padding-top: calc(var(--mm-header-h, calc(var(--nav-h) + 1px)) + env(safe-area-inset-top, 0px));
+}
 .mm .mm-header {
-  position: sticky;
+  position: fixed;
   top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
   z-index: 30;
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(10px);
@@ -370,6 +367,9 @@ body:has(.mm)::before {
   display: flex;
   align-items: center;
   overflow: hidden;
+  /* sits the text and the puzzle a little above the middle (half of this: ~6vh higher) */
+  padding-bottom: 12vh;
+  padding-bottom: 12dvh;
 }
 .mm .sticky .wrap {
   width: 100%;
@@ -421,6 +421,7 @@ body:has(.mm)::before {
   .mm .sticky {
     align-items: flex-start;
     padding-top: 12px;
+    padding-bottom: 0;
   }
   .mm .sticky .wrap {
     grid-template-columns: minmax(0, 1fr);
@@ -462,7 +463,7 @@ body:has(.mm)::before {
    the bottom of Impact: nothing of it shows behind the hero, the header or the footer.
    mndmz-navy.png is served as-is (lossless PNG, no filter or transform); a dark navy shade sits
    on top of it (.horse-bg::after).
-   Not background-attachment: fixed. z-index -2 like the key pattern (.khee), drawn after it. */
+   Not background-attachment: fixed. z-index -2 like the hero waves (.khee), drawn after them. */
 .mm .horse-zone {
   position: relative;
 }
@@ -570,98 +571,141 @@ body:has(.mm)::before {
   line-height: 0.9;
 }
 
-/* games: warm wood cards */
+/* games: poster cards (Games.tsx). A tall flat-colour card (--c, with --ink for the text that reads
+   on it): the name in big bold capitals and the description under it, the puzzle large in the
+   middle, and at the foot the MindMaze logo (icon + "MIND MAZE" lettering, as in the header) and a line icon for
+   the puzzle type. Three across in two rows (one column on phones), each card 1.5 : 1. On desktop
+   the grid may be wider than the text column (up to the header's 1360px). */
 .mm .games {
+  --gap: clamp(12px, 1.4vw, 20px);
+  --gw: min(1360px, calc(100vw - 2 * clamp(24px, 5vw, 64px)));
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 3vw, 36px);
+  gap: var(--gap);
+  width: var(--gw);
+  margin-left: calc(50% - var(--gw) / 2);
 }
-@media (max-width: 960px) {
+@media (max-width: 1099px) {
   .mm .games {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: auto;
+    margin-left: 0;
   }
 }
-@media (max-width: 560px) {
+@media (max-width: 639px) {
   .mm .games {
     grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
 }
-.mm .game {
+/* three across, two rows, each card half again as wide as it is tall (1.5 : 1) */
+.mm.mm .poster {
   position: relative;
-  background: radial-gradient(120% 90% at 70% 40%, var(--wood-1) 0%, var(--wood-2) 60%, var(--wood-3) 100%);
-  border-radius: 18px;
-  padding: 22px 22px 0;
+  aspect-ratio: 1.5;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 20px 40px -24px rgba(0, 0, 0, 0.8);
+  padding: 5% 5.5% 4.5%;
+  border-radius: 10px;
+  background: var(--c);
+  color: var(--ink);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 14px 30px -20px rgba(0, 0, 0, 0.45); /* hairline edge keeps the white card visible on white */
   transition: transform 0.3s ease;
 }
-.mm .game:hover {
+.mm.mm .poster:hover {
   transform: translateY(-4px);
 }
-.mm .game-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
+.mm.mm .poster h3 {
+  margin: 0;
+  font: 700 clamp(17px, 1.55vw, 26px)/0.95 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-shadow: none;
+  overflow-wrap: anywhere;
 }
-.mm .game h3 {
-  font-size: 26px;
-  line-height: 1.1;
-  color: var(--wood-ink);
-  margin-bottom: 2px;
+.mm .poster-tag {
+  margin: 5px 0 0;
+  font-size: clamp(10px, 0.8vw, 13px);
+  font-weight: 700;
+  line-height: 1.2;
 }
-.mm .game-top span:not(.tag) {
-  color: var(--wood-ink-2);
-  font-size: 17px;
-}
-.mm .tag {
-  font: 400 14px/1 var(--body);
-  padding: 6px 11px;
-  border-radius: 99px;
-  white-space: nowrap;
-  background: #f8eee2;
-  color: #9a5414;
-}
-.mm .tag.dis {
-  background: #e6f1e6;
-  color: #25653c;
-}
-.mm .game figure {
-  margin: auto 0 0;
-  height: 230px;
+/* the puzzle, large: no padding, the area runs down beside the logo row (logo and icon sit in the
+   corners), and the photo is drawn 8% bigger than its box */
+.mm .poster-art {
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 6px 30px;
-  position: relative;
+  margin: 5% 12% -6%;
+  pointer-events: none;
 }
-.mm .game figure::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 16px;
-  width: 62%;
-  height: 28px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(58, 36, 12, 0.5), rgba(58, 36, 12, 0.18) 55%, transparent);
-  filter: blur(2px);
-}
-.mm .game img {
-  position: relative;
-  z-index: 1;
+.mm .poster-art img {
+  max-width: 100%;
   max-height: 100%;
   width: auto;
   height: auto;
-  max-width: 84%;
   object-fit: contain;
-  filter: drop-shadow(0 6px 6px rgba(60, 38, 12, 0.22));
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.3));
+  transform: scale(1.08);
+  translate: 0 var(--lift, -8px); /* raised a little (Games.tsx sets --lift: 0 for Uran beriin gogtsoo) */
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.mm .game:hover img {
-  transform: translateY(-6px) rotate(-3deg) scale(1.04);
+.mm .poster:hover .poster-art img {
+  transform: translateY(-4px) rotate(-3deg) scale(1.14);
+}
+.mm .poster-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mm .poster-brand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+/* the header's logo images, tinted to the card's text colour */
+.mm .poster-brand i {
+  display: block;
+  background: currentColor;
+}
+.mm .poster-logo-icon {
+  height: clamp(11px, 1vw, 16px);
+  aspect-ratio: 400 / 296;
+  -webkit-mask: url('/media/2a247f25ddc10df30a8d898e98a8509a.png') center / contain no-repeat;
+  mask: url('/media/2a247f25ddc10df30a8d898e98a8509a.png') center / contain no-repeat;
+}
+.mm .poster-logo-word {
+  height: clamp(13px, 1.22vw, 19px);
+  aspect-ratio: 40 / 33;
+  -webkit-mask: url('/media/e909eea4bc807598c43bcab5e40cfb0b.png') center / contain no-repeat;
+  mask: url('/media/e909eea4bc807598c43bcab5e40cfb0b.png') center / contain no-repeat;
+}
+.mm .poster-type {
+  display: flex;
+}
+.mm .poster-icon {
+  width: clamp(18px, 1.6vw, 24px);
+  height: auto;
+}
+.mm .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .mm.mm .poster h3 {
+    font-size: 24px;
+  }
+  .mm .poster-tag {
+    font-size: 12px;
+  }
 }
 
 /* schools */
@@ -757,79 +801,100 @@ body:has(.mm)::before {
   }
 }
 
-/* "Moments from the classroom": focus slider. Geometry measured from the reference at 1280×720:
-   centre card S = 83% of the 16:9 stage height, side cards S/2 level with its top or bottom edge,
-   gap 11.4% of S, radius 40px at 1280 (6.7% of S, so side cards get half). Card positions are set
-   per frame from MomentsReel.tsx as translate3d(x·S, y·S) scale(s). */
-.mm .focus-stage {
-  --S: calc(100cqw * 9 / 16 * 0.83);
+/* classroom photos between the hero and Games (MomentsStrip.tsx): colour portrait photos on the
+   inside of a curved wall. The component places each photo along the arc in 3D (evenly spaced, so the
+   ones at the edges come closer and look larger) and drifts it to the left; the arrows on each side
+   slide it quickly. */
+.mm .strip {
+  --card-h: clamp(160px, 15vw, 290px); /* every photo the same height, each at its own width */
+  --gap: clamp(12px, 1.4vw, 22px);
   position: relative;
-  container-type: inline-size;
-  aspect-ratio: 16 / 9;
+  z-index: 2;
   overflow: hidden;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-  border-radius: 6px;
+  overflow: clip; /* clip, not hidden: a hidden box can still be scrolled sideways (e.g. by focusing an arrow) */
+  padding-block: clamp(40px, 6vw, 96px);
 }
-.mm .focus-stage:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 4px;
+.mm .strip-stage {
+  position: relative;
+  margin-top: clamp(-90px, -5vw, -36px);
+  padding-block: clamp(60px, 7vw, 120px); /* room for the enlarged edge photos */
 }
-.mm .focus-track {
+.mm .strip-track {
+  --gap: inherit;
+  position: relative;
+  height: var(--card-h);
   margin: 0;
   padding: 0;
   list-style: none;
-  transition: opacity var(--fade, 0.16s) ease-in-out;
+  transform-style: preserve-3d;
 }
-.mm .focus-stage.is-fading .focus-track {
-  opacity: 0;
+.mm .strip-card {
+  /* a group for one photo's strips; the strips themselves are placed in 3D (MomentsStrip.tsx) */
+  --w: calc(var(--card-h) * var(--r));
+  --sw: calc(var(--w) / 14); /* SLICES in MomentsStrip.tsx */
+  transform-style: preserve-3d;
 }
-.mm .focus-card {
+.mm .strip-card i {
   position: absolute;
-  top: calc(50% - var(--S) / 2);
-  left: calc(50% - var(--S) / 2);
-  width: var(--S);
-  height: var(--S);
-  border-radius: calc(var(--S) * 40 / 596);
-  overflow: hidden;
-  background: var(--card);
-  transform-origin: 50% 50%;
-  will-change: transform;
+  top: 0;
+  left: 50%;
+  width: calc(var(--sw) + 1px); /* 1px overlap so no seams show between strips */
+  height: var(--card-h);
+  margin-left: calc(var(--sw) / -2);
+  background-color: transparent;
+  background-image: var(--src);
+  background-repeat: no-repeat;
+  background-size: var(--w) var(--card-h);
+  background-position: calc(var(--sw) * var(--k) * -1) 0;
   backface-visibility: hidden;
+  will-change: transform;
 }
-.mm .focus-card:not(.is-centre) {
+/* arrows on each side of the wall */
+.mm .strip-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 3.6vw, 56px);
+  height: clamp(44px, 3.6vw, 56px);
+  margin-top: calc(clamp(44px, 3.6vw, 56px) / -2);
+  padding: 0;
+  border: 0;
+  border-radius: 50% !important;
+  background: #1a2d5e;
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5);
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
-.mm .focus-card img {
-  object-fit: cover;
-  pointer-events: none;
+.mm .strip-nav.prev {
+  left: clamp(16px, 3vw, 48px);
 }
-/* full screen: the slider breaks out of .wrap to the full viewport width, and on tablet/desktop
-   the stage is one screen tall (below the nav), so the centre photo is as big as the screen allows */
-.mm .focus {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+.mm .strip-nav.next {
+  right: clamp(16px, 3vw, 48px);
 }
-@media (min-width: 640px) {
-  .mm .focus-stage {
-    --stage-h: calc(100vh - var(--nav-h));
-    aspect-ratio: auto;
-    height: var(--stage-h);
-    border-radius: 0;
-    --S: min(calc(var(--stage-h) * 0.86), 64vw);
-  }
-  @supports (height: 100svh) {
-    .mm .focus-stage {
-      --stage-h: calc(100svh - var(--nav-h));
-    }
-  }
+.mm .strip-nav:hover {
+  background: #e2574c;
+  transform: scale(1.06);
+}
+.mm .strip-nav:focus-visible {
+  outline: 3px solid #e2574c;
+  outline-offset: 3px;
+}
+.mm .strip-nav svg {
+  width: 45%;
+  height: 45%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 @media (max-width: 639px) {
-  .mm .focus-stage {
-    --S: calc(100cqw * 0.78);
-    aspect-ratio: 4 / 5;
-    border-radius: 0;
+  .mm .strip {
+    --card-h: 46vw;
+    --gap: 10px;
   }
 }
 
@@ -1074,7 +1139,7 @@ body:has(.mm)::before {
   }
 }
 
-/* header in the hero style (same as the homepage and /coding): solid navy, Jost caps, small icon + lettering logo */
+/* header in the hero style (same as the homepage and /coding): solid navy, serif caps, small icon + lettering logo */
 .mm .mm-header {
   --ink: #f3efe6;
   background: #0b1528;
@@ -1085,7 +1150,7 @@ body:has(.mm)::before {
 }
 .mm .mm-header .nav.wrap {
   max-width: none;
-  padding: 16px max(clamp(24px, 5vw, 64px), calc((100% - 1360px) / 2)) 12px;
+  padding: 10px max(clamp(24px, 5vw, 64px), calc((100% - 1360px) / 2)); /* as SiteHeader */
   gap: 16px 32px;
   min-height: 0;
 }
@@ -1145,13 +1210,13 @@ body:has(.mm)::before {
 .mm .mm-header .btn.sm {
   background: #e2574c;
   border-color: #e2574c;
-  font: 600 13px/1 'Jost', 'Futura', sans-serif;
-  letter-spacing: 0.12em;
+  font: 600 12px/1 var(--body), 'Instrument Serif', Georgia, serif;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 @media (max-width: 860px) {
   .mm .mm-header .nav.wrap {
-    padding: 16px 20px 12px;
+    padding: 10px clamp(24px, 5vw, 64px);
   }
 }
 
@@ -1221,11 +1286,14 @@ body:has(.mm)::before {
   }
 }
 
-/* menu font: Jost (sans) like the homepage and /coding, forced so the page's serif never leaks into the header */
+/* menu font, as the homepage and /coding render it (SiteHeader): Instrument Serif for the links and
+   Contact; the EN/MN switch keeps Jost (it has the Cyrillic МН) */
 .mm .mm-header,
 .mm .mm-header .links a,
-.mm .mm-header .lang button,
 .mm .mm-header .btn {
+  font-family: var(--body), 'Instrument Serif', Georgia, serif !important;
+}
+.mm .mm-header .lang button {
   font-family: 'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif !important;
 }
 
@@ -1253,7 +1321,6 @@ html[data-theme='light'] .mm {
   --ink-2: #4a5470;
   --blue: #0b56a6;
   --amber: #d9861f;
-  --shadow: rgba(40, 28, 10, 0.3);
   color-scheme: light;
 }
 html[data-theme='light'] body:has(.mm),
@@ -1287,19 +1354,21 @@ html[data-theme='light'] .mm .mm-header .lang button[aria-pressed='true'] {
   background: #0b1528;
   color: #fff;
 }
-/* the painting: zurag.jpeg redrawn as a navy pencil sketch on white (public/img/bg-birds-sketch.webp,
-   3x upscaled, line art only). The page is white, so no shade is laid over it. */
+/* light mode only: a sepia ink-wash of rolling steppe dunes on pale paper (public/img/bg-steppe-dunes.webp),
+   behind sections 02-06, panned top to bottom like the dark painting, so the empty sky comes first and
+   the dunes arrive towards Impact. Shown as is (no blur, no re-encoding) to keep it sharp; raise
+   --steppe-veil to fade it. Dark mode keeps the bird painting. */
 html[data-theme='light'] .mm .horse-bg {
-  background-image: url('/img/bg-birds-sketch.webp');
-  background-color: #fff;
+  background-image: url('/img/bg-steppe-dunes.webp');
+  background-color: #f8f7f4;
 }
 html[data-theme='light'] .mm .horse-bg::after {
-  background: none;
+  background: color-mix(in srgb, #fff var(--steppe-veil, 0%), transparent);
 }
 
 /* every card (game tables, school photos and list, Edu panels, skill pills) is one flat navy,
    #1a2d5e, with soft white text; inner tiles are a shade deeper */
-html[data-theme='light'] .mm :is(.game, .school, .next-schools li, .edu-body > div, .skills span) {
+html[data-theme='light'] .mm :is(.school, .next-schools li, .edu-body > div, .skills span) {
   --card: #1a2d5e;
   --bg: #1a2d5e;
   --line: rgba(255, 255, 255, 0.18);
@@ -1307,14 +1376,12 @@ html[data-theme='light'] .mm :is(.game, .school, .next-schools li, .edu-body > d
   --ink-2: #c3cde3;
   --blue: #9dbbea;
   --amber: #f2b968;
-  --wood-ink: #eef1f8;
-  --wood-ink-2: #c3cde3;
   background: #1a2d5e;
   color: var(--ink);
   text-shadow: none;
 }
 /* no glow or see-through patch behind text inside a card */
-html[data-theme='light'] .mm :is(.game, .school, .next-schools li, .edu-body > div, .skills span) * {
+html[data-theme='light'] .mm :is(.school, .next-schools li, .edu-body > div, .skills span) * {
   text-shadow: none !important;
 }
 html[data-theme='light'] .mm .edu-body > div :is(.edu-note, .lede) {
@@ -1325,23 +1392,11 @@ html[data-theme='light'] .mm .edu-body > div .stats div {
   background: #13234d;
   --bg: #13234d;
 }
-html[data-theme='light'] .mm .game {
-  box-shadow: 0 20px 40px -24px rgba(10, 25, 60, 0.6);
-}
-html[data-theme='light'] .mm .game .tag {
-  background: rgba(255, 255, 255, 0.14);
-  color: #f6cf98;
-}
-html[data-theme='light'] .mm .game .tag.dis {
-  background: rgba(255, 255, 255, 0.14);
-  color: #aee3c3;
-}
 
-/* "one page" sections: on a desktop screen, Moments (title + photos) and Edu (title, intro, At a glance,
+/* "one page" sections: on a desktop screen, Schools and Edu (title, intro, At a glance,
    Impact) each fit exactly one screen below the nav, so nothing needs scrolling to be seen together */
 @media (min-width: 861px) and (min-height: 620px) {
   .mm #schools.band,
-  .mm #moments.band,
   .mm #edu.band {
     --screen: calc(100vh - var(--nav-h));
     min-height: var(--screen);
@@ -1352,7 +1407,6 @@ html[data-theme='light'] .mm .game .tag.dis {
   }
   @supports (height: 100svh) {
     .mm #schools.band,
-    .mm #moments.band,
     .mm #edu.band {
       --screen: calc(100svh - var(--nav-h));
     }
@@ -1370,7 +1424,9 @@ html[data-theme='light'] .mm .game .tag.dis {
   }
   .mm #schools .school img {
     aspect-ratio: auto;
-    height: clamp(110px, 25vh, 280px);
+    width: 100%;
+    height: clamp(100px, 21vh, 240px);
+    object-fit: cover;
   }
   .mm #schools .school figcaption {
     font-size: clamp(15px, 2.3vh, 19px);
@@ -1386,32 +1442,6 @@ html[data-theme='light'] .mm .game .tag.dis {
   .mm #schools .next-schools li {
     padding: clamp(8px, 1.6vh, 14px) 16px;
     font-size: clamp(15px, 2.3vh, 19px);
-  }
-  /* Moments: compact heading, photos take the rest of the screen */
-  .mm #moments .head {
-    margin-bottom: 8px;
-    padding-top: 18px;
-    gap: 8px 48px;
-    flex-wrap: nowrap;
-    align-items: flex-end;
-  }
-  .mm #moments .head > div {
-    flex: 1 1 auto;
-  }
-  .mm #moments .head .lede {
-    flex: 0 1 440px;
-    font-size: clamp(17px, 2.5vh, 22px);
-    line-height: 1.3;
-    margin: 0;
-  }
-  .mm #moments h2 {
-    font-size: clamp(46px, 8.4vh, 92px);
-    margin: 0;
-  }
-  .mm #moments .focus-stage {
-    --stage-h: calc(var(--screen) - clamp(215px, 33vh, 300px));
-    height: var(--stage-h);
-    --S: min(calc(var(--stage-h) * 0.86), 64vw);
   }
   /* Edu: smaller figure and tighter cards */
   .mm #edu.band > .wrap {
@@ -1462,5 +1492,519 @@ html[data-theme='light'] .mm .game .tag.dis {
   }
   .mm .stats span {
     font-size: clamp(14px, 1.9vh, 16px);
+  }
+}
+
+/* ---------------------------------------------------------------- homepage type and shapes
+   Same typography and shapes as the homepage (components/home): Instrument Serif in capitals for
+   every heading at the homepage's sizes (hero 98px, section titles 56px, card titles 22px) with its
+   light positive tracking, its looser body line spacing, square 15px caps buttons, and square
+   corners on cards, photos and pills. ".mm.mm" and the id lists only lift these above the older
+   per-section rules; the header keeps its own sizes (SiteHeader). */
+.mm.mm :is(h1, h2, h3) {
+  font-family: var(--body), 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+/* page titles (the hero heading and every section title) in Helvetica Neue Bold, like the puzzle
+   card names, with the same tight tracking; Arial Bold where Helvetica isn't installed */
+.mm.mm :is(h1, h2) {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+}
+.mm.mm .hero h1 {
+  font-size: clamp(46px, 6.8vw, 98px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.mm :is(#moments, #games, #schools, #edu, #impact, #contact) h2 {
+  font-size: clamp(36px, 3.9vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.mm.mm main h3 {
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+.mm.mm :is(.lede, .edu-intro) {
+  line-height: 1.65;
+}
+.mm.mm .lede {
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+.mm.mm .edu-note {
+  line-height: 1.6;
+}
+.mm.mm .btn {
+  font: 600 15px/1 var(--body), 'Instrument Serif', Georgia, serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.mm.mm main *,
+.mm.mm .mm-footer *,
+.mm.mm .btn {
+  border-radius: 0;
+}
+
+/* "Games our ancestors played" on one screen (desktop): the section is exactly one screen tall below
+   the nav, like Schools and Edu; the heading and the six cards (one row from 1100px) share it.
+   Phones keep the normal scrolling layout. */
+@media (min-width: 861px) and (min-height: 620px) {
+  .mm #games.band {
+    --screen: calc(100vh - var(--nav-h));
+    min-height: var(--screen);
+    padding-block: clamp(14px, 2.6vh, 32px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  @supports (height: 100svh) {
+    .mm #games.band {
+      --screen: calc(100svh - var(--nav-h));
+    }
+  }
+  /* the section is a flex column, where an auto-margin .wrap would shrink to its content; keep it full width */
+  .mm #games.band > .wrap {
+    width: 100%;
+  }
+  .mm #games .head {
+    margin-bottom: clamp(12px, 2.2vh, 28px);
+  }
+  .mm #games h2 {
+    margin: 0;
+  }
+  /* both rows of cards fit under the heading: the grid is as wide as that height allows
+     (3 cards × 1.5 × half the room left), centred, never wider than the header */
+  .mm #games .games {
+    --gw: min(1360px, calc(100vw - 2 * clamp(24px, 5vw, 64px)), calc((var(--screen) - 290px) * 2.25 + 2 * var(--gap)));
+  }
+}
+
+/* ---------------------------------------------------------------- school cards
+   The three school cards (Schools.tsx) hang from a wire like cards pegged on a line: a sagging wire
+   across the top, a string and clip on each card, each tilted a little and hanging at its own height,
+   swaying gently on hover. Black cards with white text, a
+   small meta row, the photo inset with rounded corners, then the school's name and place in
+   Instrument Serif. Photo height is left to the rules above (so the one-screen section still fits).
+   "html .mm.mm" lifts these over the light-mode card rules and the square-corner rule. */
+html .mm.mm .schools {
+  --wire-c: color-mix(in srgb, var(--ink) 45%, transparent);
+  position: relative;
+  align-items: start;
+  padding-top: 64px;
+}
+html .mm.mm .schools-wire {
+  position: absolute;
+  top: 0;
+  left: -2%;
+  width: 104%;
+  height: 30px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--wire-c);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+html .mm.mm figure.school {
+  position: relative;
+  overflow: visible;
+  margin-top: var(--drop, 0px);
+  padding: 10px 10px 0;
+  background: #26272b; /* a soft grey-black */
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 22px 34px -22px rgba(0, 0, 0, 0.5);
+  text-shadow: none;
+  rotate: var(--tilt, 0deg);
+  transform-origin: 50% calc(-1 * (64px + var(--drop, 0px) - var(--wire, 12px)));
+}
+/* the string up to the wire, and the clip that holds the card */
+html .mm.mm figure.school::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 1.5px;
+  height: calc(64px + var(--drop, 0px) - var(--wire, 12px));
+  margin-left: -0.75px;
+  background: var(--wire-c);
+}
+html .mm.mm .school-clip {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 14px;
+  height: 18px;
+  margin-left: -7px;
+  border-radius: 4px 4px 3px 3px;
+  background: linear-gradient(#d9dbe1, #9ea3ae);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+html .mm.mm .school-clip::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border: 1.5px solid #9ea3ae;
+  border-radius: 50%;
+}
+html .mm.mm .school-meta {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 4px 8px;
+  font: 400 10px/1 var(--body), 'Instrument Serif', Georgia, serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+html .mm.mm .school img {
+  display: block;
+  border-radius: 8px;
+  transform: none;
+}
+html .mm.mm .school figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: clamp(10px, 1.6vh, 16px) 6px clamp(12px, 1.8vh, 18px);
+  font-family: var(--body), 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  color: #fff;
+  background: transparent;
+  text-shadow: none;
+}
+html .mm.mm .school figcaption strong {
+  font-weight: 400;
+  font-size: clamp(18px, 2.6vh, 24px);
+  line-height: 1.1;
+}
+html .mm.mm .school figcaption span {
+  font-size: clamp(13px, 1.8vh, 15px);
+  color: rgba(255, 255, 255, 0.72);
+}
+/* a gentle sway on hover, from the wire */
+@keyframes mm-sway {
+  0%, 100% { rotate: var(--tilt, 0deg); }
+  30% { rotate: calc(var(--tilt, 0deg) + 2.5deg); }
+  65% { rotate: calc(var(--tilt, 0deg) - 1.8deg); }
+}
+html .mm.mm figure.school:hover {
+  animation: mm-sway 1.4s ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  html .mm.mm figure.school:hover {
+    animation: none;
+  }
+}
+/* one column (phones, small tablets): no wire, the cards stand straight */
+@media (max-width: 860px) {
+  html .mm.mm .schools {
+    padding-top: 0;
+  }
+  html .mm.mm :is(.schools-wire, .school-clip),
+  html .mm.mm figure.school::before {
+    display: none;
+  }
+  html .mm.mm figure.school {
+    margin-top: 0;
+    rotate: none;
+  }
+}
+
+/* ---------------------------------------------------------------- partner-school tickets
+   The nine partner schools (Schools.tsx) as paper tickets: a grey-black slip (#26272b, as the three
+   school cards) with the school's name in white serif, a lighter stub on the right behind a dashed tear line with
+   the number set sideways, round bites out of every corner (so the slip and stub
+   meet in a half-circle notch), a faint paper grain, each one tilted a touch. Same in both themes. */
+html .mm.mm .next-schools {
+  gap: clamp(8px, 1.4vh, 14px) clamp(14px, 1.8vw, 22px);
+}
+html .mm.mm .next-schools li {
+  --tk: #26272b; /* the same grey-black as the three school cards */
+  --ink: #fff;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  text-shadow: none;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18));
+  rotate: -1.2deg;
+  transition: rotate 0.25s ease, translate 0.25s ease;
+}
+html .mm.mm #schools .next-schools li {
+  padding: 0; /* over the one-screen rule's tile padding: the ticket parts bring their own */
+}
+html .mm.mm .next-schools li:nth-child(3n + 2) {
+  rotate: 0.9deg;
+}
+html .mm.mm .next-schools li:nth-child(3n) {
+  rotate: -0.5deg;
+}
+html .mm.mm .next-schools li:nth-child(4n + 1) {
+  rotate: 1.1deg;
+}
+html .mm.mm .next-schools li:hover {
+  transform: none;
+  rotate: 0deg;
+  translate: 0 -3px;
+}
+/* both parts: round bites out of the four corners, and paper grain */
+html .mm.mm :is(.ticket-name, .ticket-stub) {
+  --bite: 7px;
+  -webkit-mask:
+    radial-gradient(circle at 0 0, #0000 var(--bite), #000 calc(var(--bite) + 0.5px)) 0 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, #0000 var(--bite), #000 calc(var(--bite) + 0.5px)) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, #0000 var(--bite), #000 calc(var(--bite) + 0.5px)) 0 100% / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, #0000 var(--bite), #000 calc(var(--bite) + 0.5px)) 100% 100% / 51% 51% no-repeat;
+  mask:
+    radial-gradient(circle at 0 0, #0000 var(--bite), #000 calc(var(--bite) + 0.5px)) 0 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, #0000 var(--bite), #000 calc(var(--bite) + 0.5px)) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, #0000 var(--bite), #000 calc(var(--bite) + 0.5px)) 0 100% / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, #0000 var(--bite), #000 calc(var(--bite) + 0.5px)) 100% 100% / 51% 51% no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html .mm.mm .ticket-name {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: clamp(9px, 1.6vh, 16px) 14px clamp(9px, 1.6vh, 16px) 20px;
+  background-color: var(--tk);
+  font-family: var(--body), 'Instrument Serif', Georgia, serif;
+  font-size: clamp(16px, 2.4vh, 21px);
+  line-height: 1.15;
+  color: var(--ink);
+}
+html .mm.mm .ticket-stub {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: clamp(34px, 5vh, 44px);
+  background-color: #3a3b40;
+  border-left: 2px dashed rgba(29, 27, 25, 0.28);
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  color: var(--ink);
+  font-family: Helvetica, Arial, sans-serif;
+  line-height: 1;
+}
+html .mm.mm .ticket-stub {
+  border-left: 0;
+  border-right: 2px dashed rgba(255, 255, 255, 0.28); /* the stub is turned over, so its right edge faces the slip */
+}
+html .mm.mm .ticket-stub b {
+  font-size: clamp(12px, 1.8vh, 15px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+html .mm.mm .ticket-stub small {
+  font-size: clamp(9px, 1.3vh, 11px);
+  font-style: italic;
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  html .mm.mm .next-schools li {
+    transition: none;
+  }
+}
+
+/* light mode: no white halo or patch behind the text over the dunes background (the navy versions
+   above are for the dark painting) */
+html[data-theme='light'] .mm.mm :is(.horse-zone .band .head, #impact h2, #edu :is(.edu-head, .edu-intro, .edu-body, .edu-note)),
+html[data-theme='light'] .mm.mm :is(.horse-zone .band .head, #edu .edu-head, #edu .edu-body) * {
+  text-shadow: none;
+}
+html[data-theme='light'] .mm.mm :is(.horse-zone .head .lede, #edu .edu-intro, #edu .edu-note) {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------------- Edu cards, poster style
+   "At a glance" and "Impact so far" (Edu.tsx) as poster cards: soft rounded corners, a small
+   "[ MindMaze EDU ]" bracket tag, a blue asterisk and an arrow-in-a-pill mark, titles in Instrument
+   Serif capitals, notes in italic serif. "At a glance" is pale off-white with black type and its labels in
+   outlined pills; "Impact so far" is the title blue (#0b56a6) with the numbers on white inner cards. Same in both
+   themes. "html .mm.mm #edu" lifts these over the older card rules and the square-corner rule. */
+html .mm.mm #edu .edu-card {
+  --pc-accent: #0b56a6; /* the title blue, as on the puzzle cards */
+  --pc-ink: #141414;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 22px;
+  box-shadow: 0 22px 44px -30px rgba(0, 0, 0, 0.45);
+  text-shadow: none;
+}
+html .mm.mm #edu .glance-card {
+  background: #f3f3f0;
+  color: var(--pc-ink);
+}
+html .mm.mm #edu .impact-card {
+  background: var(--pc-accent);
+  color: #fff;
+}
+html .mm.mm #edu .edu-card * {
+  text-shadow: none;
+}
+/* top row: bracket tag left, mark right */
+html .mm.mm #edu .edu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(8px, 1.6vh, 18px);
+}
+html .mm.mm #edu .edu-tag {
+  font: 400 12px/1.15 var(--body), 'Instrument Serif', Georgia, serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: pre;
+  opacity: 0.75;
+}
+html .mm.mm #edu .edu-spark {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: var(--pc-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+html .mm.mm #edu .impact-card .edu-spark {
+  stroke: #fff;
+}
+html .mm.mm #edu .edu-arrow {
+  width: 44px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* titles: Instrument Serif capitals, no rule or square */
+html .mm.mm #edu .edu-h {
+  display: block;
+  padding: 0;
+  border: 0;
+  margin: 0 0 clamp(8px, 1.6vh, 16px);
+  font: 400 clamp(24px, 3.4vh, 34px)/1 var(--body), 'Instrument Serif', Georgia, serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: inherit;
+}
+html .mm.mm #edu .edu-h::before {
+  display: none;
+}
+/* At a glance: label pills and plain values on hairlines */
+html .mm.mm #edu .glance th,
+html .mm.mm #edu .glance td {
+  border-color: rgba(20, 20, 20, 0.1);
+  color: var(--pc-ink);
+  vertical-align: middle;
+}
+html .mm.mm #edu .glance th {
+  width: 34%;
+}
+/* each label sits in an outlined pill */
+html .mm.mm #edu .glance th {
+  padding: clamp(4px, 0.9vh, 8px) 12px clamp(4px, 0.9vh, 8px) 0;
+}
+html .mm.mm #edu .edu-pill {
+  display: inline-block;
+  padding: 5px 11px;
+  border: 1px solid rgba(20, 20, 20, 0.35);
+  border-radius: 999px;
+  font: 400 12px/1 var(--body), 'Instrument Serif', Georgia, serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--pc-ink);
+}
+html .mm.mm #edu .glance td {
+  font: 400 clamp(15px, 2.1vh, 18px)/1.25 var(--body), 'Instrument Serif', Georgia, serif;
+}
+/* bottom row */
+html .mm.mm #edu .edu-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: clamp(10px, 1.8vh, 18px);
+}
+html .mm.mm #edu .edu-note {
+  margin: 0;
+  max-width: 30ch;
+  font-family: var(--body), 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(14px, 1.9vh, 17px);
+  line-height: 1.3;
+  text-align: right;
+  color: inherit;
+  opacity: 0.9;
+}
+/* Impact so far: the numbers on white inner cards */
+html .mm.mm #edu .impact-card .stats div {
+  background: #fff;
+  border: 0;
+  border-radius: 14px;
+  color: var(--pc-ink);
+}
+html .mm.mm #edu .impact-card .stats b {
+  font: 400 clamp(30px, 5.2vh, 52px)/1 var(--body), 'Instrument Serif', Georgia, serif;
+  letter-spacing: 0;
+  color: var(--pc-ink);
+}
+html .mm.mm #edu .impact-card .stats span {
+  font: 400 clamp(14px, 1.9vh, 16px)/1.3 var(--body), 'Instrument Serif', Georgia, serif;
+  color: rgba(20, 20, 20, 0.7);
+}
+
+/* navbar links: the same as the other pages (components/navigation/navlinks.css): a short coral line grows
+   under a link on hover, and stays under the link of the section you are scrolling through (.active,
+   set by Header.tsx) */
+.mm .mm-header .links a {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.mm .mm-header .links a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 18px;
+  height: 2px;
+  margin-left: -9px;
+  border-radius: 2px;
+  background: #e2574c;
+  opacity: 0;
+  transform: scaleX(0.3);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.mm .mm-header .links a:hover::after,
+.mm .mm-header .links a:focus-visible::after,
+.mm .mm-header .links a.active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm .mm-header .links a::after {
+    transition: none;
   }
 }

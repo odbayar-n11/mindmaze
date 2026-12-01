@@ -21,9 +21,9 @@
    Light is the default. Dark follows the system setting until the visitor picks one with the
    header toggle (components/navigation/ThemeToggle), shared with /puzzles and /coding. */
 .page-home {
-  --hm-bg: #f3f1e8;
+  --hm-bg: #ffffff;
   --hm-card: #ebe8dd;
-  --hm-panel: #ecebe2;
+  --hm-panel: #f4f5f7; /* a soft grey-white that sits well on the white page */
   --hm-panel-border: rgba(7, 32, 57, 0.09);
   --hm-panel-glow: rgba(7, 32, 57, 0.07);
   --hm-panel-shadow: 0 1px 2px rgba(40, 36, 28, 0.04);
@@ -81,7 +81,7 @@ html[data-theme='dark'] .page-home {
 }
 body:has(.page-home) {
   margin: 0;
-  background: #f3f1e8;
+  background: #ffffff;
 }
 html[data-theme='dark'] body:has(.page-home) {
   background: #10151f;
@@ -214,7 +214,7 @@ html[data-theme='dark'] .page-home .map-img {
 .page-home .orn {
   display: block;
   height: 52px;
-  background: url(/media/1385a28ed8dba1ed701910c19b397c14.jpg) 0 0 / auto 100% repeat-x;
+  background: url(/media/band-white.jpg) 0 0 / auto 100% repeat-x;
 }
 
 /* ---------------------------------------------------------------- hero (#top)
@@ -244,6 +244,7 @@ html[data-theme='dark'] .page-home .map-img {
   height: 100%;
   object-fit: cover;
   object-position: 0% 50%; /* when the sides crop, crop the right so the figure stays clear of the title */
+  filter: contrast(1.08) saturate(1.08); /* livelier blues and yellows */
 }
 .page-home #top .hero-fade {
   position: absolute;
@@ -251,7 +252,7 @@ html[data-theme='dark'] .page-home .map-img {
   right: 0;
   top: 0;
   height: 190px;
-  background: linear-gradient(180deg, rgba(11, 21, 40, 0.85) 0%, rgba(11, 21, 40, 0.45) 55%, rgba(11, 21, 40, 0) 100%);
+  background: linear-gradient(180deg, rgba(11, 21, 40, 0.65) 0%, rgba(11, 21, 40, 0.3) 55%, rgba(11, 21, 40, 0) 100%); /* a soft shade behind the white navbar */
 }
 .page-home #top .hero-wash {
   position: absolute;
@@ -259,7 +260,7 @@ html[data-theme='dark'] .page-home .map-img {
   top: 0;
   bottom: 0;
   width: 62%;
-  background: linear-gradient(90deg, rgba(11, 21, 40, 0.5) 0%, rgba(11, 21, 40, 0.32) 50%, rgba(11, 21, 40, 0) 100%);
+  background: linear-gradient(90deg, rgba(11, 21, 40, 0.38) 0%, rgba(11, 21, 40, 0.22) 50%, rgba(11, 21, 40, 0) 100%); /* a soft shade behind the title */
 }
 .page-home #top .hero-title {
   box-sizing: border-box;
@@ -799,4 +800,131 @@ html[data-theme='dark'] .page-home .why-card::before {
 .page-home #top h1,
 .page-home .pcard h3 {
   color: #ffffff !important;
+}
+
+/* ---------------------------------------------------------------- "Bring MindMaze to you" cards
+   (sections/Involved.tsx) in the style of clean listing cards: white, softly rounded, a big soft
+   shadow; the group name with a grey note, the
+   offer as a bold headline, its points as grey pills; a hairline, then "MindMaze · Across Mongolia"
+   and a black rounded button. */
+.page-home .inv-card {
+  --inv-bg: #ffffff;
+  --inv-ink: #141414;
+  --inv-muted: #8a8d93;
+  --inv-pill: #f0f0f1;
+  --inv-line: #e6e6e8;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 24px;
+  border-radius: 28px;
+  background: var(--inv-bg);
+  color: var(--inv-ink);
+  border: 1px solid rgba(20, 20, 20, 0.05);
+  box-shadow: 0 24px 50px -18px rgba(20, 20, 20, 0.16), 0 2px 6px rgba(20, 20, 20, 0.04);
+}
+html[data-theme='dark'] .page-home .inv-card {
+  --inv-bg: #161c28;
+  --inv-ink: #ece7dc;
+  --inv-muted: #9aa1b2;
+  --inv-pill: #222a39;
+  --inv-line: #2a3242;
+  border-color: rgba(236, 231, 220, 0.06);
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.6);
+}
+.page-home .inv-name {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+}
+.page-home .inv-name b {
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--inv-ink);
+}
+.page-home .inv-name small {
+  font-size: 14px;
+  color: var(--inv-muted);
+}
+.page-home .inv-card .inv-title {
+  margin: 18px 0 0;
+  font-size: 23px !important;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--inv-ink) !important;
+}
+.page-home .inv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.page-home .inv-tags li {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--inv-pill);
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--inv-ink);
+}
+.page-home .inv-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid var(--inv-line);
+}
+/* room between the pills and the hairline, even on the tallest card */
+.page-home .inv-tags {
+  margin-bottom: 28px;
+}
+.page-home .inv-where {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.page-home .inv-where b {
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--inv-ink);
+}
+.page-home .inv-where small {
+  font-size: 13px;
+  color: var(--inv-muted);
+}
+.page-home .inv-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+html[data-theme='dark'] .page-home .inv-btn {
+  background: #ece7dc;
+  color: #10151f;
+}
+.page-home .inv-btn:hover {
+  transform: translateY(-1px);
+}
+.page-home .inv-btn:focus-visible {
+  outline: 3px solid #e2574c;
+  outline-offset: 2px;
+}
+
+/* the Contact card: the same panel as "What we serve", without the mountains pattern */
+.page-home .contact-card::before {
+  display: none;
 }

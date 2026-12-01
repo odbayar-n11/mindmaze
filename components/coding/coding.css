@@ -53,15 +53,15 @@ html[data-theme='light'] .page-coding .hero {
   color-scheme: dark;
 }
 html[data-theme='light'] .page-coding {
-  --c-bg: #f3f1e8;
-  --c-nav: #ebe8dd;
-  --c-surface: #fbfaf6;
+  --c-bg: #ffffff;
+  --c-nav: #eef0f2;
+  --c-surface: #f4f5f7; /* soft grey-white cards, as on the homepage */
   --c-surface-2: #ffffff;
-  --c-wordmark: #e4e0d4;
-  --c-rule-soft: #e2ded2;
-  --c-hover: #e2ded2;
-  --c-rule: #dcd7ca;
-  --c-rule-strong: #c4bdae;
+  --c-wordmark: #e6e8eb;
+  --c-rule-soft: #e6e8eb;
+  --c-hover: #e6e8eb;
+  --c-rule: #e1e4e8;
+  --c-rule-strong: #c9ced5;
   --c-dim: #9a9488;
   --c-muted: #6e695f;
   --c-text-2: #55524c;
@@ -72,8 +72,8 @@ html[data-theme='light'] .page-coding {
   --c-strong: #000000;
   --c-pd-hover: #8c867a;
   --c-head: rgba(243, 241, 232, 0.88);
-  --c-shadow: rgba(40, 36, 28, 0.12);
-  --c-shadow-2: rgba(40, 36, 28, 0.18);
+  --c-shadow: rgba(20, 24, 32, 0.1);
+  --c-shadow-2: rgba(20, 24, 32, 0.16);
   color-scheme: light;
 }
 /* inherited text colour is resolved on .page-coding, so the always-dark hero sets its own */
@@ -81,7 +81,7 @@ html[data-theme='light'] .page-coding .hero {
   color: var(--c-ink);
 }
 html[data-theme='light'] body:has(.page-coding) {
-  background: #f3f1e8;
+  background: #ffffff;
 }
 /* the burr icons fill with their card's colour to hide back lines */
 .page-coding [fill='#141414'] {
@@ -94,8 +94,11 @@ html[data-theme='light'] body:has(.page-coding) {
   stroke: var(--c-surface-2);
 }
 .page-coding {
+  /* Anton titles and JetBrains Mono code from the original "Coding 2" design (./fonts.ts); the smaller
+     text (descriptions, labels, buttons) in Instrument Serif */
   --body: 'Instrument Serif', Georgia, serif;
-  --code: 'Instrument Serif', Georgia, serif;
+  --code: var(--font-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+  --head: var(--head-font), 'Impact', sans-serif;
   --accent: #e2574c;
   font-family: var(--body);
   -webkit-font-smoothing: antialiased;
@@ -695,21 +698,6 @@ html[data-theme='light'] body:has(.page-coding) {
   line-height: 1.6;
   color: var(--c-text-2);
 }
-.page-coding .proj-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 24px;
-  padding: 0 24px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-}
 .page-coding .proj-reel {
   margin: clamp(40px, 4.6vw, 64px) 0 0;
   container-type: inline-size;
@@ -1235,7 +1223,7 @@ html[data-theme='light'] body:has(.page-coding) {
 /* The hero (cover photo) keeps its original type: Inter for the kicker and description, Anton for the title.
    !important beats the site-wide title rule in app/globals.css. Fonts come from ./fonts.ts (set in sections/Hero.tsx). */
 .page-coding .hero {
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--body);
 }
 .page-coding .hero h1 {
   font-family: var(--hero-head) !important;
@@ -1243,5 +1231,18 @@ html[data-theme='light'] body:has(.page-coding) {
   letter-spacing: 0.005em !important;
 }
 .page-coding .hero .hero-lead {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--body);
+}
+
+/* ---------------------------------------------------------------- original type
+   As in the original "Coding 2" design: Anton capitals (Oswald for Mongolian) for every title and the
+   big display text (the language list, step numbers, format prices, project stats, FAQ questions and
+   the footer wordmark), Instrument Serif for the smaller text (--body) and JetBrains Mono for code (--code).
+   !important beats the site-wide title rule in app/globals.css. */
+.page-coding :is(h1, h2, h3, h4, .learn-list, .step-n, .fmt-v, .stats dt, .faq-list button, .wordmark) {
+  font-family: var(--head) !important;
+  font-weight: 400 !important;
+}
+.page-coding :is(h2, h3, h4) {
+  letter-spacing: 0 !important;
 }

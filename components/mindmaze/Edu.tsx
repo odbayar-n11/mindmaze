@@ -41,6 +41,25 @@ function CountUp({ end }: { end: number }) {
   return <b ref={ref}>{value}%</b>;
 }
 
+/** the small eight-spoke asterisk used as a mark on the cards */
+function Spark() {
+  return (
+    <svg className="edu-spark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6L4.6 19.4" />
+    </svg>
+  );
+}
+
+/** an arrow in a rounded outline, as on poster-style cards */
+function ArrowPill() {
+  return (
+    <svg className="edu-arrow" viewBox="0 0 44 24" aria-hidden="true">
+      <rect x="1" y="1" width="42" height="22" rx="11" />
+      <path d="M12 12h19M25 6.5l6 5.5-6 5.5" />
+    </svg>
+  );
+}
+
 /** MindMaze EDU: how a program works, at a glance, and early results. */
 export default function Edu() {
   const { t } = useLang();
@@ -57,22 +76,34 @@ export default function Edu() {
           </Rise>
         </div>
         <div className="edu-body">
-          <Rise index={14}>
+          <Rise index={14} className="edu-card glance-card">
+            <div className="edu-top" aria-hidden="true">
+              <span className="edu-tag">{"[ MindMaze\n  EDU ]"}</span>
+              <Spark />
+            </div>
             <h3 className="edu-h">{t('edu_g')}</h3>
             <table className="glance">
               <tbody>
                 {GLANCE.map(([k, v]) => (
                   <tr key={k}>
-                    <th scope="row">{t(k)}</th>
+                    <th scope="row">
+                      <span className="edu-pill">{t(k)}</span>
+                    </th>
                     <td>{t(v)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            <div className="edu-foot" aria-hidden="true">
+              <ArrowPill />
+            </div>
           </Rise>
-          <Rise index={15}>
+          <Rise index={15} className="edu-card impact-card">
+            <div className="edu-top" aria-hidden="true">
+              <span className="edu-tag">{"[ MindMaze\n  EDU ]"}</span>
+              <ArrowPill />
+            </div>
             <h3 className="edu-h">{t('edu_s')}</h3>
-            <p className="edu-note">{t('edu_n')}</p>
             <div className="stats">
               {STATS.map(([n, label]) => (
                 <div key={n}>
@@ -80,6 +111,10 @@ export default function Edu() {
                   <span>{t(label)}</span>
                 </div>
               ))}
+            </div>
+            <div className="edu-foot">
+              <Spark />
+              <p className="edu-note">{t('edu_n')}</p>
             </div>
           </Rise>
         </div>

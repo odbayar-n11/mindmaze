@@ -147,29 +147,7 @@ export default function BurrPuzzle({ slotRef, sectionRef, onSupport }: Props) {
     spinner.add(puzzle);
     scene.add(spinner);
 
-    /* soft contact shadow under the puzzle */
-    const sc = document.createElement('canvas');
-    sc.width = 256;
-    sc.height = 64;
-    const sg = sc.getContext('2d');
-    if (sg) {
-      const grd = sg.createRadialGradient(128, 32, 2, 128, 32, 126);
-      grd.addColorStop(0, 'rgba(0,0,0,.8)');
-      grd.addColorStop(0.45, 'rgba(0,0,0,.35)');
-      grd.addColorStop(1, 'rgba(0,0,0,0)');
-      sg.setTransform(1, 0, 0, 0.25, 0, 24);
-      sg.fillStyle = grd;
-      sg.fillRect(0, 0, 256, 256);
-    }
-    const shadowTex = new THREE.CanvasTexture(sc);
-    textures.push(shadowTex);
-    const shadowGeo = new THREE.PlaneGeometry(10, 2.6);
-    const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0 });
-    const shadow = new THREE.Mesh(shadowGeo, shadowMat);
-    shadow.position.set(0, -5.4, -2.5);
-    spinner.add(shadow);
-
-    const materials: THREE.Material[] = [shadowMat];
+    const materials: THREE.Material[] = [];
     const pieces: Piece[] = DEFS.map((d, i) => {
       const w = woodTexture(i + 3);
       const m = new THREE.MeshStandardMaterial({
@@ -390,7 +368,6 @@ export default function BurrPuzzle({ slotRef, sectionRef, onSupport }: Props) {
       });
       inv.copy(puzzle.quaternion).invert();
       ORDER.forEach((idx, n) => place(pieces[idx], n, pieces[idx].shown));
-      shadowMat.opacity = 0.15 + 0.55 * (placed / N);
 
       // motion: slow idle spin, scroll yaw, drag with inertia, mouse tilt, gentle float
       if (!dragging) {
@@ -421,7 +398,6 @@ export default function BurrPuzzle({ slotRef, sectionRef, onSupport }: Props) {
       cancelAnimationFrame(raf);
       window.clearTimeout(readyTimer);
       geo.dispose();
-      shadowGeo.dispose();
       materials.forEach((m) => m.dispose());
       textures.forEach((t) => t.dispose());
       renderer.dispose();

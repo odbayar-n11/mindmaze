@@ -16,6 +16,7 @@ const DEST: Record<string, [string, string]> = {
   '/': ['Home', 'Нүүр'],
   '/puzzles': ['Puzzles', 'Оньсого'],
   '/coding': ['Coding', 'Кодлол'],
+  '/puzzles/hologram': ['Hologram', 'Голограм'],
 };
 
 const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
