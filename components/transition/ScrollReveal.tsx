@@ -6,7 +6,7 @@ import { prefersReducedMotion } from '@/lib/motion';
 
 /**
  * Scroll pop-up for every page: blocks that start below the fold are hidden, then each one
- * rises quickly from below the moment it scrolls into view. Blocks already on screen at load
+ * pops up from below as soon as its top edge enters the screen (no stagger or wait, so scrolling never lands on blank space for long). Blocks already on screen at load
  * are left alone so the hero keeps its own animation.
  */
 export default function ScrollReveal() {
@@ -21,13 +21,12 @@ export default function ScrollReveal() {
           if (!e.isIntersecting) continue;
           const el = e.target as HTMLElement;
           io.unobserve(el);
-          el.style.setProperty('--sr-delay', (Number(el.dataset.srIdx || 0) % 4) * 70 + 'ms');
           el.classList.add('sr-in');
           el.classList.remove('sr');
-          window.setTimeout(() => el.classList.remove('sr-in'), 1200);
+          window.setTimeout(() => el.classList.remove('sr-in'), 600);
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
+      { threshold: 0, rootMargin: '0px 0px -4% 0px' },
     );
 
     const scan = () => {

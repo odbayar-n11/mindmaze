@@ -478,7 +478,7 @@ html[data-theme='light'] .mm .khee::before {
   top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
   height: calc(100vh - var(--nav-h));
   height: calc(100lvh - var(--nav-h));
-  background: url('/img/bg-birds-navy.webp') center 0% / cover no-repeat; /* position is panned top to bottom by HorseBg.tsx */
+  background: url('/img/bg-steppe-dunes-night.webp') center 0% / cover no-repeat; /* position is panned top to bottom by HorseBg.tsx */
 }
 /* the darker shade over the whole painting (all of 02-06): the image itself is untouched, a dark
    navy layer on top lets it show through faintly. Change --horse-shade to make it lighter/darker. */
@@ -1224,7 +1224,7 @@ html[data-theme='light'] .mm .khee::before {
 .mm .horse-bg {
 }
 .mm .horse-bg::after {
-  background: color-mix(in srgb, #070b17 var(--horse-shade, 52%), transparent);
+  background: color-mix(in srgb, #070b17 var(--horse-shade, 0%), transparent);
 }
 
 /* logo + light/dark switch | links | language + contact: same three columns as the other pages, logo never resizes */
@@ -1357,7 +1357,7 @@ html[data-theme='light'] .mm .mm-header .lang button[aria-pressed='true'] {
 /* light mode only: a sepia ink-wash of rolling steppe dunes on pale paper (public/img/bg-steppe-dunes.webp),
    behind sections 02-06, panned top to bottom like the dark painting, so the empty sky comes first and
    the dunes arrive towards Impact. Shown as is (no blur, no re-encoding) to keep it sharp; raise
-   --steppe-veil to fade it. Dark mode keeps the bird painting. */
+   --steppe-veil to fade it. Dark mode uses its night version, bg-steppe-dunes-night.webp, already dark, so no shade on top. */
 html[data-theme='light'] .mm .horse-bg {
   background-image: url('/img/bg-steppe-dunes.webp');
   background-color: #f8f7f4;

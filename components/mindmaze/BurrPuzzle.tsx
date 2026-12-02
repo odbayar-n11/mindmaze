@@ -3,7 +3,7 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { holdReveal } from '@/lib/pageReady';
+import { holdReveal, whenRevealed } from '@/lib/pageReady';
 
 type Props = {
   /** the hero's `.slot`: the puzzle is drawn over it and dragging it turns the puzzle */
@@ -83,6 +83,13 @@ export default function BurrPuzzle({ slotRef, sectionRef, onSupport }: Props) {
 
     // keep the page-transition cover up until the first frame is drawn
     const ready = holdReveal();
+    // the fly-in starts once the page is in view: behind the transition cover it would already be mid-flight,
+    // a piece right in front of the camera, when the cover lifts
+    let introAt = -1;
+    let alive = true;
+    void whenRevealed().then(() => {
+      if (alive) introAt = -2;
+    });
     const cleanups: (() => void)[] = [ready];
 
     // the canvas is created here and removed on cleanup, so Strict Mode's double mount
@@ -351,7 +358,8 @@ export default function BurrPuzzle({ slotRef, sectionRef, onSupport }: Props) {
       // while the hero is pinned; scrolling back up takes them out again in reverse order
       const pin = Math.max(1, sr.height - (vh - navH));
       const sp = clamp((navH - sr.top) / pin, 0, 1);
-      const intro = reduceMotion ? 1 : 0.17 * smooth(clamp((T - 0.35) / 1.6, 0, 1));
+      if (introAt === -2) introAt = T;
+      const intro = reduceMotion ? 1 : introAt < 0 ? 0 : 0.17 * smooth(clamp((T - introAt - 0.35) / 1.6, 0, 1));
       // the first piece's 0.17 head start ramps in over the first bit of scroll instead of jumping
       const fromScroll = Math.min(1, sp + 0.17 * smooth(clamp(sp / 0.03, 0, 1)));
       const buildGoal = Math.max(intro, fromScroll);
@@ -394,6 +402,9 @@ export default function BurrPuzzle({ slotRef, sectionRef, onSupport }: Props) {
     // the hero may start off-screen (e.g. a link to #contact): release the cover anyway
     const readyTimer = window.setTimeout(ready, 400);
 
+    cleanups.push(() => {
+      alive = false;
+    });
     cleanups.push(() => {
       cancelAnimationFrame(raf);
       window.clearTimeout(readyTimer);

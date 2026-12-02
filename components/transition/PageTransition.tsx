@@ -4,7 +4,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { getLang } from '@/lib/lang';
 import { prefersReducedMotion } from '@/lib/motion';
-import { revealGate } from '@/lib/pageReady';
+import { coverUp, picturesReady, revealGate, warmPictures } from '@/lib/pageReady';
 import type { MiniBurr } from './miniBurr';
 
 const EASE = 'cubic-bezier(.76,0,.24,1)';
@@ -61,11 +61,13 @@ export default function PageTransition({ children }: { children: ReactNode }) {
       const el = { shell: shell.current, overlay: overlay.current, panel: panel.current };
       if (busy.current || !el.shell || !el.overlay || !el.panel) return;
       busy.current = true;
+      const uncover = coverUp(); // the next page holds its intro animations until the cover has lifted
       const reduce = prefersReducedMotion();
       const path = url.pathname;
       const names = DEST[path];
       setDest(names ? names[getLang() === 'en' ? 0 : 1] : '');
       router.prefetch(path);
+      warmPictures(path); // start fetching its background pictures while the cover sweeps up
 
       el.overlay.dataset.active = 'true';
       if (!reduce) void loadBurr().then((mini) => mini?.play(COVER_MS + MIN_HOLD_MS));
@@ -100,7 +102,7 @@ export default function PageTransition({ children }: { children: ReactNode }) {
       leave?.cancel();
       const target = url.hash ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null;
       window.scrollTo({ top: target ? target.getBoundingClientRect().top + window.scrollY : 0, behavior: 'instant' });
-      await revealGate(1500); // e.g. the puzzle page setting up its 3D burr
+      await Promise.all([revealGate(1500), picturesReady(el.shell, 2500)]); // e.g. the puzzle page's 3D burr, and its pictures
       await frame();
       await frame();
       if (!reduce) await sleep(Math.max(0, MIN_HOLD_MS - (performance.now() - t0)));
@@ -111,13 +113,17 @@ export default function PageTransition({ children }: { children: ReactNode }) {
         easing: EASE,
         fill: 'forwards',
       });
-      if (!reduce) {
+      // the rise moves the whole page, which cuts its fixed background layers (the puzzle page's waves, drawn
+      // behind the page with a blend mode) out of the picture until it ends; those pages skip it
+      const fixedBackdrop = el.shell.querySelector('.mm .khee, .mm .horse-track');
+      if (!reduce && !fixedBackdrop) {
         el.shell.animate([{ transform: 'translate3d(0,90px,0)' }, { transform: 'none' }], {
           duration: REVEAL_MS + 150,
           easing: 'cubic-bezier(.2,.75,.25,1)',
         });
       }
       await reveal.finished;
+      uncover();
       cover.cancel();
       reveal.cancel();
       burr.current?.stop();

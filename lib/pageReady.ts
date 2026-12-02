@@ -20,3 +20,63 @@ export function revealGate(maxMs: number): Promise<void> {
   if (!gate) return Promise.resolve();
   return Promise.race([gate, new Promise<void>((r) => setTimeout(r, maxMs))]);
 }
+
+/** Pictures each page paints as CSS backgrounds right away: fetched the moment its link is clicked. */
+const PAGE_PICTURES: Record<string, (dark: boolean) => string[]> = {
+  '/puzzles': (dark) => ['/img/hero-waves.jpg', dark ? '/img/bg-steppe-dunes-night.webp' : '/img/bg-steppe-dunes.webp'],
+};
+
+const loading = new Map<string, Promise<void>>();
+function loadPicture(src: string): Promise<void> {
+  let p = loading.get(src);
+  if (!p) {
+    const img = new Image();
+    img.src = src;
+    p = img.decode().catch(() => {});
+    loading.set(src, p);
+  }
+  return p;
+}
+
+/** Starts downloading the pictures of the page at `path` (call when its link is clicked). */
+export function warmPictures(path: string) {
+  const dark = document.documentElement.dataset.theme !== 'light';
+  PAGE_PICTURES[path]?.(dark).forEach(loadPicture);
+}
+
+/**
+ * Waits until every CSS background picture of the new page (elements and their ::before/::after),
+ * and every <img> on the first screen, has loaded and decoded, or `maxMs` at the latest, so the page
+ * is revealed with its pictures already painted instead of a bare colour first.
+ */
+export function picturesReady(root: ParentNode, maxMs: number): Promise<void> {
+  const srcs = new Set<string>();
+  // computed values are always quoted, url("..."); matching the quotes keeps url(#id) inside inline SVGs out
+  const re = /url\("((?:[^"\\]|\\.)*)"\)/g;
+  root.querySelectorAll<HTMLElement>('*').forEach((el) => {
+    for (const pseudo of [null, '::before', '::after']) {
+      const bg = getComputedStyle(el, pseudo).backgroundImage;
+      if (!bg || bg === 'none') continue;
+      for (const m of bg.matchAll(re)) if (!m[1].startsWith('data:')) srcs.add(m[1]);
+    }
+  });
+  const waits = [...srcs].map(loadPicture);
+  const vh = window.innerHeight;
+  root.querySelectorAll('img').forEach((img) => {
+    const r = img.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < vh && r.width > 0) waits.push(img.decode().catch(() => {}));
+  });
+  return Promise.race([Promise.all(waits).then(() => {}), new Promise<void>((r) => setTimeout(r, maxMs))]);
+}
+
+/** Resolves once the page-transition cover has fully lifted (at once when no transition is running). */
+let revealed: Promise<void> = Promise.resolve();
+export function whenRevealed(): Promise<void> {
+  return revealed;
+}
+/** Called by the page transition when the cover goes up; call the returned function once it has lifted. */
+export function coverUp(): () => void {
+  let done = () => {};
+  revealed = new Promise<void>((r) => (done = r));
+  return () => done();
+}
