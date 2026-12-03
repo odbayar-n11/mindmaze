@@ -571,6 +571,9 @@ html[data-theme='dark'] .page-home .why-card::before {
 .page-home .story-eye {
   margin: clamp(36px, 4vw, 64px) auto 0;
   max-width: 1040px;
+  /* the lids and lashes are redrawn every frame as the eye blinks; without this Safari anchors the scroll
+     position to them and drags the whole page up and down with each blink */
+  overflow-anchor: none;
 }
 
 /* ---------------------------------------------------------------- Part 03: our approach */
