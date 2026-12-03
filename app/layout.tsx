@@ -3,6 +3,7 @@ import PageTransition from '@/components/transition/PageTransition';
 import ScrollReveal from '@/components/transition/ScrollReveal';
 import { THEME_SCRIPT } from '@/components/navigation/theme';
 import './globals.css';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   title: { default: 'MindMaze', template: '%s · MindMaze' },
@@ -32,6 +33,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <PageTransition>{children}</PageTransition>
         <ScrollReveal />
+        {/* Vercel Web Analytics: counts real visitors (shown in the project's Analytics tab) */}
+        <Analytics />
       </body>
     </html>
   );
