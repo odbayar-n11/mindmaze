@@ -14,10 +14,6 @@ function saved(): Theme | null {
   }
 }
 
-function systemTheme(): Theme {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
 /**
  * Switches the theme in one go. Some elements fade their colours (hover effects, the header), others
  * change instantly, so a plain switch flips parts of the page at different moments. While the theme
@@ -37,28 +33,20 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
   const [theme, setTheme] = useState<Theme>('light');
 
   useEffect(() => {
-    const current = saved() ?? systemTheme();
+    // light unless the visitor picked dark
+    const current = saved() ?? 'light';
     apply(current);
     setTheme(current);
 
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onSystem = () => {
-      if (saved()) return;
-      const t = systemTheme();
-      apply(t);
-      setTheme(t);
-    };
     // a choice made in another tab applies here too
     const onStorage = (e: StorageEvent) => {
       if (e.key !== THEME_KEY) return;
-      const t = saved() ?? systemTheme();
+      const t = saved() ?? 'light';
       apply(t);
       setTheme(t);
     };
-    mq.addEventListener('change', onSystem);
     window.addEventListener('storage', onStorage);
     return () => {
-      mq.removeEventListener('change', onSystem);
       window.removeEventListener('storage', onStorage);
     };
   }, []);

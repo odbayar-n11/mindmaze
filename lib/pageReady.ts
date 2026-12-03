@@ -40,7 +40,7 @@ function loadPicture(src: string): Promise<void> {
 
 /** Starts downloading the pictures of the page at `path` (call when its link is clicked). */
 export function warmPictures(path: string) {
-  const dark = document.documentElement.dataset.theme !== 'light';
+  const dark = document.documentElement.dataset.theme === 'dark';
   PAGE_PICTURES[path]?.(dark).forEach(loadPicture);
 }
 
@@ -69,8 +69,15 @@ export function picturesReady(root: ParentNode, maxMs: number): Promise<void> {
   return Promise.race([Promise.all(waits).then(() => {}), new Promise<void>((r) => setTimeout(r, maxMs))]);
 }
 
-/** Resolves once the page-transition cover has fully lifted (at once when no transition is running). */
-let revealed: Promise<void> = Promise.resolve();
+/**
+ * Resolves once the page-transition cover has fully lifted. The very first page load starts under the
+ * loading cover too, so it starts pending; the page transition calls bootDone() when that cover lifts.
+ */
+let bootRelease = () => {};
+let revealed: Promise<void> = new Promise<void>((r) => (bootRelease = r));
+export function bootDone() {
+  bootRelease();
+}
 export function whenRevealed(): Promise<void> {
   return revealed;
 }

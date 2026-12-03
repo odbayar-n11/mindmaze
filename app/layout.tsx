@@ -22,7 +22,7 @@ const FONTS =
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // the inline script sets data-theme (light/dark) before the first paint; React must keep it
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -18,6 +18,20 @@ body {
   visibility: visible;
   pointer-events: auto;
 }
+/* first visit: the cover is part of the HTML, so it is up before anything else paints (PageTransition lifts it).
+   If the script never takes over, it gives way on its own after 15s. */
+.pt-overlay[data-boot='true'] {
+  visibility: visible;
+  animation: pt-boot-giveup 0s 15s forwards;
+}
+.pt-overlay[data-boot='true'] .pt-panel {
+  transform: none;
+}
+@keyframes pt-boot-giveup {
+  to {
+    visibility: hidden;
+  }
+}
 .pt-panel {
   position: absolute;
   left: 0;

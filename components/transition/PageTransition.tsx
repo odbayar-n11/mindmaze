@@ -4,13 +4,14 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { getLang } from '@/lib/lang';
 import { prefersReducedMotion } from '@/lib/motion';
-import { coverUp, picturesReady, revealGate, warmPictures } from '@/lib/pageReady';
+import { bootDone, coverUp, picturesReady, revealGate, warmPictures } from '@/lib/pageReady';
 import type { MiniBurr } from './miniBurr';
 
 const EASE = 'cubic-bezier(.76,0,.24,1)';
 const COVER_MS = 600;
 const REVEAL_MS = 750;
 const MIN_HOLD_MS = 320; // lets the little burr finish assembling on fast navigations
+const BOOT_MAX_MS = 12000; // the first-visit loading screen never waits longer than this
 
 const DEST: Record<string, [string, string]> = {
   '/': ['Home', 'Нүүр'],
@@ -21,6 +22,8 @@ const DEST: Record<string, [string, string]> = {
 
 const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const windowLoaded = () =>
+  document.readyState === 'complete' ? Promise.resolve() : new Promise<void>((r) => window.addEventListener('load', () => r(), { once: true }));
 
 /**
  * Smooth page changes. Any click on a link to another page of the site is caught here:
@@ -164,10 +167,43 @@ export default function PageTransition({ children }: { children: ReactNode }) {
     }
   }, [pathname]);
 
-  // warm up three.js and the wood textures once the first page is idle
+  // First visit: the server sends the page already under the loading cover (data-boot), so nothing is
+  // seen half-built. It lifts once the fonts, every picture and the page's 3D scenes are ready.
   useEffect(() => {
-    const id = setTimeout(() => void loadBurr(), 2500);
-    return () => clearTimeout(id);
+    const el = { shell: shell.current, overlay: overlay.current, panel: panel.current };
+    if (!el.shell || !el.overlay || !el.panel || el.overlay.dataset.boot !== 'true') return;
+    busy.current = true;
+    const reduce = prefersReducedMotion();
+    // hand over from the CSS-only cover to the scripted one
+    el.overlay.dataset.active = 'true';
+    el.panel.style.transform = 'translate3d(0,0,0)';
+    delete el.overlay.dataset.boot;
+    if (!reduce) void loadBurr().then((mini) => mini?.play(900));
+    void (async () => {
+      await Promise.race([
+        Promise.all([
+          document.fonts?.ready,
+          windowLoaded(),
+          revealGate(BOOT_MAX_MS),
+          picturesReady(el.shell!, BOOT_MAX_MS),
+        ]),
+        sleep(BOOT_MAX_MS),
+      ]);
+      await frame();
+      await frame();
+      const reveal = el.panel!.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,-100%,0)' }], {
+        duration: reduce ? 200 : REVEAL_MS,
+        easing: EASE,
+        fill: 'forwards',
+      });
+      await reveal.finished;
+      bootDone();
+      el.panel!.style.transform = '';
+      reveal.cancel();
+      burr.current?.stop();
+      el.overlay!.dataset.active = 'false';
+      busy.current = false;
+    })(); // runs once: dev's second effect run sees data-boot gone and returns early
   }, [loadBurr]);
 
   useEffect(
@@ -183,7 +219,7 @@ export default function PageTransition({ children }: { children: ReactNode }) {
       <div ref={shell} className="pt-shell">
         {children}
       </div>
-      <div ref={overlay} className="pt-overlay" data-active="false" aria-hidden="true">
+      <div ref={overlay} className="pt-overlay" data-active="false" data-boot="true" aria-hidden="true" suppressHydrationWarning>
         <div ref={panel} className="pt-panel">
           <div className="pt-band pt-band-top" />
           <div className="pt-center">
@@ -194,6 +230,10 @@ export default function PageTransition({ children }: { children: ReactNode }) {
           <div className="pt-band pt-band-bottom" />
         </div>
       </div>
+      {/* without JavaScript nothing would lift the loading cover */}
+      <noscript>
+        <style>{'.pt-overlay[data-boot]{display:none}'}</style>
+      </noscript>
     </>
   );
 }
