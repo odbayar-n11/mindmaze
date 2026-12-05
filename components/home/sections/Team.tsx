@@ -7,7 +7,7 @@ export default function Team({ v }: { v: HomeVals }) {
       id="team"
       style={{
         position: 'relative',
-        padding: 'clamp(64px, 7vw, 112px) 0',
+        padding: 'clamp(112px, 11vw, 176px) 0 clamp(64px, 7vw, 112px)', // extra room above: the heading sits lower, nearer the cards
         overflow: 'visible', // lets the team strip reach the screen edges; the page wrapper clips sideways
         backgroundColor: 'var(--hm-bg)',
       }}
@@ -43,23 +43,7 @@ export default function Team({ v }: { v: HomeVals }) {
         </div>
         <p className="sec-lead" style={{ margin: '0', fontSize: '18px', color: 'var(--hm-muted)' }}>{t.teamLead}</p>
       </div>
-      <div style={{ marginTop: '56px' }}>
-        <h3
-          style={{
-            margin: '0',
-            padding: '0 max(clamp(24px, 5vw, 64px), calc((100% - 1360px) / 2))',
-            fontFamily: "'Instrument Serif', Georgia, serif",
-            fontSize: '28px',
-            fontWeight: '500',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'flex-end',
-            gap: '14px',
-          }}
-        >
-          <span aria-hidden="true" style={{ width: '14px', height: '14px', background: '#8B0F0F' }} />
-          {t.membersLabel}
-        </h3>
+      <div style={{ marginTop: '40px' }}>
         <div
           className="marquee"
           aria-label="Team members"
