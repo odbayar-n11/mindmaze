@@ -1,4 +1,7 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080';
+// Login and signup are served by this app (app/api/auth). Leave NEXT_PUBLIC_API_URL empty to use the site's own
+// /api/auth; set it to a deployed site (e.g. https://mindmaze-rho.vercel.app) to use that site's API instead,
+// which is what .env.development does for anyone without the database password.
+const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
 
 export type AuthUser = { id: string; username: string; email: string };
 export type AuthResponse = { message: string; token: string; user: AuthUser };
@@ -21,10 +24,10 @@ async function post<T>(path: string, body: unknown): Promise<T> {
 }
 
 export const signup = (input: { username: string; email: string; password: string }) =>
-  post<AuthResponse>('/auth/signup', input);
+  post<AuthResponse>('/api/auth/signup', input);
 
 export const login = (input: { email: string; password: string }) =>
-  post<AuthResponse>('/auth/login', input);
+  post<AuthResponse>('/api/auth/login', input);
 
 export const saveSession = (r: AuthResponse) => {
   try {

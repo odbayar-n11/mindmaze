@@ -4,3 +4,7 @@ out
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+
+# env files: secrets stay local (.env.development and .env.example are committed and hold no secrets)
+.env
+.env*.local

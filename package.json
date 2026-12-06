@@ -11,12 +11,16 @@
   "dependencies": {
     "@mediapipe/tasks-vision": "1.2.2",
     "@vercel/analytics": "^2.0.1",
+    "bcryptjs": "3.0.3",
+    "jsonwebtoken": "9.0.3",
+    "mongoose": "9.13.2",
     "next": "16.4.3",
     "react": "19.2.9",
     "react-dom": "19.2.9",
     "three": "0.128.0"
   },
   "devDependencies": {
+    "@types/jsonwebtoken": "9.0.10",
     "@types/node": "22.10.2",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.7",
