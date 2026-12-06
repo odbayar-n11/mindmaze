@@ -5,7 +5,7 @@
    sans that has it. The poster cards keep their own type. */
 .page-home :is(h1, h2, h3):not(.play-card h3),
 .page-home :is(h1, h2, h3):not(.play-card h3) * {
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif !important;
+  font-family: 'Poppins', 'Onest', 'Montserrat', system-ui, sans-serif !important;
 }
 
 /* headings: heavy, tight, in sentence case instead of serif capitals */
@@ -58,18 +58,18 @@
 /* "Bring MindMaze to you" cards: fonts swapped, so the group name ("Schools") and its note are in bold Poppins and
    the offer below is in Instrument Serif */
 .page-home .inv-card .inv-name b {
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif !important;
+  font-family: 'Poppins', 'Onest', 'Montserrat', system-ui, sans-serif !important;
   font-weight: 700;
   font-size: 26px;
   letter-spacing: -0.03em;
 }
 .page-home .inv-card .inv-name small {
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif !important;
+  font-family: 'Poppins', 'Onest', 'Montserrat', system-ui, sans-serif !important;
   font-weight: 500;
   font-size: 13px;
 }
 .page-home .inv-card h3.inv-title {
-  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-family: 'Instrument Serif', 'Noto Serif', Georgia, serif !important;
   font-weight: 400 !important;
   font-size: 28px !important;
   line-height: 1.22 !important;

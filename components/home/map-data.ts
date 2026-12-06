@@ -17,7 +17,11 @@ export const PROVINCES: { name: string; mn: string; d: string }[] = [
   { name: "Ömnögovi", mn: "Өмнөговь", d: "M758,441 L753,443 L743,442 L729,446 L707,458 L697,459 L689,451 L681,433 L660,434 L640,428 L636,425 L633,420 L630,406 L619,407 L615,414 L600,427 L589,451 L591,457 L590,461 L565,461 L548,466 L545,469 L527,478 L512,478 L511,479 L496,479 L492,477 L485,468 L476,462 L470,462 L463,464 L464,497 L469,526 L469,542 L480,539 L492,539 L494,537 L510,537 L548,547 L557,561 L568,565 L582,565 L603,578 L620,583 L630,583 L645,580 L646,581 L646,591 L648,592 L660,591 L662,593 L665,593 L671,586 L674,586 L686,577 L723,559 L741,555 L749,549 L754,551 L768,551 L769,550 L770,510 L767,506 L768,484 L762,462 L757,453 Z" },
   { name: "Övörkhangai", mn: "Өвөрхангай", d: "M632,295 L616,297 L609,301 L599,301 L592,294 L579,290 L580,299 L576,304 L576,310 L573,314 L562,309 L553,312 L548,318 L532,320 L532,323 L537,332 L538,346 L536,355 L530,361 L531,377 L524,393 L524,409 L527,415 L533,417 L540,423 L540,435 L544,443 L548,464 L566,459 L589,459 L588,450 L599,426 L614,413 L618,406 L618,397 L613,391 L612,381 L619,375 L629,375 L636,357 L638,355 L646,354 L648,348 L648,342 L639,333 L639,325 L635,319 L635,317 L638,315 L638,310 L632,301 Z" },
   { name: "Bayankhongor", mn: "Баянхонгор", d: "M431,274 L427,278 L426,282 L421,286 L420,297 L414,302 L410,301 L407,302 L406,307 L402,314 L401,323 L397,329 L397,332 L403,348 L420,365 L426,373 L428,380 L427,401 L419,420 L419,437 L416,444 L410,448 L409,488 L406,500 L403,505 L404,536 L427,540 L467,542 L467,525 L462,495 L461,464 L463,462 L469,460 L476,460 L482,464 L493,476 L528,476 L546,466 L546,460 L541,439 L537,432 L538,423 L533,419 L527,417 L523,411 L523,391 L529,378 L528,361 L535,353 L536,336 L535,331 L529,320 L526,319 L508,320 L505,315 L498,310 L497,302 L481,306 L479,304 L478,292 L474,284 L473,278 L462,281 L456,287 L447,287 L440,281 L438,274 Z" },
-  { name: "Govi-Altai", mn: "Говь-Алтай", d: "M255,276 L252,279 L252,281 L255,282 L262,291 L269,295 L275,311 L281,319 L281,322 L273,326 L266,326 L259,333 L253,331 L255,342 L248,356 L246,367 L235,377 L237,385 L237,404 L239,415 L244,415 L246,417 L251,417 L255,419 L258,423 L274,432 L280,438 L280,440 L283,440 L286,442 L293,450 L298,451 L302,454 L309,454 L316,452 L319,453 L316,466 L323,468 L335,501 L335,505 L353,526 L354,534 L376,533 L380,531 L384,531 L402,535 L401,507 L407,490 L408,449 L416,441 L417,420 L425,402 L426,380 L424,372 L416,362 L400,346 L398,336 L395,332 L390,329 L387,329 L383,333 L373,332 L371,326 L364,315 L359,315 L354,318 L351,318 L349,315 L347,299 L343,295 L339,294 L324,283 L314,281 L306,282 L303,277 L286,275 L276,270 L272,270 Z" }
+  { name: "Govi-Altai", mn: "Говь-Алтай", d: "M255,276 L252,279 L252,281 L255,282 L262,291 L269,295 L275,311 L281,319 L281,322 L273,326 L266,326 L259,333 L253,331 L255,342 L248,356 L246,367 L235,377 L237,385 L237,404 L239,415 L244,415 L246,417 L251,417 L255,419 L258,423 L274,432 L280,438 L280,440 L283,440 L286,442 L293,450 L298,451 L302,454 L309,454 L316,452 L319,453 L316,466 L323,468 L335,501 L335,505 L353,526 L354,534 L376,533 L380,531 L384,531 L402,535 L401,507 L407,490 L408,449 L416,441 L417,420 L425,402 L426,380 L424,372 L416,362 L400,346 L398,336 L395,332 L390,329 L387,329 L383,333 L373,332 L371,326 L364,315 L359,315 L354,318 L351,318 L349,315 L347,299 L343,295 L339,294 L324,283 L314,281 L306,282 L303,277 L286,275 L276,270 L272,270 Z" },
+  // Orkhon (centre Erdenet): small, drawn after Bulgan so it sits on top and can be hovered on its own; traced from the map picture
+  { name: "Orkhon", mn: "Орхон", d: "M625.75,201.25 L629.5,198 L633.25,199.5 L636.25,200 L640,198.25 L643.75,199 L645.5,200 L647,204.5 L644.5,207.5 L641.25,209 L637.5,207.5 L633,206.5 L628.75,205.75 L625.25,204.5 Z" },
+  // Ulaanbaatar: the capital, inside Töv; traced from the map picture
+  { name: "Ulaanbaatar", mn: "Улаанбаатар", d: "M711,243.1 L730,247.5 L737.5,245 L741.25,250 L747.5,256.9 L755,261.25 L753.1,275.6 L743.75,275.6 L735.6,271.25 L726.25,270.6 L716.9,270.6 L713.75,257.5 Z" }
 ];
 // Icons for the mini projects (24x24 stroke paths).
 const ICON = {
@@ -41,6 +45,70 @@ export function projectsByProvince(L: <T>(en: T, mn: T) => T): Record<string, Pr
   };
 }
 /** Where each province name sits on the map (map coordinates). */
-export const LABEL_AT: Record<string, [number, number]> = {'Khövsgöl': [491.0, 129.0], 'Uvs': [241.0, 173.0], 'Bayan-Ölgii': [111.5, 212.0], 'Khovd': [213.0, 291.0], 'Zavkhan': [366.0, 246.0], 'Arkhangai': [531.5, 267.0], 'Bulgan': [593.0, 210.0], 'Selenge': [709.0, 174.5], 'Töv': [718.5, 279.0], 'Khentii': [864.0, 251.5], 'Dornod': [990.0, 215.0], 'Sükhbaatar': [960.0, 357.0], 'Dornogovi': [830.5, 464.5], 'Dundgovi': [709.5, 387.5], 'Ömnögovi': [644.5, 507.5], 'Övörkhangai': [578.5, 355.5], 'Bayankhongor': [475.5, 358.0], 'Govi-Altai': [322.5, 381.0]}; // where each province name sits on the map
+export const LABEL_AT: Record<string, [number, number]> = {'Khövsgöl': [491.0, 129.0], 'Uvs': [241.0, 173.0], 'Bayan-Ölgii': [111.5, 212.0], 'Khovd': [213.0, 291.0], 'Zavkhan': [366.0, 246.0], 'Arkhangai': [531.5, 267.0], 'Bulgan': [593.0, 210.0], 'Selenge': [709.0, 174.5], 'Töv': [718.5, 279.0], 'Khentii': [864.0, 251.5], 'Dornod': [990.0, 215.0], 'Sükhbaatar': [960.0, 357.0], 'Dornogovi': [830.5, 464.5], 'Dundgovi': [709.5, 387.5], 'Ömnögovi': [644.5, 507.5], 'Övörkhangai': [578.5, 374.0], 'Bayankhongor': [475.5, 358.0], 'Govi-Altai': [322.5, 381.0]}; // where each province name sits on the map
 /** Anchor point of the project card for provinces that have projects. */
 export const CENTER: Record<string, [number, number]> = { 'Khentii': [858, 263], 'Khovd': [206, 315], 'Khövsgöl': [480, 140], 'Ömnögovi': [631, 506], 'Dornod': [1038, 249] };
+
+/** Latitude/longitude → map coordinates. Fitted to the map picture's own Ulaanbaatar dot and Mongolia's
+ *  extreme points; checked against 12 towns, which all fall inside their own aimag. */
+export const geoToMap = (lat: number, lon: number): [number, number] => [
+  728.5 + (lon - 106.917) * 35.9,
+  260.6 + (47.918 - lat) * 52.25,
+];
+/** Where the partner schools are, by town (latitude/longitude of the town centre; school addresses
+ *  within a town are a kilometre or two apart, under one map unit, so same-town dots sit almost together).
+ *  The Kherlen sum school is placed at Khentii's centre, Chinggis city (a Kherlen sum also exists in Dornod). */
+export const SCHOOL_PINS: { name: string; mn: string; lat: number; lon: number; schools: string[] }[] = [
+  { name: 'Ulaanbaatar', mn: 'Улаанбаатар', lat: 47.918, lon: 106.917, schools: ['21st Secondary School', '24th School', '47th School', '84th School', '111th School'] },
+  { name: 'Erdenet', mn: 'Эрдэнэт', lat: 49.03, lon: 104.08, schools: ['1st School'] },
+  { name: 'Arvaikheer, Övörkhangai', mn: 'Арвайхээр, Өвөрхангай', lat: 46.2661, lon: 102.7778, schools: ['1st School', '2nd School'] },
+  { name: 'Khujirt, Övörkhangai', mn: 'Хужирт, Өвөрхангай', lat: 46.8975, lon: 102.7667, schools: ['1st School', '2nd School'] },
+  { name: 'Tsetserleg, Arkhangai', mn: 'Цэцэрлэг, Архангай', lat: 47.476, lon: 101.454, schools: ['3rd School'] },
+  { name: 'Kherlen sum, Khentii', mn: 'Хэрлэн сум, Хэнтий', lat: 47.317, lon: 110.66, schools: ['1st School'] },
+];
+/** The map picture has a solid dot marking Ulaanbaatar; it is covered over so only the school dots show there. */
+export const UB_PICTURE_DOT: [number, number, number] = [728.5, 260.6, 8.5];
+/** Aimags (and the capital) where MindMaze has partner schools: drawn bold and hoverable; the rest are faded and inactive. */
+export const REACHED_AIMAGS = new Set(['Övörkhangai', 'Arkhangai', 'Orkhon', 'Khentii', 'Ulaanbaatar']);
+/** The partner schools in each reached aimag, for the map's hover card (same names as the school list above the map).
+ *  img: the card's photo; pos: which part of it to keep in the narrow frame. */
+export function schoolsByAimag(L: <T>(en: T, mn: T) => T): Record<string, { img?: string; pos?: string; schools: string[] }> {
+  return {
+    Ulaanbaatar: {
+      img: '/img/school-ulaanbaatar.jpg', // 24th School ("Нийслэлийн ерөнхий боловсролын 24 дүгээр сургууль")
+      pos: '40% 62%', // the school's name sign over the entrance
+      schools: [
+        L('21st Secondary School', 'Улаанбаатар хотын 21-р дунд сургууль'),
+        L('24th School', 'Улаанбаатар хотын 24-р сургууль'),
+        L('47th School', 'Улаанбаатар хотын 47-р сургууль'),
+        L('84th School', 'Улаанбаатар хотын 84-р сургууль'),
+        L('111th School', 'Улаанбаатар хотын 111-р сургууль'),
+      ],
+    },
+    Övörkhangai: {
+      img: '/img/school-uvurkhangai.jpg', // "Нэгдүгээр сургууль" (1st School)
+      pos: '36% 50%', // the school's name sign
+      schools: [
+        L('1st School, Uvurkhangai', 'Өвөрхангай аймгийн 1-р сургууль'),
+        L('2nd School, Uvurkhangai', 'Өвөрхангай аймгийн 2-р сургууль'),
+        L('1st School, Khujirt', 'Хужирт сумын 1-р сургууль'),
+        L('2nd School, Khujirt', 'Хужирт сумын 2-р сургууль'),
+      ],
+    },
+    Arkhangai: {
+      img: '/img/school-arkhangai.jpg', // "Ерөнхий боловсролын III сургууль" (3rd School)
+      pos: '48% 55%', // the entrance and name sign (keeps the photo's corner logos out of frame)
+      schools: [L('3rd School, Arkhangai', 'Архангай аймгийн 3-р сургууль')],
+    },
+    Orkhon: {
+      img: '/img/school-erdenet.jpg',
+      pos: '62% 62%', // the decorated entrance
+      schools: [L('1st School, Erdenet', 'Эрдэнэт хотын 1-р сургууль')],
+    },
+    Khentii: {
+      img: '/img/school-khentii.jpg',
+      pos: '58% 60%', // where the orange wing meets the glass entrance
+      schools: [L('1st School, Kherlen sum', 'Хэрлэн сумын 1-р сургууль')],
+    },
+  };
+}

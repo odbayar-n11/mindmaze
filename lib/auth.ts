@@ -50,3 +50,26 @@ export const clearSession = () => {
     localStorage.removeItem('mm_user');
   } catch {}
 };
+
+/** A same-site path to return to after logging in, or null if `next` is missing or points off the site. */
+export function safeNext(next: string | null | undefined): string | null {
+  if (!next || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return null;
+  return next;
+}
+
+/** Actions that need an account; each has its own line in the "log in first" alert (components/auth/LoginPrompt.tsx). */
+export type GatedAction = 'apply' | 'message' | 'workshop' | 'chapter' | 'partner';
+export type LoginPromptDetail = { action: GatedAction; next: string };
+export const LOGIN_PROMPT_EVENT = 'mm:login-prompt';
+
+/**
+ * For actions that need an account (apply, send a message, request a workshop…). Logged in: returns true and
+ * the action goes ahead. Logged out: shows the "log in first" alert, whose Log in button opens /login and
+ * comes back to `next` (default: this page) afterwards, and returns false.
+ */
+export function requireLogin(action: GatedAction, next?: string): boolean {
+  if (isLoggedIn()) return true;
+  const back = next ?? window.location.pathname + window.location.search + window.location.hash;
+  window.dispatchEvent(new CustomEvent<LoginPromptDetail>(LOGIN_PROMPT_EVENT, { detail: { action, next: back } }));
+  return false;
+}

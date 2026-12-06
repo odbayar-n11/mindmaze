@@ -62,7 +62,7 @@ html[data-theme='light'] .page-coding {
   --c-hover: #e6e8eb;
   --c-rule: #e1e4e8;
   --c-rule-strong: #c9ced5;
-  --c-dim: #9a9488;
+  --c-dim: #9ca0a6; /* neutral gray (was a warm #9a9488 that read as brown) */
   --c-muted: #6e695f;
   --c-text-2: #55524c;
   --c-text-3: #45423c;
@@ -96,7 +96,7 @@ html[data-theme='light'] body:has(.page-coding) {
 .page-coding {
   /* Anton titles and JetBrains Mono code from the original "Coding 2" design (./fonts.ts); the smaller
      text (descriptions, labels, buttons) in Instrument Serif */
-  --body: 'Instrument Serif', Georgia, serif;
+  --body: 'Instrument Serif', 'Noto Serif', Georgia, serif;
   --code: var(--font-mono), ui-monospace, 'SF Mono', Menlo, monospace;
   --head: var(--head-font), 'Impact', sans-serif;
   --accent: #e2574c;
@@ -554,6 +554,68 @@ html[data-theme='light'] body:has(.page-coding) {
   color: var(--c-text-2);
 }
 
+/* the steps play in one after another once the row is on screen (classes set by HowWeTeach) */
+.page-coding .steps-anim li {
+  --d: calc(var(--i) * 0.45s);
+}
+.page-coding .steps-anim :is(.step-n, h3, p) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.page-coding .steps-anim .step-dots span {
+  transform: scale(0);
+}
+.page-coding .steps-anim .step-dots::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background-image: radial-gradient(circle, var(--accent) 4px, transparent 4.5px);
+  background-size: 16px 16px;
+}
+.page-coding .steps-anim.is-in .step-n {
+  animation: step-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d) forwards;
+}
+.page-coding .steps-anim.is-in .step-dots span {
+  animation: step-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--d) + 0.15s) forwards;
+}
+.page-coding .steps-anim.is-in .step-dots::after {
+  animation: step-sweep 0.9s steps(18, end) calc(var(--d) + 0.3s) forwards;
+}
+.page-coding .steps-anim.is-in h3 {
+  animation: step-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d) + 0.3s) forwards;
+}
+.page-coding .steps-anim.is-in p {
+  animation: step-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d) + 0.42s) forwards;
+}
+@keyframes step-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes step-pop {
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes step-sweep {
+  0% {
+    width: 0;
+    opacity: 1;
+  }
+  65% {
+    width: 100%;
+    opacity: 1;
+  }
+  100% {
+    width: 100%;
+    opacity: 0;
+  }
+}
+
 /* ---------------------------------------------------------------- formats */
 .page-coding .fmts {
   margin: clamp(40px, 4.6vw, 60px) auto 0;
@@ -665,13 +727,84 @@ html[data-theme='light'] body:has(.page-coding) {
   text-transform: uppercase;
   text-decoration: none;
 }
+/* a status, not an action: muted grey outline, no fill */
 .page-coding .fmt-btn:disabled {
+  background: transparent;
+  color: color-mix(in srgb, var(--c-ink) 48%, transparent); /* neutral grey in both themes */
+  box-shadow: inset 0 0 0 1px var(--c-rule-strong);
   cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------- teachers */
+/* the page's own background (white, or near-black in dark mode); the portraits are cut-outs, so they sit on it */
+/* title, portraits and bios fit one screen: tighter section padding, portraits sized from the screen height */
+.page-coding .teach {
+  padding-top: clamp(48px, 6vh, 80px);
+  padding-bottom: clamp(48px, 6vh, 80px);
+}
+.page-coding .teach-list {
+  list-style: none;
+  margin: clamp(24px, 3.5vh, 48px) auto 0;
+  padding: 0;
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: clamp(48px, 6vw, 96px);
+}
+.page-coding .teach-pic img {
+  display: block;
+  /* what's left of the screen after the header, title and bios; never wider than the column */
+  height: clamp(240px, calc(100svh - 430px), 600px);
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 800 / 1100;
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: bottom;
+  /* the hoodie fades out at the bottom instead of ending on a hard cut */
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+}
+/* name and "— role" at the top left of the column, above the portrait */
+.page-coding .teach-head {
+  padding: 0 clamp(8px, 2vw, 32px);
+}
+.page-coding .teach-head h3 {
+  margin: 0;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.15;
+  color: var(--c-strong);
+}
+.page-coding .teach .teach-head h3 {
+  font-family: var(--body) !important; /* the page's serif, not the Anton heading rule */
+}
+/* the second teacher mirrors the first: name and role at the top right */
+.page-coding .teach-list > li:nth-child(even) .teach-head {
+  text-align: right;
+}
+.page-coding .teach-role {
+  margin: 6px 0 0;
+  font-size: 17px;
+  color: var(--c-text-2);
+}
+.page-coding .teach-role em {
+  font-style: italic;
+  color: var(--accent);
+}
+.page-coding .teach-pic {
+  margin-top: clamp(4px, 1vh, 12px);
+}
+.page-coding .teach-bio {
+  margin: 8px clamp(8px, 2vw, 32px) 0 calc(clamp(8px, 2vw, 32px) + clamp(20px, 3vw, 44px));
+  max-width: 40ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--c-text-2);
 }
 
 /* ---------------------------------------------------------------- projects */
 .page-coding .proj {
-  padding: clamp(72px, 8vw, 112px) clamp(20px, 4vw, 56px) 0;
+  padding: clamp(72px, 8vw, 112px) clamp(20px, 4vw, 56px) clamp(64px, 7vw, 112px); /* bottom: room before the questions */
   border-top: 1px solid var(--c-rule-soft);
 }
 .page-coding .fan {

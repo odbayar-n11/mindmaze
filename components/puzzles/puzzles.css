@@ -21,8 +21,8 @@ html:has(.page-puzzles) {
   --edu-muted: #4b4b4b;
   --card: #ffffff;
   --wood-shadow: rgba(40, 28, 10, 0.32);
-  --display: "Instrument Serif", Georgia, serif;
-  --body: "Instrument Serif", Georgia, serif;
+  --display: "Instrument Serif", "Noto Serif", Georgia, serif;
+  --body: "Instrument Serif", "Noto Serif", Georgia, serif;
   --nav-h: 65px;
 }
 @media (prefers-color-scheme: dark) {
@@ -122,7 +122,7 @@ body:has(.page-puzzles) {
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 32px;
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Instrument Serif", "Noto Serif", Georgia, serif;
 }
 /* logo + light/dark switch | links | language + contact. From 861px (the links are hidden below it):
    three columns, the outer two equal, so the links sit in the exact middle (as on the homepage and /coding). */
@@ -190,7 +190,7 @@ body:has(.page-puzzles) {
   display: block;
   padding: 12px 0;
   text-decoration: none;
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Instrument Serif", "Noto Serif", Georgia, serif;
   font-weight: 500;
   font-size: 13px;
   letter-spacing: 0.16em;
@@ -256,7 +256,7 @@ body:has(.page-puzzles) {
   color: #ffffff;
   text-decoration: none;
   font:
-    600 12px/1 "Instrument Serif", Georgia, serif;
+    600 12px/1 "Instrument Serif", "Noto Serif", Georgia, serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   border: 0;
@@ -796,7 +796,7 @@ body:has(.page-puzzles) {
   align-items: flex-end;
   gap: 6px;
   margin: 0;
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Instrument Serif", "Noto Serif", Georgia, serif;
 }
 .page-puzzles .edu-part span {
   font-weight: 700;
@@ -811,12 +811,12 @@ body:has(.page-puzzles) {
   letter-spacing: -0.03em;
 }
 .page-puzzles .edu-kicker {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Instrument Serif", "Noto Serif", Georgia, serif;
   font-size: 20px;
   margin: 0 0 2px;
 }
 .page-puzzles #edu h2 {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Instrument Serif", "Noto Serif", Georgia, serif;
   font-weight: 800;
   text-transform: uppercase;
   font-size: clamp(34px, 5vw, 50px);
@@ -841,7 +841,7 @@ body:has(.page-puzzles) {
   align-items: center;
   gap: 12px;
   font:
-    500 19px "Instrument Serif", Georgia, serif;
+    500 19px "Instrument Serif", "Noto Serif", Georgia, serif;
   margin: 0 0 16px;
 }
 .page-puzzles .edu-h::before {
@@ -899,12 +899,12 @@ body:has(.page-puzzles) {
 }
 .page-puzzles .learn .n {
   font:
-    700 28px/1 "Instrument Serif", Georgia, serif;
+    700 28px/1 "Instrument Serif", "Noto Serif", Georgia, serif;
   color: var(--edu-red);
 }
 .page-puzzles .learn h3 {
   font:
-    700 13.5px "Instrument Serif", Georgia, serif;
+    700 13.5px "Instrument Serif", "Noto Serif", Georgia, serif;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   margin: 12px 0 8px;
@@ -945,7 +945,7 @@ body:has(.page-puzzles) {
 .page-puzzles .stats b {
   display: block;
   font:
-    700 40px/1 "Instrument Serif", Georgia, serif;
+    700 40px/1 "Instrument Serif", "Noto Serif", Georgia, serif;
   font-variant-numeric: tabular-nums;
 }
 .page-puzzles .stats span {
@@ -966,7 +966,7 @@ body:has(.page-puzzles) {
 .page-puzzles .quotes blockquote {
   margin: 0;
   font:
-    italic 500 16px "Instrument Serif", Georgia, serif;
+    italic 500 16px "Instrument Serif", "Noto Serif", Georgia, serif;
 }
 .page-puzzles .quotes figcaption {
   margin-top: 12px;
@@ -1044,7 +1044,7 @@ body:has(.page-puzzles) {
 }
 /* Register for our event: same layout as the Coding page's "Apply for online coding" */
 .page-puzzles .reg {
-  --mono: "Instrument Serif", Georgia, serif;
+  --mono: "Instrument Serif", "Noto Serif", Georgia, serif;
   padding-block: clamp(64px, 7vw, 112px);
 }
 .page-puzzles .reg-grid {
@@ -1149,7 +1149,7 @@ body:has(.page-puzzles) {
 .page-puzzles .reg-facts dd {
   margin: 6px 0 0;
   font:
-    500 16px "Instrument Serif", Georgia, serif;
+    500 16px "Instrument Serif", "Noto Serif", Georgia, serif;
   color: var(--ink);
 }
 .page-puzzles .reg-facts a {
@@ -1235,7 +1235,7 @@ body:has(.page-puzzles) {
   background: var(--ink);
   color: var(--bg);
   font:
-    600 15px "Instrument Serif", Georgia, serif;
+    600 15px "Instrument Serif", "Noto Serif", Georgia, serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }

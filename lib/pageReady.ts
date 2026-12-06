@@ -24,6 +24,7 @@ export function revealGate(maxMs: number): Promise<void> {
 /** Pictures each page paints as CSS backgrounds right away: fetched the moment its link is clicked. */
 const PAGE_PICTURES: Record<string, (dark: boolean) => string[]> = {
   '/puzzles': (dark) => ['/img/hero-waves.jpg', dark ? '/img/bg-steppe-dunes-night.webp' : '/img/bg-steppe-dunes.webp'],
+  '/puzzles/hologram': () => ['/img/bg-misty-hills.jpg'],
 };
 
 const loading = new Map<string, Promise<void>>();

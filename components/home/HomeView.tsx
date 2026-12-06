@@ -16,7 +16,7 @@ export default function HomeView({ v }: { v: HomeVals }) {
     <div className="page-home">
       <div
         style={{
-          fontFamily: "'Instrument Serif', Georgia, serif",
+          fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif",
           color: 'var(--hm-ink)',
           background: 'var(--hm-bg)',
           minWidth: '0',

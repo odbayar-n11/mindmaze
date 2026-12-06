@@ -1,66 +1,99 @@
 /* Signup + login (components/signup/AuthLayout.tsx), scoped to .page-signup.
-   Colours follow the home cover: navy #0B1528 / #072039, red #E2574C / #8B0F0F, white. */
+   A white page with one rounded card: the illustration inset on the left, the form on the right.
+   Accent colours follow the site: navy #072039, red #E2574C. */
 .page-signup {
-  --su-navy: #072039;
-  --su-navy-deep: #0b1528;
   --su-red: #e2574c;
-  --su-red-deep: #8b0f0f;
-  --su-bg: #ffffff;
-  --su-ink: #072039;
-  --su-muted: #5b6472;
-  --su-line: rgba(7, 32, 57, 0.18);
-  --su-field: #ffffff;
+  --su-page: #ffffff;
+  --su-card: #ffffff;
+  --su-card-edge: rgba(7, 32, 57, 0.08);
+  --su-card-shadow: 0 24px 60px -24px rgba(7, 32, 57, 0.22), 0 2px 8px rgba(7, 32, 57, 0.05);
+  --su-ink: #0b1528;
+  --su-muted: #6b7280;
+  --su-line: #d5d9df;
   --su-error-bg: rgba(139, 15, 15, 0.06);
   --su-error: #8b0f0f;
-  --su-btn: #072039;
+  --su-btn: #0b1528;
   --su-btn-ink: #ffffff;
+  --su-logo: brightness(0);
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme='light']) .page-signup {
-    --su-bg: #10151f;
+    --su-page: #0b0f17;
+    --su-card: #121824;
+    --su-card-edge: rgba(243, 239, 230, 0.08);
+    --su-card-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
     --su-ink: #f3efe6;
-    --su-muted: #aaa498;
+    --su-muted: #a3a9b4;
     --su-line: rgba(243, 239, 230, 0.2);
-    --su-field: #0c111a;
     --su-error-bg: rgba(240, 133, 122, 0.1);
     --su-error: #f0857a;
     --su-btn: #f3efe6;
     --su-btn-ink: #0b1528;
+    --su-logo: brightness(0) invert(1);
   }
 }
 html[data-theme='dark'] .page-signup {
-  --su-bg: #10151f;
+  --su-page: #0b0f17;
+  --su-card: #121824;
+  --su-card-edge: rgba(243, 239, 230, 0.08);
+  --su-card-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
   --su-ink: #f3efe6;
-  --su-muted: #aaa498;
+  --su-muted: #a3a9b4;
   --su-line: rgba(243, 239, 230, 0.2);
-  --su-field: #0c111a;
   --su-error-bg: rgba(240, 133, 122, 0.1);
   --su-error: #f0857a;
   --su-btn: #f3efe6;
   --su-btn-ink: #0b1528;
+  --su-logo: brightness(0) invert(1);
 }
 
+/* the page is exactly one screen tall and never scrolls: the card stays put */
+html:has(.page-signup),
+body:has(.page-signup) {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 body:has(.page-signup) {
   margin: 0;
-  background: var(--su-navy-deep, #0b1528);
+  background: var(--su-page, #ffffff);
 }
 .page-signup {
-  min-height: 100vh;
-  min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(380px, 1fr);
-  background: var(--su-bg);
+  place-items: center;
+  padding: clamp(16px, 4vw, 48px);
+  box-sizing: border-box;
+  background: var(--su-page);
   color: var(--su-ink);
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: 'Poppins', 'Onest', system-ui, sans-serif;
 }
 
-/* ---------------------------------------------------------------- left: the cover */
+/* ---------------------------------------------------------------- the card */
+.page-signup .su-shell {
+  width: 100%;
+  max-width: 1080px;
+  /* the same size on both pages (the login card's original size), never taller than the screen */
+  height: min(660px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr); /* contents never stretch the card */
+  gap: clamp(16px, 2vw, 28px);
+  padding: clamp(12px, 1.4vw, 18px);
+  box-sizing: border-box;
+  background: var(--su-card);
+  border: 1px solid var(--su-card-edge);
+  border-radius: 32px;
+  box-shadow: var(--su-card-shadow);
+}
+
+/* left: the illustration, inset with rounded corners */
 .page-signup .su-art {
   position: relative;
   overflow: hidden;
-  background: var(--su-navy-deep);
-  color: #ffffff;
-  min-height: 100svh;
+  border-radius: 22px;
+  background: #3f5f94;
 }
 .page-signup .su-art-img {
   position: absolute;
@@ -68,184 +101,188 @@ body:has(.page-signup) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 68% 50%; /* the girl and her puzzle sit in view beside the title */
-  filter: contrast(1.08) saturate(1.08);
-}
-.page-signup .su-art-wash {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(11, 21, 40, 0.6) 0%, rgba(11, 21, 40, 0) 26%),
-    linear-gradient(180deg, rgba(11, 21, 40, 0) 55%, rgba(11, 21, 40, 0.45) 100%),
-    linear-gradient(90deg, rgba(11, 21, 40, 0.7) 0%, rgba(11, 21, 40, 0.35) 50%, rgba(11, 21, 40, 0) 85%);
-}
-.page-signup .su-logo {
-  position: absolute;
-  z-index: 1;
-  top: 24px;
-  left: clamp(24px, 5vw, 64px);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.page-signup .su-logo-word {
-  display: block;
-  height: 28px;
-  width: auto;
-  filter: brightness(0) invert(1);
-}
-.page-signup .su-logo-mark {
-  display: block;
-  height: 33px;
-  width: 40px;
-}
-.page-signup .su-art-title {
-  position: absolute;
-  z-index: 1;
-  left: clamp(24px, 5vw, 64px);
-  right: 24px;
-  bottom: clamp(40px, 9vh, 96px);
-}
-.page-signup .su-art-name {
-  margin: 0;
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: clamp(56px, 6vw, 92px);
-  line-height: 0.98;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  text-shadow: 0 2px 28px rgba(11, 21, 40, 0.55), 0 1px 3px rgba(11, 21, 40, 0.35);
-}
-.page-signup .su-rule {
-  display: block;
-  width: 72px;
-  height: 4px;
-  margin-top: 24px;
-  background: var(--su-red);
-}
-.page-signup .su-art-lead {
-  margin: 22px 0 0;
-  max-width: 380px;
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: clamp(18px, 1.5vw, 22px);
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 16px rgba(11, 21, 40, 0.6);
+  object-position: 66% 50%; /* the woman, the moon and her puzzle in view */
 }
 
-/* ---------------------------------------------------------------- right: the form */
+/* right: the form */
 .page-signup .su-panel {
   position: relative;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 72px clamp(16px, 5vw, 72px) 48px;
-  background: var(--su-bg);
-  /* a thin red-and-navy edge where the panel meets the cover */
-  box-shadow: inset 4px 0 0 var(--su-red);
+  padding: 36px clamp(8px, 3vw, 48px) 16px;
 }
 .page-signup .su-back {
   position: absolute;
-  top: 28px;
-  right: clamp(16px, 5vw, 72px);
-  font-size: 13px;
+  top: 10px;
+  right: 10px;
+  font-size: 12px;
   color: var(--su-muted);
   text-decoration: none;
-  letter-spacing: 0.02em;
 }
 .page-signup .su-back:hover {
   color: var(--su-red);
 }
 .page-signup .su-card {
   width: 100%;
-  max-width: 400px;
+  max-width: 360px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  align-items: stretch;
 }
-.page-signup .su-eyebrow {
-  margin: 0;
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: 15px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--su-red);
+.page-signup .su-logo {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.page-signup .su-logo img {
+  display: block;
+  width: auto;
+  filter: var(--su-logo);
+}
+.page-signup .su-logo-mark {
+  height: 22px;
+}
+.page-signup .su-logo-word {
+  height: 28px;
 }
 .page-signup h1 {
-  margin: -8px 0 0;
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(38px, 4vw, 48px);
-  line-height: 1.05;
+  margin: 28px 0 0;
+  font-family: 'Poppins', 'Onest', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(26px, 2.4vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
   color: var(--su-ink);
 }
-.page-signup .su-card .su-rule {
-  width: 48px;
-  height: 3px;
-  margin-top: -4px;
-}
 .page-signup .su-sub {
-  margin: 0 0 6px;
-  font-size: 14px;
-  line-height: 1.6;
+  margin: 8px auto 0;
+  max-width: 42ch;
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: center;
   color: var(--su-muted);
 }
+.page-signup .su-fields {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* the signup form has four fields: tighter spacing so it fits the same card as login */
+.page-signup .su-card:has(.su-fields > label:nth-of-type(4)) h1 {
+  margin-top: 12px;
+  font-size: clamp(24px, 2.2vw, 28px);
+}
+.page-signup .su-card:has(.su-fields > label:nth-of-type(4)) .su-fields {
+  margin-top: 14px;
+  gap: 10px;
+}
+.page-signup .su-card:has(.su-fields > label:nth-of-type(4)) label {
+  gap: 2px;
+}
+.page-signup .su-card:has(.su-fields > label:nth-of-type(4)) input {
+  padding: 5px 0 6px;
+}
+.page-signup .su-card:has(.su-fields > label:nth-of-type(4)) .su-foot {
+  margin-top: 14px;
+}
+
+/* fields: a small label above, an underline instead of a box */
 .page-signup label {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 4px;
   font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--su-ink);
+  color: var(--su-muted);
 }
 .page-signup input {
-  padding: 13px 14px;
-  background: var(--su-field);
-  border: 1px solid var(--su-line);
-  border-radius: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 0 9px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--su-line);
+  border-radius: 0;
   color: var(--su-ink);
   font: inherit;
   font-size: 15px;
-  letter-spacing: normal;
-  text-transform: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.15s;
+}
+.page-signup input::placeholder {
+  color: var(--su-muted);
+  opacity: 0.6;
 }
 .page-signup input:hover {
-  border-color: var(--su-muted);
+  border-bottom-color: var(--su-muted);
 }
 .page-signup input:focus {
   outline: none;
-  border-color: var(--su-red);
-  box-shadow: 0 0 0 3px rgba(226, 87, 76, 0.18);
+  border-bottom-color: var(--su-ink);
+  box-shadow: 0 1px 0 var(--su-ink);
 }
-.page-signup button {
-  margin-top: 4px;
-  padding: 14px;
+.page-signup .su-pass {
+  position: relative;
+  display: block;
+}
+.page-signup .su-pass input {
+  padding-right: 34px;
+}
+.page-signup .su-eye {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--su-muted);
+  cursor: pointer;
+}
+.page-signup .su-eye:hover,
+.page-signup .su-eye[aria-pressed='true'] {
+  color: var(--su-ink);
+}
+.page-signup .su-eye:focus-visible {
+  outline: 2px solid var(--su-red);
+  outline-offset: 1px;
+}
+
+/* the pill button */
+.page-signup .su-submit {
+  margin-top: 10px;
+  padding: 15px;
   background: var(--su-btn);
   color: var(--su-btn-ink);
   border: 0;
-  border-radius: 6px;
+  border-radius: 999px;
   font: inherit;
   font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-weight: 500;
   cursor: pointer;
   transition: background 0.2s, color 0.2s, transform 0.1s;
 }
-.page-signup button:hover:not(:disabled) {
+.page-signup .su-submit:hover:not(:disabled) {
   background: var(--su-red);
   color: #ffffff;
 }
-.page-signup button:active:not(:disabled) {
+.page-signup .su-submit:active:not(:disabled) {
   transform: translateY(1px);
 }
-.page-signup button:focus-visible {
+.page-signup .su-submit:focus-visible {
   outline: 2px solid var(--su-red);
   outline-offset: 3px;
 }
-.page-signup button:disabled {
+.page-signup .su-submit:disabled {
   opacity: 0.65;
   cursor: wait;
 }
@@ -253,80 +290,54 @@ body:has(.page-signup) {
   margin: 0;
   padding: 10px 12px;
   border-left: 3px solid var(--su-error);
+  border-radius: 4px;
   background: var(--su-error-bg);
   color: var(--su-error);
   font-size: 13px;
   line-height: 1.5;
 }
 .page-signup .su-foot {
-  margin: 4px 0 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--su-line);
-  font-size: 14px;
-  color: var(--su-muted);
+  margin: 36px 0 0;
+  font-size: 12px;
   text-align: center;
+  color: var(--su-muted);
 }
 .page-signup .su-link {
-  color: var(--su-red);
+  margin-left: 4px;
+  color: var(--su-ink);
   font-weight: 600;
   text-decoration: none;
 }
 .page-signup .su-link:hover {
-  text-decoration: underline;
+  color: var(--su-red);
 }
 
-/* ---------------------------------------------------------------- tablets: narrower cover */
-@media (max-width: 1024px) {
-  .page-signup {
-    grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1fr);
-  }
-  .page-signup .su-art-title {
-    right: 24px;
-  }
-}
-
-/* ---------------------------------------------------------------- phones: the cover is a short band above the form */
+/* ---------------------------------------------------------------- phones: the picture becomes a band above the form */
 @media (max-width: 760px) {
   .page-signup {
+    padding: 12px;
+    place-items: start stretch;
+  }
+  .page-signup .su-shell {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+    border-radius: 26px;
   }
   .page-signup .su-art {
-    min-height: 0;
-    height: 240px;
+    height: 200px;
+    border-radius: 18px;
   }
   .page-signup .su-art-img {
-    object-position: 50% 40%;
-  }
-  .page-signup .su-art-wash {
-    background: linear-gradient(180deg, rgba(11, 21, 40, 0.65) 0%, rgba(11, 21, 40, 0.35) 60%, rgba(11, 21, 40, 0.55) 100%);
-  }
-  .page-signup .su-logo {
-    top: 16px;
-    left: 16px;
-  }
-  .page-signup .su-art-title {
-    left: 16px;
-    right: 16px;
-    top: auto;
-    bottom: 20px;
-    translate: none;
-  }
-  .page-signup .su-art-name {
-    font-size: 44px;
-  }
-  .page-signup .su-rule {
-    margin-top: 12px;
-  }
-  .page-signup .su-art-lead {
-    display: none;
+    object-position: 60% 30%;
   }
   .page-signup .su-panel {
-    padding: 56px 16px 40px;
-    box-shadow: inset 0 4px 0 var(--su-red);
+    padding: 44px 8px 24px;
+    overflow-y: auto; /* the page stays still; only the form scrolls if a small phone can't show it all */
+    align-items: flex-start;
   }
   .page-signup .su-back {
-    top: 20px;
-    right: 16px;
+    top: 4px;
+    right: 4px;
   }
 }

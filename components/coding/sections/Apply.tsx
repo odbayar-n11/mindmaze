@@ -1,4 +1,5 @@
 import type { CodingVals } from '../CodingPage';
+import { requireLogin } from '@/lib/auth';
 
 export default function Apply({ v }: { v: CodingVals }) {
   const { t } = v;
@@ -42,7 +43,9 @@ export default function Apply({ v }: { v: CodingVals }) {
             <textarea rows={2} />
           </label>
           <div className="aform-end">
-            <button type="button">{t.applyNow}</button>
+            <button type="button" onClick={() => requireLogin('apply', '/coding#apply')}>
+              {t.applyNow}
+            </button>
             <p>{t.applyMeta}</p>
           </div>
         </form>

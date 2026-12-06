@@ -9,7 +9,7 @@ const inter = Inter({
   subsets: ['latin', 'cyrillic', 'cyrillic-ext'],
   variable: '--font-inter',
 });
-const mono = JetBrains_Mono({ weight: ['400', '500'], subsets: ['latin'], variable: '--font-mono' });
+const mono = JetBrains_Mono({ weight: ['400', '500'], subsets: ['latin', 'cyrillic'], variable: '--font-mono' });
 
 /** class names that define --font-inter and --font-mono (set on the page root) */
 export const fontVars = [inter.variable, mono.variable].join(' ');

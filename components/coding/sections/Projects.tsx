@@ -13,7 +13,7 @@ const FAN = [
 ];
 
 export default function Projects({ v }: { v: CodingVals }) {
-  const { stats, t } = v;
+  const { t } = v;
   return (
     <section id="projects" className="proj">
       <div className="wrap">
@@ -39,14 +39,6 @@ export default function Projects({ v }: { v: CodingVals }) {
           <FilmReel projects={v.projects} viewLabel={t.viewP} alt={t.stripAlt} padX="0" />
           <figcaption>{t.stripCap}</figcaption>
         </figure>
-        <dl className="stats">
-          {stats.map((s) => (
-            <div key={s.n}>
-              <dt>{s.n}</dt>
-              <dd>{s.label}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

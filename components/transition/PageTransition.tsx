@@ -20,6 +20,11 @@ const DEST: Record<string, [string, string]> = {
   '/puzzles/hologram': ['Hologram Puzzle', 'Голограм оньсого'],
 };
 
+// login and signup swap straight to each other, with no cover and no fade (a plain client-side route
+// change); going to or from them from any other page still plays the cover
+const AUTH_PAGES = new Set(['/login', '/signup']);
+const isAuthSwap = (from: string, to: string) => AUTH_PAGES.has(from) && AUTH_PAGES.has(to);
+
 const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const windowLoaded = () =>
@@ -145,18 +150,23 @@ export default function PageTransition({ children }: { children: ReactNode }) {
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
       e.preventDefault();
+      if (isAuthSwap(window.location.pathname, url.pathname)) {
+        if (!busy.current) router.push(url.pathname + url.search + url.hash);
+        return;
+      }
       void go(url.href);
     };
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);
-  }, [go]);
+  }, [go, router]);
 
   // the new page has mounted; back/forward navigations get a short fade-up instead
   useEffect(() => {
     if (pathname === lastPath.current) return;
+    const from = lastPath.current;
     lastPath.current = pathname;
     if (arrived.current) arrived.current(pathname);
-    else if (!busy.current && shell.current && !prefersReducedMotion()) {
+    else if (!busy.current && shell.current && !prefersReducedMotion() && !isAuthSwap(from, pathname)) {
       shell.current.animate(
         [
           { opacity: 0, transform: 'translate3d(0,24px,0)' },

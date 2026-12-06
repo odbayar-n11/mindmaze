@@ -5,7 +5,7 @@
    right), and the contact footer keeps its two-column layout. */
 .mm.mm :is(h1, h2),
 .mm.mm :is(h1, h2) * {
-  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif !important;
+  font-family: 'Poppins', 'Onest', 'Montserrat', system-ui, sans-serif !important;
 }
 .mm.mm :is(h1, h2) {
   font-weight: 700 !important;

@@ -1,4 +1,8 @@
 import type { HomeVals } from '../HomePage';
+import { requireLogin, type GatedAction } from '@/lib/auth';
+
+// the three cards, in order: schools, students, partners
+const GATED: GatedAction[] = ['workshop', 'chapter', 'partner'];
 
 export default function Involved({ v }: { v: HomeVals }) {
   const { involve, t } = v;
@@ -23,14 +27,14 @@ export default function Involved({ v }: { v: HomeVals }) {
       >
         <div style={{ minWidth: '0' }}>
           <div
-            style={{ marginTop: '0', fontFamily: "'Instrument Serif', Georgia, serif", fontSize: '26px' }}
+            style={{ marginTop: '0', fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif", fontSize: '26px' }}
           >
             {t.involvedEyebrow}
           </div>
           <h2
             style={{
               margin: '10px 0 0',
-              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif",
               fontWeight: '400',
               fontSize: 'clamp(34px, 4vw, 56px)',
               lineHeight: '1.05',
@@ -67,7 +71,13 @@ export default function Involved({ v }: { v: HomeVals }) {
                 <b>MindMaze</b>
                 <small>{t.involvedWhere}</small>
               </div>
-              <a href="#contact" className="inv-btn">
+              <a
+                href="#contact"
+                className="inv-btn"
+                onClick={(e) => {
+                  if (!requireLogin(GATED[i] ?? 'workshop', '/#contact')) e.preventDefault(); // logged out: the log-in alert instead
+                }}
+              >
                 {g.cta}
               </a>
             </div>

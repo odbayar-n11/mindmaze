@@ -2,18 +2,20 @@ import type { HomeVals } from '../HomePage';
 
 export default function Impact({ v }: { v: HomeVals }) {
   const {
-    cardEnter,
-    cardLeave,
+    cardImg,
+    cardImgPos,
     cardPos,
-    cardProjects,
     cardRegion,
+    cardSchools,
+    showCard,
     mqNextA,
     mqPauseA,
     mqPlayA,
     programs,
     provinces,
+    schoolPins,
+    ubDot,
     setTrackA,
-    showCard,
     stats,
     success,
     t,
@@ -44,7 +46,7 @@ export default function Impact({ v }: { v: HomeVals }) {
             <h2
               style={{
                 margin: '0 0 0 clamp(14px, 2vw, 28px)',
-                fontFamily: "'Instrument Serif', Georgia, serif",
+                fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif",
                 fontWeight: '400',
                 fontSize: 'clamp(34px, 4vw, 56px)',
                 lineHeight: '1.05',
@@ -90,73 +92,10 @@ export default function Impact({ v }: { v: HomeVals }) {
                     src={item.img}
                     alt={item.alt}
                     loading="eager"
-                    style={{ display: 'block', height: '270px', width: item.w, objectFit: 'cover' }}
+                    style={{ display: 'block', height: 'clamp(240px, 26vw, 380px)', width: 'auto', aspectRatio: `${parseInt(item.w, 10)} / 380`, objectFit: 'cover' }}
                   />
                 </div>
               </figure>
-            ))}
-          </div>
-        </div>
-        <div
-          style={{
-            position: 'absolute',
-            inset: '0',
-            pointerEvents: 'none',
-            display: 'flex',
-            alignItems: 'flex-end',
-            background:
-              'linear-gradient(to top, rgba(11,21,40,0.9) 0%, rgba(11,21,40,0.55) 42%, rgba(11,21,40,0) 78%)',
-          }}
-        >
-          <div
-            style={{
-              width: '100%',
-              boxSizing: 'border-box',
-              padding: '0 calc(var(--inset) + max(clamp(24px, 5vw, 64px), calc((100% - 2 * var(--inset) - 1360px) / 2))) 24px',
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'center',
-              gap: '14px clamp(56px, 16vw, 280px)',
-              textAlign: 'center',
-            }}
-          >
-            {stats?.map((item, i) => (
-              <div key={i}>
-                <span
-                  aria-hidden="true"
-                  style={{
-                    display: 'block',
-                    width: '28px',
-                    height: '6px',
-                    margin: '0 auto',
-                    background: item.sq,
-                  }}
-                />
-                <div
-                  style={{
-                    marginTop: '12px',
-                    fontWeight: '700',
-                    fontSize: 'clamp(38px, 4.4vw, 60px)',
-                    lineHeight: '1',
-                    letterSpacing: '-0.02em',
-                    color: '#FFFFFF',
-                  }}
-                >
-                  {item.num}
-                </div>
-                <div
-                  style={{
-                    marginTop: '8px',
-                    fontSize: '14px',
-                    fontWeight: '500',
-                    letterSpacing: '0.2em',
-                    textTransform: 'uppercase',
-                    color: '#F3EFE6',
-                  }}
-                >
-                  {item.label}
-                </div>
-              </div>
             ))}
           </div>
         </div>
@@ -185,7 +124,7 @@ export default function Impact({ v }: { v: HomeVals }) {
       <div
         id="where"
         style={{
-          marginTop: 'clamp(28px, 3vw, 44px)',
+          marginTop: 'clamp(96px, 10vw, 160px)', /* room between the photo strip and the list */
           padding: '0 max(clamp(24px, 5vw, 64px), calc((100% - 1360px) / 2))',
         }}
       >
@@ -193,19 +132,34 @@ export default function Impact({ v }: { v: HomeVals }) {
           id="programs"
           style={{ display: 'flex', flexWrap: 'wrap', gap: '32px 72px', alignItems: 'flex-start' }}
         >
-          <div style={{ flex: '2 1 560px', minWidth: '0', display: 'flex', flexDirection: 'column' }}>
+          {/* the two programmes side by side, each a column: number, title, text (and the school tags) */}
+          <div
+            style={{
+              flex: '1 1 100%',
+              minWidth: '0',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
+              gap: '0 clamp(32px, 5vw, 72px)',
+              borderTop: '1px solid var(--hm-rule)',
+            }}
+          >
             {programs?.map((item, i) => (
               <div
                 key={i}
-                style={{ display: 'flex', gap: '28px', padding: '26px 0', borderBottom: '1px solid var(--hm-rule)' }}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '16px',
+                  padding: '26px 0',
+                  borderBottom: '1px solid var(--hm-rule)',
+                }}
               >
                 <div
                   style={{
                     fontWeight: '700',
                     fontSize: '44px',
                     lineHeight: '0.9',
-                    minWidth: '64px',
-                    color: 'var(--hm-red)',
+                    color: '#e2574c', // the Log in button's coral
                   }}
                 >
                   {item.n}
@@ -215,7 +169,7 @@ export default function Impact({ v }: { v: HomeVals }) {
                     <h3
                       style={{
                         margin: '0',
-                        fontFamily: "'Instrument Serif', Georgia, serif",
+                        fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif",
                         fontSize: '22px',
                         fontWeight: '400',
                         letterSpacing: '0.02em',
@@ -228,6 +182,58 @@ export default function Impact({ v }: { v: HomeVals }) {
                   <p style={{ margin: '8px 0 0', fontSize: '18px', lineHeight: '1.6', color: 'var(--hm-muted)' }}>
                     {item.text}
                   </p>
+                  {/* the headline numbers, under the classroom sessions they count */}
+                  {!item.hasSchools && stats?.length ? (
+                    <ul
+                      style={{
+                        margin: '22px 0 0',
+                        padding: '0',
+                        listStyle: 'none',
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: '24px clamp(36px, 5vw, 72px)',
+                      }}
+                    >
+                      {stats.map((st, k) => (
+                        <li key={k}>
+                          <span
+                            aria-hidden="true"
+                            style={{
+                              display: 'block',
+                              width: '40px',
+                              height: '8px',
+                              // the cream bar was drawn for the dark photo; on the page it is navy
+                              background: st.sq === '#F3EFE6' ? 'var(--hm-navy)' : st.sq,
+                            }}
+                          />
+                          <div
+                            style={{
+                              marginTop: '12px',
+                              fontWeight: '700',
+                              fontSize: 'clamp(56px, 6vw, 84px)',
+                              lineHeight: '1',
+                              letterSpacing: '-0.02em',
+                              color: 'var(--hm-title)',
+                            }}
+                          >
+                            {st.num}
+                          </div>
+                          <div
+                            style={{
+                              marginTop: '10px',
+                              fontSize: '16px',
+                              fontWeight: '500',
+                              letterSpacing: '0.2em',
+                              textTransform: 'uppercase',
+                              color: 'var(--hm-muted)',
+                            }}
+                          >
+                            {st.label}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                   {item.hasSchools ? (
                     <ul
                       style={{
@@ -265,7 +271,7 @@ export default function Impact({ v }: { v: HomeVals }) {
         </div>
         <div
           style={{
-            marginTop: '40px',
+            marginTop: 'clamp(64px, 7vw, 112px)', /* room between the programme list and the map */
             paddingTop: '36px',
             borderTop: '1px solid var(--hm-ink)',
             display: 'flex',
@@ -291,13 +297,13 @@ export default function Impact({ v }: { v: HomeVals }) {
             <figure style={{ margin: '0', position: 'relative', width: '100%' }}>
               <div style={{ position: 'relative', width: '100%', aspectRatio: '1300 / 614' }}>
                 <img
-                  className="map-img"
+                  className="map-img map-faded"
                   src="/media/755601d532d87e5f8e850f759c68f6c6.png"
                   alt="Map of Mongolia's aimags, with Töv aimag and Ulaanbaatar marked"
                   style={{ display: 'block', width: '100%', height: 'auto' }}
                 />
                 <div aria-hidden="true" style={{ position: 'absolute', inset: '0', pointerEvents: 'none' }}>
-                  {provinces?.map((pv, i) => (
+                  {provinces?.filter((pv) => pv.hasLabel).map((pv, i) => (
                     <span
                       key={i}
                       style={{
@@ -306,11 +312,12 @@ export default function Impact({ v }: { v: HomeVals }) {
                         top: `${pv.lyPct}%`,
                         transform: 'translate(-50%, -50%)',
                         whiteSpace: 'nowrap',
-                        fontFamily: "'Instrument Serif', Georgia, serif",
-                        fontWeight: '400',
+                        fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif",
                         fontSize: 'clamp(8px, 1.04vw, 16px)',
                         lineHeight: '1',
                         color: 'var(--hm-map)',
+                        opacity: pv.reached ? 1 : 0.6,
+                        fontWeight: pv.reached ? '700' : '400',
                       }}
                     >
                       {pv.label}
@@ -330,13 +337,17 @@ export default function Impact({ v }: { v: HomeVals }) {
                     overflow: 'visible',
                   }}
                 >
-                  {provinces?.map((pv, i) => (
+                  {/* hide the map picture's own Ulaanbaatar dot (painted in the page colour, under the shapes) */}
+                  {ubDot ? <circle cx={ubDot[0]} cy={ubDot[1]} r={ubDot[2]} fill="var(--hm-bg)" pointerEvents="none" /> : null}
+                  {provinces?.map((pv) => (
                     <path
-                      key={i}
+                      key={pv.name}
                       d={pv.d}
-                      fill={pv.fill}
-                      stroke={pv.stroke}
-                      strokeWidth={pv.sw}
+                      fill={pv.on ? pv.fill : 'rgba(0,0,0,0)'}
+                      /* reached aimags: a bold outline over the faded map picture; the rest ignore the mouse */
+                      stroke={pv.reached ? 'var(--hm-map)' : 'none'}
+                      strokeWidth={pv.reached ? 2.2 : 0}
+                      pointerEvents={pv.reached ? 'visiblePainted' : 'none'}
                       strokeLinejoin="round"
                       vectorEffect="non-scaling-stroke"
                       onMouseEnter={pv.enter}
@@ -344,143 +355,53 @@ export default function Impact({ v }: { v: HomeVals }) {
                       onClick={pv.click}
                       style={{ cursor: pv.cursor, transition: 'fill .15s ease' }}
                     >
-                      <title>{pv.label}</title>
                     </path>
                   ))}
+                  {/* the hovered aimag's outline, on top of every shape; it ignores the mouse so a small aimag
+                      inside it (Ulaanbaatar in Töv, Orkhon in Bulgan) can still be hovered */}
+                  {provinces
+                    ?.filter((pv) => pv.on)
+                    .map((pv) => (
+                      <path
+                        key={'hl-' + pv.name}
+                        d={pv.d}
+                        fill="none"
+                        stroke={pv.stroke}
+                        strokeWidth={pv.sw}
+                        strokeLinejoin="round"
+                        vectorEffect="non-scaling-stroke"
+                        pointerEvents="none"
+                      />
+                    ))}
+                  {/* a dot for each partner school; hover passes through to the aimag underneath */}
+                  {/* radar: two rings keep spreading out from each school and fading */}
+                  {schoolPins?.map((pin, i) => (
+                    <g key={'radar' + i} className="school-radar" pointerEvents="none" style={{ ['--d' as string]: `${(i % 4) * -1.5}s` }}>
+                      <circle cx={pin.x} cy={pin.y} r="5" vectorEffect="non-scaling-stroke" />
+                      <circle cx={pin.x} cy={pin.y} r="5" vectorEffect="non-scaling-stroke" />
+                    </g>
+                  ))}
+                  {schoolPins?.map((pin, i) => (
+                    <circle key={'pin' + i} cx={pin.x} cy={pin.y} r="5" fill="#E2574C" stroke="#fff" strokeWidth="1.5" pointerEvents="none" />
+                  ))}
                 </svg>
+                {/* hover card: the aimag's name and its partner schools, with a photo on the right (empty for now) */}
                 {showCard ? (
-                  <aside
-                    aria-live="polite"
-                    onMouseEnter={cardEnter}
-                    onMouseLeave={cardLeave}
-                    style={{
-                      position: 'absolute',
-                      ...cardPos,
-                      width: 'min(300px, 70%)',
-                      background: '#F4F4F4',
-                      color: '#1A1A1A',
-                      boxShadow: '0 22px 44px rgba(40,36,28,0.3)',
-                      zIndex: '3',
-                    }}
-                  >
-                    <div style={{ padding: '16px 20px 14px', background: '#072039', color: '#FFFFFF' }}>
-                      <div
-                        style={{
-                          fontSize: '13px',
-                          fontWeight: '500',
-                          letterSpacing: '0.2em',
-                          textTransform: 'uppercase',
-                        }}
-                      >
-                        {t.cardEyebrow}
-                      </div>
-                      <div
-                        style={{
-                          marginTop: '4px',
-                          fontWeight: '600',
-                          fontSize: '28px',
-                          letterSpacing: '0.06em',
-                          textTransform: 'uppercase',
-                        }}
-                      >
-                        {cardRegion}
-                      </div>
+                  <aside className="aimag-card" aria-live="polite" style={cardPos}>
+                    <div className="aimag-card-text">
+                      <h4>{cardRegion}</h4>
+                      <ul>
+                        {cardSchools?.map((sc, i) => (
+                          <li key={i}>{sc}</li>
+                        ))}
+                      </ul>
                     </div>
-                    <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                      {cardProjects?.map((pj, i) => (
-                        <div key={i}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                            <div
-                              style={{
-                                flex: '0 0 auto',
-                                width: '44px',
-                                height: '44px',
-                                background: 'var(--hm-ink)',
-                                color: 'var(--hm-bg)',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                              }}
-                            >
-                              <svg
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.8"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path d={pj.icon} />
-                              </svg>
-                            </div>
-                            <div style={{ minWidth: '0' }}>
-                              <div
-                                style={{
-                                  display: 'flex',
-                                  flexWrap: 'wrap',
-                                  alignItems: 'center',
-                                  gap: '8px',
-                                }}
-                              >
-                                <span style={{ fontSize: '19px', fontWeight: '600' }}>{pj.title}</span>
-                                <span
-                                  style={{
-                                    fontSize: '12px',
-                                    fontWeight: '600',
-                                    letterSpacing: '0.12em',
-                                    textTransform: 'uppercase',
-                                    padding: '3px 7px',
-                                    background: '#8B0F0F',
-                                    color: '#FFFFFF',
-                                  }}
-                                >
-                                  {pj.tag}
-                                </span>
-                              </div>
-                              <div
-                                style={{
-                                  marginTop: '3px',
-                                  fontSize: '15px',
-                                  lineHeight: '1.45',
-                                  color: 'var(--hm-muted)',
-                                }}
-                              >
-                                {pj.desc}
-                              </div>
-                            </div>
-                          </div>
-                          <a
-                            href={pj.url}
-                            target="_blank"
-                            rel="noopener"
-                            style={{
-                              marginTop: '12px',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              minHeight: '44px',
-                              background: 'var(--hm-ink)',
-                              color: 'var(--hm-bg)',
-                              textDecoration: 'none',
-                              fontWeight: '600',
-                              fontSize: '14px',
-                              letterSpacing: '0.12em',
-                              textTransform: 'uppercase',
-                              padding: '0 16px',
-                            }}
-                          >
-                            {t.openProject}
-                          </a>
-                        </div>
-                      ))}
-                    </div>
+                    <div className="aimag-card-pic">{cardImg ? <img src={cardImg} alt="" style={{ objectPosition: cardImgPos }} /> : null}</div>
                   </aside>
                 ) : null}
               </div>
               <div className="map-cap">
-                <div style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: '24px' }}>
+                <div style={{ fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif", fontSize: '24px' }}>
                   {t.cardEyebrow}
                 </div>
                 <p style={{ margin: '10px 0 0', fontSize: '18px', lineHeight: '1.6', color: 'var(--hm-muted)' }}>

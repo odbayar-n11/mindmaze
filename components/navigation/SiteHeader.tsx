@@ -178,7 +178,7 @@ export default function SiteHeader({
         zIndex: '1',
         padding: '10px max(clamp(24px, 5vw, 64px), calc((100% - 1360px) / 2)) 10px',
         borderBottom: '1px solid rgba(243,239,230,0.18)',
-        fontFamily: "'Instrument Serif', Georgia, serif",
+        fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif",
       }}
     >
       <div ref={startRef} className="site-header-start">
@@ -252,25 +252,6 @@ export default function SiteHeader({
         </button>
         ) : (
           <>
-        <a
-          href="/signup"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            minHeight: '44px',
-            background: 'transparent',
-            border: '1px solid rgba(243,239,230,0.6)',
-            color: '#F3EFE6',
-            textDecoration: 'none',
-            fontWeight: '600',
-            fontSize: '12px',
-            letterSpacing: '0.14em',
-            textTransform: 'uppercase',
-            padding: '0 22px',
-          }}
-        >
-          {isEn ? 'Sign up' : 'Бүртгүүлэх'}
-        </a>
         <a
           href={loginHref}
           style={{

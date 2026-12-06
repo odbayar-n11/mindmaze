@@ -19,7 +19,7 @@ export default function About({ v }: { v: HomeVals }) {
           <h2
             style={{
               margin: '0',
-              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif",
               fontWeight: '400',
               fontSize: 'clamp(34px, 4vw, 56px)',
               lineHeight: '1.05',

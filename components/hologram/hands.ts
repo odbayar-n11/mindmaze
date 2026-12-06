@@ -14,7 +14,26 @@ export type Tracker = {
   close: () => void;
 };
 
-export async function createTracker(): Promise<Tracker> {
+/**
+ * The tracker is loaded once and shared: the hologram page starts loading it as soon as it opens, so
+ * by the time the visitor allows the camera the model is usually already there.
+ */
+let shared: Promise<Tracker> | null = null;
+export function loadTracker(): Promise<Tracker> {
+  if (!shared) {
+    shared = createTracker();
+    shared.catch(() => (shared = null)); // a failed load can be tried again
+  }
+  return shared;
+}
+/** Frees the shared tracker (when the page closes). */
+export function releaseTracker() {
+  const p = shared;
+  shared = null;
+  p?.then((tr) => tr.close()).catch(() => {});
+}
+
+async function createTracker(): Promise<Tracker> {
   const { FilesetResolver, HandLandmarker } = await import('@mediapipe/tasks-vision');
   const files = await FilesetResolver.forVisionTasks(WASM);
   const make = (delegate: 'GPU' | 'CPU') =>

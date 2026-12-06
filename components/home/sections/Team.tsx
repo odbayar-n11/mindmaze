@@ -28,7 +28,7 @@ export default function Team({ v }: { v: HomeVals }) {
             <h2
               style={{
                 margin: '0 0 0 clamp(14px, 2vw, 28px)',
-                fontFamily: "'Instrument Serif', Georgia, serif",
+                fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif",
                 fontWeight: '400',
                 fontSize: 'clamp(34px, 4vw, 56px)',
                 lineHeight: '1.05',
@@ -146,7 +146,7 @@ export default function Team({ v }: { v: HomeVals }) {
                     <div
                       style={{
                         marginTop: '4px',
-                        fontFamily: "'Instrument Serif', Georgia, serif",
+                        fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif",
                         fontSize: '18px',
                         lineHeight: '1.4',
                         color: 'var(--hm-muted)',

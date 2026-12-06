@@ -1,7 +1,7 @@
 /* /puzzles/hologram (HoloBurr.tsx), in the same look as the other MindMaze pages: the /puzzles
-   palette (white or navy, following the site's light/dark setting), Instrument Serif for text,
-   Helvetica Neue Bold capitals for titles with the second line in blue, square buttons and cards,
-   and the square-icon eyebrow. The camera picture fills the screen when it is on. Scoped under .holo. */
+   palette (always light: this page has no dark mode), Instrument Serif for text,
+   Poppins for titles with the second line in blue, and soft tinted pills (icon + colour by meaning)
+   for every button, stat and hint. The camera picture fills the screen when it is on. Scoped under .holo. */
 .holo {
   --bg: #ffffff;
   --bg-2: #f6f3ec;
@@ -11,8 +11,18 @@
   --blue: #0b56a6;
   --coral: #e2574c;
   --panel: rgba(255, 255, 255, 0.86);
-  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --title: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  /* pill tones: text/icon colour; the pill's fill is a pale tint of it */
+  --c-pending: #e5862e;
+  --c-progress: #1683e6;
+  --c-submitted: #6a3ee8;
+  --c-review: #d69a0b;
+  --c-success: #3a9f55;
+  --c-fail: #dd4f45;
+  --c-muted: #6b6f78;
+  --c-navy: #1c3570;
+  --serif: 'Instrument Serif', 'Noto Serif', Georgia, 'Times New Roman', serif;
+  /* the site's title type (as on the homepage): Poppins, with Montserrat for Mongolian Cyrillic */
+  --title: 'Poppins', 'Onest', 'Montserrat', system-ui, sans-serif;
   position: fixed;
   inset: 0;
   overflow: hidden;
@@ -26,15 +36,32 @@
   -webkit-user-select: none;
   color-scheme: light;
 }
-html[data-theme='dark'] .holo {
-  --bg: #0d1324;
-  --bg-2: #141c33;
-  --line: #26304a;
-  --ink: #eef1f8;
-  --ink-2: #a7b0c6;
-  --blue: #5aa2f0;
-  --panel: rgba(13, 19, 36, 0.86);
-  color-scheme: dark;
+/* a soft painted landscape of misty hills: the stage behind the burr. The picture is small (736px), so it is
+   blurred a little: stretched to a large screen its JPEG blocks then read as brushwork, not pixels. Its own layer
+   (z-index -1 inside .holo's stacking context) keeps the blur off everything else. */
+.holo::after {
+  content: '';
+  position: absolute;
+  inset: -30px; /* the blur's soft edge falls outside the screen */
+  z-index: -1;
+  pointer-events: none;
+  background: url('/img/bg-misty-hills.jpg') center 60% / cover no-repeat;
+  filter: blur(6px) saturate(1.05);
+}
+/* fades the picture into the page colour behind the title bar and the buttons, so their text stays readable */
+.holo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 92%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 40%, transparent) 16%,
+    transparent 32%,
+    transparent 70%,
+    color-mix(in srgb, var(--bg) 55%, transparent) 100%
+  );
 }
 .holo-video {
   position: absolute;
@@ -46,9 +73,6 @@ html[data-theme='dark'] .holo {
   filter: grayscale(0.6) contrast(0.95) brightness(1.05);
   opacity: 0;
   transition: opacity 0.6s ease;
-}
-html[data-theme='dark'] .holo-video {
-  filter: grayscale(0.6) brightness(0.6);
 }
 .holo[data-mode='camera'] .holo-video {
   opacity: 1;
@@ -104,30 +128,41 @@ html[data-theme='dark'] .holo-video {
   opacity: 1;
 }
 
-/* the eyebrow: a small square and spaced capitals, as on /puzzles */
+/* the eyebrow: the logo mark, the MindMaze wordmark, then the page name */
 .holo-eyebrow {
   display: flex;
   align-items: center;
   gap: 12px;
   margin: 0;
-  font-size: 14px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 17px;
+  letter-spacing: 0.01em;
   color: var(--ink-2);
 }
-.holo-eyebrow i {
-  width: 13px;
-  height: 13px;
-  border: 2px solid currentColor;
+/* the MindMaze wordmark (as in the site header), in the eyebrow's colour */
+.holo-word {
+  height: 26px;
+  aspect-ratio: 384 / 379;
   flex: none;
+  margin-left: -4px;
+  background: currentColor;
+  -webkit-mask: url('/media/e909eea4bc807598c43bcab5e40cfb0b.png') center / contain no-repeat;
+  mask: url('/media/e909eea4bc807598c43bcab5e40cfb0b.png') center / contain no-repeat;
+}
+/* the MindMaze logo mark, in the eyebrow's own colour */
+.holo-eyebrow i {
+  height: 18px;
+  aspect-ratio: 400 / 296;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url('/media/2a247f25ddc10df30a8d898e98a8509a.png') center / contain no-repeat;
+  mask: url('/media/2a247f25ddc10df30a8d898e98a8509a.png') center / contain no-repeat;
 }
 .holo h1 {
   margin: 0;
   font-family: var(--title);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
   color: var(--ink);
 }
 .holo h1 em {
@@ -164,71 +199,38 @@ html[data-theme='dark'] .holo-video {
   align-items: flex-start;
   gap: 12px;
 }
-.holo-back,
-.holo .theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 0;
-  background: var(--panel);
-  color: var(--ink);
-}
-.holo-back {
-  padding: 0 18px;
-  font: 600 13px/1 var(--serif);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-.holo .theme-toggle {
-  width: 44px;
-  padding: 0;
-  cursor: pointer;
-}
-.holo-back:hover,
-.holo .theme-toggle:hover {
-  border-color: var(--blue);
-  color: var(--blue);
-}
 .holo-stats {
   display: grid;
-  grid-template-columns: auto auto;
-  gap: 6px 26px;
-  padding: 12px 18px;
-  border: 1px solid var(--line);
-  background: var(--panel);
+  gap: 8px;
 }
-.holo-stats div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.holo-stats .holo-pill {
+  height: 44px;
+  padding: 0 16px;
+  gap: 8px;
 }
 .holo-stats small {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.8;
 }
 .holo-stats b {
-  font: 700 24px/1 var(--title);
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  font: 600 18px/1 var(--title);
+  letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
 .holo-stats .holo-bar {
   grid-column: 1 / -1;
   display: block;
-  height: 3px;
-  margin-top: 4px;
-  background: var(--line);
+  height: 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--c-success) 16%, var(--bg));
   overflow: hidden;
 }
 .holo-bar i {
   display: block;
   height: 100%;
-  background: var(--blue);
+  border-radius: 99px;
+  background: var(--c-success);
   transition: width 0.4s ease;
 }
 
@@ -248,16 +250,11 @@ html[data-theme='dark'] .holo-video {
 }
 .holo-bottom p {
   margin: 0;
-  padding: 8px 18px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  font-size: 18px;
-  line-height: 1.4;
-  color: var(--ink);
-}
-.holo-bottom p.solved {
-  border-color: var(--blue);
-  color: var(--blue);
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: left;
 }
 .holo-actions {
   display: flex;
@@ -266,34 +263,20 @@ html[data-theme='dark'] .holo-video {
   gap: 10px;
   pointer-events: auto;
 }
-/* buttons: square, 15px spaced capitals, blue (or outlined), as on /puzzles */
-.holo button:not(.theme-toggle) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.holo button.holo-pill {
   min-height: 48px;
-  padding: 0 26px;
-  border: 1px solid var(--line);
-  border-radius: 0;
-  background: var(--panel);
-  color: var(--ink);
-  font: 600 15px/1 var(--serif);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  padding: 0 22px;
+  font-size: 16px;
   cursor: pointer;
-  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
-.holo button:not(.theme-toggle):hover:not(:disabled) {
-  transform: translateY(-2px);
-  border-color: var(--blue);
-}
-.holo button.primary {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
+.holo button.holo-pill:hover:not(:disabled),
+.holo-back:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--tone) 20%, var(--bg));
 }
 .holo button:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: default;
 }
 .holo button:focus-visible,
@@ -309,8 +292,7 @@ html[data-theme='dark'] .holo-video {
   left: 50%;
   translate: -50% 0;
   font: 700 clamp(40px, 7vw, 98px) / 1 var(--title);
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  letter-spacing: -0.035em;
   color: var(--blue);
   pointer-events: none;
   animation: holo-solved 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -333,6 +315,7 @@ html[data-theme='dark'] .holo-video {
   width: min(600px, 100%);
   padding: clamp(24px, 4vw, 44px);
   border: 1px solid var(--line);
+  border-radius: 22px;
   background: var(--bg);
   box-shadow: 0 24px 60px -30px rgba(14, 26, 58, 0.35);
 }
@@ -360,22 +343,43 @@ html[data-theme='dark'] .holo-video {
   font-size: 18px;
   color: var(--ink-2);
 }
-.holo-howto b {
-  display: inline-block;
-  min-width: 150px;
-  font-weight: 400;
-  font-size: 14px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--blue);
+.holo-howto li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
+.holo-howto b {
+  min-width: 150px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 11px;
+  font-size: 14px;
+  justify-content: center;
+}
+/* on the intro card the two buttons share the card's full width, half each */
 .holo-card .holo-actions {
-  justify-content: flex-start;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.holo-card .holo-actions .holo-pill {
+  width: 100%;
+  padding: 0 14px;
+}
+@media (max-width: 420px) {
+  .holo-card .holo-actions {
+    grid-template-columns: 1fr; /* stacked, still full width, when side by side would squeeze the text */
+  }
 }
 .holo-error {
-  padding: 10px 14px;
-  border: 1px solid var(--coral);
-  color: var(--coral) !important;
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 16px !important;
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+}
+.holo-error .holo-ico {
+  margin-top: 1px;
 }
 .holo-card .holo-note {
   margin: 18px 0 0;
@@ -411,14 +415,14 @@ html[data-theme='dark'] .holo-video {
 /* the level picker, styled like the buttons */
 .holo-level select {
   min-height: 48px;
-  padding: 0 40px 0 18px;
-  border: 1px solid var(--line);
-  border-radius: 0;
-  background: var(--panel)
+  padding: 0 42px 0 18px;
+  border: 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--c-muted) 14%, var(--bg))
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a8199' stroke-width='1.6'/%3E%3C/svg%3E")
     no-repeat right 16px center;
-  color: var(--ink);
-  font: 400 17px/1 var(--serif);
+  color: var(--c-muted);
+  font: 500 15px/1 var(--title);
   appearance: none;
   -webkit-appearance: none;
   cursor: pointer;
@@ -428,9 +432,9 @@ html[data-theme='dark'] .holo-video {
   outline-offset: 2px;
 }
 .holo-best {
-  font: 400 15px var(--serif);
+  font: 500 13px var(--title);
   letter-spacing: 0;
-  color: var(--ink-2);
+  opacity: 0.7;
 }
 .holo .sr-only {
   position: absolute;
@@ -442,4 +446,65 @@ html[data-theme='dark'] .holo-video {
 }
 .holo-stats {
   grid-template-columns: repeat(3, auto);
+}
+
+/* the pill: a pale tint of its tone, the label and icon in the tone itself (as in a status-badge set) */
+.holo-pill {
+  --tone: var(--c-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tone) 13%, var(--bg));
+  color: var(--tone);
+  font-family: var(--title);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  text-decoration: none;
+}
+.holo-pill[data-tone='pending'] { --tone: var(--c-pending); }
+.holo-pill[data-tone='progress'] { --tone: var(--c-progress); }
+.holo-pill:is([data-tone='submitted'], [data-tone='info']) { --tone: var(--c-submitted); }
+.holo-pill[data-tone='review'] { --tone: var(--c-review); }
+.holo-pill[data-tone='success'] { --tone: var(--c-success); }
+.holo-pill[data-tone='fail'] { --tone: var(--c-fail); }
+.holo-pill[data-tone='muted'] { --tone: var(--c-muted); }
+.holo-pill[data-tone='navy'] { --tone: var(--c-navy); }
+.holo-pill[data-tone='coral'] { --tone: var(--coral); } /* the site's Log in button colour */
+.holo-ico {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.holo-back {
+  height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+/* the dashed "in progress" ring turns while something loads */
+.holo-pill[data-spin] .holo-ico {
+  animation: holo-spin 2.4s linear infinite;
+}
+@keyframes holo-spin {
+  to { rotate: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo-pill[data-spin] .holo-ico { animation: none; }
+}
+
+/* the stats, the top-right buttons and the bottom buttons are all quiet grey; colour is kept for the hint */
+.holo-stats .holo-pill,
+.holo-side .holo-pill,
+.holo-bottom .holo-actions .holo-pill {
+  --tone: var(--c-muted);
+}
+.holo-stats .holo-bar {
+  background: color-mix(in srgb, var(--c-muted) 16%, var(--bg));
+}
+.holo-bar i {
+  background: var(--c-muted);
 }

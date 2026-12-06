@@ -95,7 +95,6 @@ export class HoloBurrScene {
   private time = 0;
   private solvedAt = -1;
   private platform: THREE.Group;
-  private dust: THREE.Points;
   private themed: (THREE.LineBasicMaterial | THREE.PointsMaterial)[] = [];
   private dark: boolean | null = null;
   private history: Step[] = [];
@@ -167,22 +166,6 @@ export class HoloBurrScene {
     this.platform.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(ticks), ringMat(0.45)));
     this.scene.add(this.platform);
 
-    const n = 160;
-    const pos = new Float32Array(n * 3);
-    for (let k = 0; k < n; k++) {
-      const r = 4 + Math.random() * 9;
-      const a = Math.random() * Math.PI * 2;
-      pos[k * 3] = Math.cos(a) * r;
-      pos[k * 3 + 1] = -6 + Math.random() * 14;
-      pos[k * 3 + 2] = Math.sin(a) * r;
-    }
-    const dg = new THREE.BufferGeometry();
-    dg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    const dustMat = new THREE.PointsMaterial({ color: 0x0b56a6, size: 0.08, transparent: true, opacity: 0.35, depthWrite: false });
-    this.themed.push(dustMat);
-    this.dust = new THREE.Points(dg, dustMat);
-    this.scene.add(this.dust);
-
     this.setLevel(0);
   }
 
@@ -208,7 +191,7 @@ export class HoloBurrScene {
       color: new THREE.Color().setHSL(0.07 + (i % 3) * 0.012, 0.42 + (i % 2) * 0.1, 0.74 + (i % 3) * 0.04),
       roughness: 0.62,
       metalness: 0,
-      emissive: new THREE.Color(0x2f7fd6),
+      emissive: new THREE.Color(0xfff6e8), // a warm white glow on the piece under the hand or mouse
       emissiveIntensity: 0,
       transparent: true,
     });
@@ -479,7 +462,6 @@ export class HoloBurrScene {
     this.platform.scale.setScalar(this.scale);
     this.platform.rotation.y = this.time * 0.12;
     this.platform.position.y = -7 * this.scale;
-    this.dust.rotation.y = this.time * 0.04;
 
     // which bar is under a hand or the mouse (not pinching): it lights up a little
     const hoverIds = new Set<number>();
@@ -513,7 +495,7 @@ export class HoloBurrScene {
       p.root.position.copy(p.shown);
       const hot = p.heldBy ? 1 : hoverIds.has(i) ? 0.6 : 0;
       p.hover += (hot - p.hover) * damp(12, dt);
-      p.mat.emissiveIntensity = p.hover * 0.14;
+      p.mat.emissiveIntensity = p.hover * 0.5; // clearly lighter when hovered (0.3), lighter still when held (0.5)
     });
 
     this.hud = {

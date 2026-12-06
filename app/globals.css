@@ -82,7 +82,7 @@ body {
 }
 .pt-dest {
   min-height: 1em;
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: 'Instrument Serif', 'Noto Serif', Georgia, serif;
   font-weight: 500;
   font-size: 13px;
   letter-spacing: 0.32em;
@@ -252,13 +252,13 @@ html:not([data-theme='dark']) [data-scroll-header][data-scrolled='true'] .theme-
 /* scrolled header in dark mode: the page's own dark colour (--hdr-dark-bg) with light text */
 html[data-theme='dark'] [data-scroll-header][data-scrolled='true'] {
   background: var(--hdr-dark-bg, #10151f) !important;
-  color: #ece7dc;
+  color: #ffffff;
   border-bottom-color: rgba(236, 231, 220, 0.14) !important;
   box-shadow: 0 3px 16px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
 }
 html[data-theme='dark'] [data-scroll-header][data-scrolled='true'] .navlink {
-  color: #ece7dc !important;
+  color: #ffffff !important;
 }
 html[data-theme='dark'] [data-scroll-header][data-scrolled='true'] .navlink:hover {
   color: #f0857a !important;
@@ -270,14 +270,14 @@ html[data-theme='dark'] [data-scroll-header][data-scrolled='true'] [role='group'
   border-color: rgba(236, 231, 220, 0.5) !important;
 }
 html[data-theme='dark'] [data-scroll-header][data-scrolled='true'] [role='group'] button {
-  color: #ece7dc !important;
+  color: #ffffff !important;
 }
 html[data-theme='dark'] [data-scroll-header][data-scrolled='true'] [role='group'] button[aria-pressed='true'] {
   color: #10151f !important;
-  background: #ece7dc !important;
+  background: #ffffff !important;
 }
 html[data-theme='dark'] [data-scroll-header][data-scrolled='true'] .theme-toggle {
-  color: #ece7dc;
+  color: #ffffff;
   border-color: rgba(236, 231, 220, 0.5);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -314,7 +314,13 @@ html[data-theme='dark'] [data-scroll-header][data-scrolled='true'] .theme-toggle
 /* One typeface for the whole site: Instrument Serif (Georgia as fallback). Form controls don't inherit fonts by default. */
 html,
 body {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: 'Instrument Serif', 'Noto Serif', Georgia, serif;
+}
+/* Mongolian letters come from Noto Serif, narrowed to Instrument Serif's slim proportions so a line of
+   Mongolian keeps the same look and length as the English. Only Noto has a width axis, so nothing else changes.
+   (Set as a variation, not font-stretch, because the many `font:` shorthands would reset font-stretch.) */
+html {
+  font-variation-settings: 'wdth' 80;
 }
 button,
 input,

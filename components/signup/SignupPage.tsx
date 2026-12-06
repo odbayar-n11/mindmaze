@@ -1,14 +1,18 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { signup, saveSession } from '@/lib/auth';
+import { signup, saveSession, safeNext } from '@/lib/auth';
 import AuthLayout from './AuthLayout';
+import PasswordInput from './PasswordInput';
 
 export default function SignupPage() {
   const [form, setForm] = useState({ username: '', email: '', password: '', confirm: '' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  // where to go once logged in: ?next= (set when an action like "Apply now" needed an account), else the homepage
+  const [next, setNext] = useState<string | null>(null);
+  useEffect(() => setNext(safeNext(new URLSearchParams(window.location.search).get('next'))), []);
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -22,7 +26,7 @@ export default function SignupPage() {
     setLoading(true);
     try {
       saveSession(await signup({ username: form.username, email: form.email, password: form.password }));
-      window.location.href = '/'; // signed up and logged in: go to the site
+      window.location.href = next ?? '/'; // signed up and logged in: go to the site
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
       setLoading(false);
@@ -31,11 +35,10 @@ export default function SignupPage() {
 
   return (
     <AuthLayout
-      eyebrow="Join MindMaze"
       title="Create your account"
       lead="Puzzles and coding, one step at a time."
       onSubmit={onSubmit}
-      footer={<>Already have an account? <Link href="/login" className="su-link">Log in</Link></>}
+      footer={<>Already have an account? <Link href={'/login' + (next ? '?next=' + encodeURIComponent(next) : '')} className="su-link">Log in</Link></>}
     >
       <label>Username
         <input value={form.username} onChange={set('username')} autoComplete="username" required />
@@ -44,13 +47,13 @@ export default function SignupPage() {
         <input type="email" value={form.email} onChange={set('email')} autoComplete="email" required />
       </label>
       <label>Password
-        <input type="password" value={form.password} onChange={set('password')} autoComplete="new-password" placeholder="At least 8 characters" required />
+        <PasswordInput value={form.password} onChange={set('password')} autoComplete="new-password" placeholder="At least 8 characters" required />
       </label>
       <label>Confirm password
-        <input type="password" value={form.confirm} onChange={set('confirm')} autoComplete="new-password" required />
+        <PasswordInput value={form.confirm} onChange={set('confirm')} autoComplete="new-password" required />
       </label>
       {error && <p className="su-error" role="alert">{error}</p>}
-      <button type="submit" disabled={loading}>{loading ? 'Creating…' : 'Sign up'}</button>
+      <button type="submit" className="su-submit" disabled={loading}>{loading ? 'Creating…' : 'Sign up'}</button>
     </AuthLayout>
   );
 }

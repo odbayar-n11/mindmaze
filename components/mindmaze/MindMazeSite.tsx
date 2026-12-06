@@ -24,7 +24,7 @@ const body = Instrument_Serif({
   subsets: ['latin'],
   variable: '--body',
   display: 'swap',
-  fallback: ['Georgia', 'Times New Roman', 'serif'],
+  fallback: ['Noto Serif', 'Georgia', 'Times New Roman', 'serif'], // Noto: the Mongolian letters
   adjustFontFallback: false,
 });
 

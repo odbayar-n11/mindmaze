@@ -30,9 +30,7 @@ export default function Formats({ v }: { v: CodingVals }) {
     <section id="formats" className="sec">
       <div className="wrap">
         <h2 className="sec-title">
-          {t.fmtT1}
-          <br />
-          {t.fmtT2}
+          {t.fmtT1} {t.fmtT2}
         </h2>
         <div className="fmts">
           <FormatCard
@@ -62,9 +60,9 @@ export default function Formats({ v }: { v: CodingVals }) {
             points={[t.c2b1, t.c2b2, t.c2b3, t.c2b4]}
             value={t.c2V}
             action={
-              <a href="#apply" className="fmt-btn">
-                {t.applyNow}
-              </a>
+              <button type="button" className="fmt-btn" disabled>
+                {t.c2Btn}
+              </button>
             }
           />
           <FormatCard

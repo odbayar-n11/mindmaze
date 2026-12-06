@@ -12,56 +12,58 @@ export function homeContent(lang: Lang) {
 
   const t = {
     heroPlace: L('Mongolia', 'Монгол'),
-    heroLead: L('MindMaze is a cultural anchor promoting Mongolian cultural heritage and cognitive exercises with traditional puzzle games.', 'MindMaze бол уламжлалт оньсон тоглоомоор дамжуулан Монголын соёлын өв болон оюун ухааны дасгалыг түгээн дэлгэрүүлдэг соёлын тулгуур юм.'),
+    heroLead: L('MindMaze is a cultural anchor promoting Mongolian cultural heritage and cognitive exercises with traditional puzzle games.', 'MindMaze уламжлалт оньсон тоглоомоор дамжуулан Монголын соёлын өвийг түгээж, хүүхдийн оюун ухааныг хөгжүүлдэг.'),
     learnMore: L('Learn more', 'Дэлгэрэнгүй'),
     playNow: L('Play now', 'Тоглох'),
     comingSoon: L('Coming soon', 'Тун удахгүй'),
     playTitle: L('Puzzle Playground', 'Оньсогын талбай'),
-    playLead: L('Try MindMaze puzzles right here on your screen: some to play now, more on the way.', 'MindMaze-ийн оньсогыг яг энд, дэлгэцэн дээрээ туршаарай: заримыг нь одоо тоглож болно, бусад нь удахгүй.'),
-    whyEyebrow: L('What we serve', 'Бидний үйлчилдэг зүйл'),
-    whyA: L('MindMaze was founded to ignite curiosity, sharpen focus, and restore the joy of ', 'MindMaze нь хүүхдийн сониуч занг сэрээж, анхаарлыг нь хурцалж, '),
-    whyHi: L('hands-on play', 'гараараа тоглох баяр баясгаланг'),
-    whyB: L('. We bring educational value to young minds through cultural games that are slowly being forgotten.', ' сэргээх зорилгоор байгуулагдсан. Бид мартагдаж буй соёлын тоглоомуудаар дамжуулан бяцхан хүүхдүүдэд боловсролын үнэ цэнийг хүргэдэг.'),
+    playLead: L('Try MindMaze puzzles right here on your screen: some to play now, more on the way.', 'MindMaze-ийн оньсогыг дэлгэцэн дээрээ туршаарай: заримыг нь одоо тоглож болно, бусад нь удахгүй.'),
+    whyEyebrow: L('What we serve', 'Бидний зорилго'),
+    whyA: L('MindMaze was founded to ignite curiosity, sharpen focus, and restore the joy of ', 'MindMaze нь хүүхдийн сониуч занг сэрээж, анхаарлыг нь төвлөрүүлж, '),
+    whyHi: L('hands-on play', 'гараараа тоглохын баяр баясгаланг'),
+    whyB: L('. We bring educational value to young minds through cultural games that are slowly being forgotten.', ' эргүүлэн авчрах зорилгоор байгуулагдсан. Мартагдаж буй үндэсний тоглоомоор дамжуулан бид хүүхдүүдэд суралцахын үнэ цэнийг мэдрүүлдэг.'),
     storyTitle: L('Why we started', 'Бид яагаад эхэлсэн бэ'),
-    storyLead: L('MindMaze began with a simple worry: the wooden puzzles our grandparents solved beside the ger stove were disappearing, and with them a way of thinking that schools rarely teach.', 'MindMaze энгийн нэгэн санаа зовнилоос эхэлсэн: өвөө эмээ нарын маань гэрийн зуухны дэргэд тайлдаг байсан модон оньсого мартагдаж, түүнтэй хамт сургууль бараг заадаггүй сэтгэх арга ухаан ч алга болж байлаа.'),
-    storyQuote: L('Our grandparents taught us to think with our hands. We did not want that to end with our generation.', 'Өвөө эмээ маань биднийг гараараа сэтгэж сургасан. Энэ уламжлал манай үеэр тасрахыг бид хүсээгүй.'),
+    storyLead: L('MindMaze began with a simple worry: the wooden puzzles our grandparents solved beside the ger stove were disappearing, and with them a way of thinking that schools rarely teach.', 'MindMaze нэгэн энгийн санаа зовнилоос эхэлсэн: өвөө эмээ маань гэрийн зуухны дэргэд тайлдаг байсан модон оньсогууд алга болж, сургуульд бараг заадаггүй тэр сэтгэлгээ ч хамт мартагдаж байв.'),
+    storyQuote: L('Our grandparents taught us to think with our hands. We did not want that to end with our generation.', 'Өвөө эмээ маань биднийг гараараа сэтгэхийг сургасан. Энэ уламжлал манай үед тасрахыг бид хүсээгүй.'),
     storyQuoteBy: L('The MindMaze team', 'MindMaze баг'),
+    storyQuoteKicker: L('Why we began', 'Бид яагаад эхэлсэн бэ'),
+    storyQuoteLink: L('Our programs', 'Манай хөтөлбөрүүд'),
     impactTitle: L('Impact', 'Үр нөлөө'),
-    cardEyebrow: L('Mini projects by local students', 'Орон нутгийн сурагчдын төслүүд'),
-    openProject: L('Open project ↗', 'Төслийг нээх ↗'),
-    cardHint: L('Click the province to open the project ↗', 'Төслийг нээхийн тулд аймаг дээр дарна уу ↗'),
+    cardEyebrow: L('How far we’ve come', 'Бидний туулсан зам'),
+    openProject: L('Open project ↗', 'Төслийг үзэх ↗'),
+    cardHint: L('Hover a highlighted aimag to see its schools', 'Тодруулсан аймаг дээр хулганаа аваачиж сургуулиудыг харна уу'),
     programsEyebrow: L('Our programs', 'Хөтөлбөрүүд'),
-    programsLead: L('We bring traditional puzzles into school classrooms — and we are growing aimag by aimag.', 'Бид уламжлалт оньсон тоглоомыг сургуулийн ангид авчирч, аймаг аймгаар тэлж байна.'),
-    teamTitle: L('Meet the team', 'Манай хамт олон'),
-    membersLabel: L('Our team', 'Манай баг'),
-    teamLead: L('', 'Манай хамт олонтой танилцаарай.'),
+    programsLead: L('We bring traditional puzzles into school classrooms — and we are growing aimag by aimag.', 'Бид уламжлалт оньсогыг сургуулийн ангид авчирч, аймаг аймгаар тэлж байна.'),
+    teamTitle: L('Meet the team', 'Манай баг'),
+    membersLabel: L('Our team', 'Гишүүд'),
+    teamLead: L('', ''),
     progA: L('Our', 'Бидний'),
     progB: L('approach', 'арга барил'),
-    progLead: L('From educating young children to bridging the educational gap for teenagers, MindMaze serves every age through coding lessons and the freedom to build your own games and ideas. The goal stays the same: spark curiosity, unravel inspiration, and share the true merit of learning.', 'Бага насны хүүхдүүдийг сургахаас эхлээд өсвөр насныхны боловсролын зөрүүг нөхөх хүртэл MindMaze кодлолын хичээл болон өөрийн тоглоом, санаагаа бүтээх эрх чөлөөгөөр дамжуулан бүх насныханд үйлчилдэг. Зорилго маань хэвээрээ: сониуч занг асааж, урам зоригийг нээж, суралцахын жинхэнэ үнэ цэнийг хуваалцах.'),
-    involvedEyebrow: L('Get involved', 'Нэгдээрэй'),
+    progLead: L('From educating young children to bridging the educational gap for teenagers, MindMaze serves every age through coding lessons and the freedom to build your own games and ideas. The goal stays the same: spark curiosity, unravel inspiration, and share the true merit of learning.', 'Бага насны хүүхдийг сургахаас эхлээд өсвөр насныхны боловсролын зөрүүг нөхөх хүртэл MindMaze кодлолын хичээл, өөрийн тоглоом, санаагаа бүтээх боломжоор бүх насныханд хүрдэг. Зорилго маань нэг: сониуч занг асааж, урам зориг өгч, суралцахын жинхэнэ үнэ цэнийг хуваалцах.'),
+    involvedEyebrow: L('Get involved', 'Нэгдэх'),
     involvedA: L('Bring MindMaze', 'MindMaze-г'),
     involvedB: L('to you', 'танд хүргэе'),
     involvedWhere: L('Across Mongolia', 'Монгол даяар'),
-    involvedLead: L('We work with schools across Mongolia, student volunteers and organisations who care about how children learn.', 'Бид Монгол даяарх сургууль, сайн дурын оюутнууд болон хүүхдийн суралцахуйд анхаардаг байгууллагуудтай хамтран ажилладаг.'),
-    contactTitle: L('Contact', 'Холбоо барих'),
-    contactLead: L('Have a question, want to bring MindMaze to your school, or support our work? Write to us — we would love to hear from you.', 'Асуулт байна уу? MindMaze-г сургуульдаа авчрах эсвэл бидний ажлыг дэмжихийг хүсвэл бидэнд бичээрэй.'),
+    involvedLead: L('We work with schools across Mongolia, student volunteers and organisations who care about how children learn.', 'Бид Монгол даяарх сургууль, сайн дурын оюутнууд, хүүхдийн боловсролд санаа тавьдаг байгууллагуудтай хамтран ажилладаг.'),
+    contactTitle: L('Contact', 'Холбогдох'),
+    contactLead: L('Have a question, want to bring MindMaze to your school, or support our work? Write to us — we would love to hear from you.', 'Асуух зүйл байна уу, MindMaze-г сургуульдаа авчрах эсвэл бидний ажлыг дэмжих хүсэлтэй байна уу? Бидэнд бичээрэй — бид таны захидлыг хүлээж байна.'),
     email: L('Email', 'Имэйл'),
     phone: L('Phone', 'Утас'),
     name: L('Name', 'Нэр'),
     message: L('Message', 'Зурвас'),
-    send: L('Send message', 'Илгээх'),
-    footer: L('Mongolian heritage, one puzzle at a time.', 'hehehhe')
+    send: L('Send message', 'Зурвас илгээх'),
+    footer: L('Mongolian heritage, one puzzle at a time.', 'Монголын өв, оньсого бүрээр.')
   };
 
   // one link per section on this page, named like its heading
   const nav = [
     { href: '#top', label: L('Home', 'Нүүр') },
-    { href: '#why', label: L('about', 'Бидний үйлчилдэг зүйл') },
-    { href: '#story', label: L('Our story', 'Бидний түүх') },
-    { href: '#our-programs', label: L('approach', 'Хоёр арга') },
+    { href: '#why', label: L('about', 'Тухай') },
+    { href: '#story', label: L('Our story', 'Түүх') },
+    { href: '#our-programs', label: L('approach', 'Арга барил') },
     { href: '#impact', label: L('Impact', 'Үр нөлөө') },
-    { href: '#team', label: L('Team', 'Хамт олон') },
-    { href: '#involved', label: L('Get involved', 'Нэгдээрэй') },
+    { href: '#team', label: L('Team', 'Баг') },
+    { href: '#involved', label: L('Get involved', 'Нэгдэх') },
     { href: '#contact', label: L('Contact', 'Холбоо барих') }
   ];
   const vOnce = [
@@ -76,11 +78,11 @@ export function homeContent(lang: Lang) {
   const stats = [
     { num: '5', label: L('Aimags', 'Аймаг'), sq: '#E2574C' },
     { num: '12', label: L('Schools', 'Сургууль'), sq: '#F3EFE6' },
-    { num: '840+', label: L('Children reached', 'Хүүхэд'), sq: '#E2574C' }
+    { num: '840+', label: L('Children reached', 'Хамрагдсан хүүхэд'), sq: '#E2574C' }
   ];
   const programs = [
-    { n: '01', title: L('Classroom puzzle sessions', 'Ангийн оньсогын хичээл'), text: L('5 aimags · 12 schools · 5000+ children solving traditional puzzles together in class.', '5 аймаг · 12 сургууль · 5000+ хүүхэд ангидаа уламжлалт оньсого хамтдаа тайлж байна.'), hasSchools: false, schools: [] as string[] },
-    { n: '02', title: L('Our partner schools', 'Дараагийн хамтрагч сургуулиуд'), text: L('MindMaze puzzle sessions are coming to more schools in Ulaanbaatar, Uvurkhangai, Arkhangai, Khujirt, Kherlen and Erdenet.', 'MindMaze-ийн оньсогын хичээл Улаанбаатар, Өвөрхангай, Архангай, Хужирт, Хэрлэн, Эрдэнэт дэх олон шинэ сургуульд удахгүй хүрнэ.'), hasSchools: true, schools: [
+    { n: '01', title: L('Classroom puzzle sessions', 'Ангийн оньсогын хичээл'), text: L('5 aimags · 12 schools · 5000+ children solving traditional puzzles together in class.', '5 аймаг · 12 сургууль · 5000+ хүүхэд ангидаа уламжлалт оньсогыг хамтдаа тайлж байна.'), hasSchools: false, schools: [] as string[] },
+    { n: '02', title: L('Our partner schools', 'Хамтрагч сургуулиуд'), text: L('MindMaze puzzle sessions are coming to more schools in Ulaanbaatar, Uvurkhangai, Arkhangai, Khujirt, Kherlen and Erdenet.', 'MindMaze-ийн оньсогын хичээл удахгүй Улаанбаатар, Өвөрхангай, Архангай, Хужирт, Хэрлэн, Эрдэнэтийн олон сургуульд хүрнэ.'), hasSchools: true, schools: [
       L('21st Secondary School, Ulaanbaatar', 'Улаанбаатар хотын 21-р дунд сургууль'),
       L('24th School, Ulaanbaatar', 'Улаанбаатар хотын 24-р сургууль'),
       L('1st School, Uvurkhangai', 'Өвөрхангай аймгийн 1-р сургууль'),
@@ -119,31 +121,31 @@ export function homeContent(lang: Lang) {
     { img: '/media/ff719adf90f9d93ebc2158b853568787.jpg', w: '526px', alt: 'A full classroom raising hands during a session' },
     { img: '/media/1580bff8fbba99918bde3d5b236ec983.jpg', w: '453px', alt: 'Students at their desks working on puzzles' }
   ];
-  // the strip is 270px tall (a tenth less than the design's 300px); widths scale with it so photos keep their shape
-  const STRIP_H = 270;
+  // the strip is 380px tall; widths scale with it so photos keep their shape
+  const STRIP_H = 380;
   const atStrip = (p: Photo): Photo => ({ ...p, w: Math.round((parseInt(p.w, 10) * STRIP_H) / 340) + 'px' });
   const success = photos.concat(photos).map(atStrip);
   // Part 03 cards: gradient background + glow; puz = white puzzles art, code = code screenshot in an editor window
   const progCards = [
-    { puz: true, code: false, bg: 'linear-gradient(135deg, #4F0808 0%, #7E0E0E 55%, #A81A15 100%)', glow: 'radial-gradient(55% 75% at 88% 18%, rgba(255,150,120,0.30) 0%, rgba(255,150,120,0) 70%)', fg: '#FFFFFF', sub: 'rgba(255,255,255,0.80)', link: '#F5B9A8', more: '/puzzles', title: L('Traditional puzzle lessons', 'Уламжлалт оньсогын хичээл'), text: L('Hands-on sessions with interlocking wood, string-and-ring puzzles and puzzle locks. Students slow down, test ideas and finish what they start.', 'Модон түгжээ, утас цагирагтай оньсого, оньсон цоожоор гар ажиллагаатай хичээл. Сурагчид тайван бодож, санаагаа туршиж, эхэлснээ дуусгаж сурдаг.') },
-    { puz: false, code: true, bg: 'linear-gradient(135deg, #0D1A2B 0%, #15304A 58%, #1F4566 100%)', glow: 'radial-gradient(55% 75% at 88% 18%, rgba(132,178,226,0.30) 0%, rgba(132,178,226,0) 70%)', fg: '#FFFFFF', sub: 'rgba(255,255,255,0.74)', link: '#8FB4D8', more: '/coding', title: L('Coding classes', 'Кодлолын хичээл'), text: L('For kids who already live online, we turn screen time into making time: break a problem down, try, debug, repeat.', 'Онлайн орчинд өсөж буй хүүхдүүдэд дэлгэцийн цагийг бүтээх цаг болгоно: асуудлыг задлах, туршиж үзэх, алдаагаа засах, давтах.') }
+    { puz: true, code: false, bg: 'linear-gradient(135deg, #4F0808 0%, #7E0E0E 55%, #A81A15 100%)', glow: 'radial-gradient(55% 75% at 88% 18%, rgba(255,150,120,0.30) 0%, rgba(255,150,120,0) 70%)', fg: '#FFFFFF', sub: 'rgba(255,255,255,0.80)', link: '#F5B9A8', more: '/puzzles', title: L('Traditional puzzle lessons', 'Уламжлалт оньсогын хичээл'), text: L('Hands-on sessions with interlocking wood, string-and-ring puzzles and puzzle locks. Students slow down, test ideas and finish what they start.', 'Модон түгжээ, утас-цагираган оньсого, оньсон цоожтой дадлагын хичээл. Сурагчид яаралгүй бодож, санаагаа туршиж, эхэлсэн зүйлээ дуусгаж сурна.') },
+    { puz: false, code: true, bg: 'linear-gradient(135deg, #0D1A2B 0%, #15304A 58%, #1F4566 100%)', glow: 'radial-gradient(55% 75% at 88% 18%, rgba(132,178,226,0.30) 0%, rgba(132,178,226,0) 70%)', fg: '#FFFFFF', sub: 'rgba(255,255,255,0.74)', link: '#8FB4D8', more: '/coding', title: L('Coding classes', 'Кодлолын хичээл'), text: L('For kids who already live online, we turn screen time into making time: break a problem down, try, debug, repeat.', 'Онлайнд өсөж буй хүүхдүүдийн дэлгэцийн цагийг бүтээлийн цаг болгоно: асуудлыг задлах, турших, алдаагаа засах, давтах.') }
   ];
   // poster cards between the cover and Part 01 (sections/Play.tsx): play pages, one live and two still to come
   const playCards = [
-    { n: '01', art: 'burr', href: '/puzzles/hologram', title: L('Hologram Puzzle', 'Голограм оньсого'), word: L('hologram', 'голограм'), quote: L('“Pull a wooden burr apart in the air, with nothing but your hands.”', '“Модон оньсогыг агаарт, зөвхөн гараараа задлаарай.”') },
-    { n: '02', art: 'riddle', href: '', title: L('Riddles', 'Оньсого таавар'), word: L('riddles', 'таавар'), quote: L('“Every good riddle hides its answer in plain sight.”', '“Сайн таавар хариултаа нүдэн дээр нуудаг.”') },
+    { n: '01', art: 'burr', href: '/puzzles/hologram', title: L('Hologram Puzzle', 'Голограм оньсого'), word: L('hologram', 'голограм'), quote: L('“Pull a wooden burr apart in the air, with nothing but your hands.”', '“Модон оньсогыг агаарт, зөвхөн гараараа салгаарай.”') },
+    { n: '02', art: 'riddle', href: '', title: L('Riddles', 'Таавар'), word: L('riddles', 'таавар'), quote: L('“Every good riddle hides its answer in plain sight.”', '“Сайн таавар хариултаа яг нүдний өмнө нуудаг.”') },
     { n: '03', art: 'code', href: '', title: L('Code Puzzles', 'Кодын оньсого'), word: L('codes', 'код'), quote: L('“Crack the code, and the lock opens by itself.”', '“Кодыг тайлбал цоож өөрөө нээгдэнэ.”') },
   ];
   // the three steps of how MindMaze came to be (Part 02)
   const storyBeats = [
-    { sq: 'var(--hm-navy)', title: L('The spark', 'Эхлэл'), text: L('Many of us grew up untangling string puzzles and wooden locks at our grandparents’ homes. Years later, we realised how much patience and logic they had quietly taught us.', 'Бидний ихэнх нь өвөө эмээгийндээ утсан оньсого, модон түгжээ тайлж өссөн. Олон жилийн дараа тэд бидэнд хичнээн их тэвчээр, логикийг чимээгүйхэн зааж өгснийг ойлгосон.') },
-    { sq: '#8B0F0F', title: L('The gap', 'Орхигдсон зүйл'), text: L('When we visited classrooms, most children had never held a traditional puzzle. Screens filled their free time, and the old games were fading from everyday life.', 'Ангиудаар явахад ихэнх хүүхэд уламжлалт оньсого гартаа барьж үзээгүй байв. Чөлөөт цагийг нь дэлгэц эзэлж, эртний тоглоомууд өдөр тутмын амьдралаас алга болж байлаа.') },
-    { sq: 'var(--hm-navy)', title: L('Our answer', 'Бидний шийдэл'), text: L('So we started bringing puzzles back into lessons, and paired them with coding, so the same curiosity carries children from wood to screen.', 'Тиймээс бид оньсогыг хичээлд эргүүлэн авчирч, кодлолтой хослуулсан. Ингэснээр нэг л сониуч зан хүүхдийг модон тоглоомоос дэлгэц хүртэл хөтөлнө.') }
+    { sq: 'var(--hm-navy)', title: L('The spark', 'Эхлэл'), text: L('Many of us grew up untangling string puzzles and wooden locks at our grandparents’ homes. Years later, we realised how much patience and logic they had quietly taught us.', 'Бидний ихэнх нь өвөө эмээгийндээ утсан оньсого, модон түгжээ тайлж өссөн. Олон жилийн дараа тэдгээр нь бидэнд хичнээн их тэвчээр, логик чимээгүйхэн зааж өгснийг ойлгосон.') },
+    { sq: '#8B0F0F', title: L('The gap', 'Цоорхой'), text: L('When we visited classrooms, most children had never held a traditional puzzle. Screens filled their free time, and the old games were fading from everyday life.', 'Ангиудаар ороход ихэнх хүүхэд уламжлалт оньсого гартаа барьж үзээгүй байв. Чөлөөт цагийг нь дэлгэц эзэлж, эртний тоглоомууд өдөр тутмаас алга болж байлаа.') },
+    { sq: 'var(--hm-navy)', title: L('Our answer', 'Бидний шийдэл'), text: L('So we started bringing puzzles back into lessons, and paired them with coding, so the same curiosity carries children from wood to screen.', 'Тиймээс бид оньсогыг хичээлд эргүүлэн авчирч, кодлолтой хослуулсан. Ингэснээр нэг л сониуч зан хүүхдийг модноос дэлгэц хүртэл хөтөлнө.') }
   ];
   const involve = [
-    { title: L('Schools', 'Сургуулиуд'), text: L('Host a workshop or adapt puzzle lessons into your curriculum.', 'Сургалт зохион байгуулах эсвэл оньсогын хичээлийг сургалтын хөтөлбөртөө оруулаарай.'), points: [L('Workshops for any grade', 'Бүх ангид зориулсан сургалт'), L('Lesson plans for teachers', 'Багш нарт зориулсан хичээлийн төлөвлөгөө')], cta: L('Request a workshop', 'Сургалт захиалах'), sq: '#8B0F0F' },
-    { title: L('Students', 'Оюутнууд'), text: L('Start or join a university chapter and lead sessions in local schools.', 'Их сургуульдаа салбар байгуулж эсвэл нэгдэж, орон нутгийн сургуулиудад хичээл удирдаарай.'), points: [L('Training from our team', 'Манай багаас сургалт авна'), L('Volunteer experience', 'Сайн дурын туршлага')], cta: L('Join a chapter', 'Салбарт нэгдэх'), sq: 'var(--hm-navy)' },
-    { title: L('Partners', 'Түншүүд'), text: L('Help us reach more aimags with puzzles, computers and venues.', 'Оньсого, компьютер, байраар дэмжиж илүү олон аймагт хүрэхэд тусална уу.'), points: [L('Sponsor a school', 'Сургуулийг ивээн тэтгэх'), L('Donate puzzle kits', 'Оньсогын иж бүрдэл хандивлах')], cta: L('Partner with us', 'Хамтран ажиллах'), sq: '#8B0F0F' }
+    { title: L('Schools', 'Сургуулиуд'), text: L('Host a workshop or adapt puzzle lessons into your curriculum.', 'Сургалт зохион байгуулж, оньсогын хичээлийг хөтөлбөртөө оруулаарай.'), points: [L('Workshops for any grade', 'Бүх ангид зориулсан сургалт'), L('Lesson plans for teachers', 'Багш нарт зориулсан хичээлийн төлөвлөгөө')], cta: L('Request a workshop', 'Сургалт захиалах'), sq: '#8B0F0F' },
+    { title: L('Students', 'Оюутнууд'), text: L('Start or join a university chapter and lead sessions in local schools.', 'Их сургуульдаа салбар нээж, ойролцоох сургуулиудад хичээл заагаарай.'), points: [L('Training from our team', 'Манай багийн сургалт'), L('Volunteer experience', 'Сайн дурын туршлага')], cta: L('Join a chapter', 'Салбарт нэгдэх'), sq: 'var(--hm-navy)' },
+    { title: L('Partners', 'Түншүүд'), text: L('Help us reach more aimags with puzzles, computers and venues.', 'Оньсого, компьютер, байраар дэмжиж, илүү олон аймагт хүрэхэд туслаарай.'), points: [L('Sponsor a school', 'Сургуулийг ивээн тэтгэх'), L('Donate puzzle kits', 'Оньсогын иж бүрдэл хандивлах')], cta: L('Partner with us', 'Хамтран ажиллах'), sq: '#8B0F0F' }
   ];
   const person = (m: Person, i: number) => ({
     ...m,
@@ -156,16 +158,16 @@ export function homeContent(lang: Lang) {
     [
     { ini: 'АӨ', name: L('Anujin Ulziidelger', 'Анужин Өлзийдэлгэр'), role: L('Founder & President, Teacher', 'Үүсгэн байгуулагч, Ерөнхийлөгч, Багш'), img: '/media/anujin-teacher.jpg', poster: true },
     { ini: 'ЭГ', name: L('Erkhem Ganzorig', 'Эрхэм Ганзориг'), role: L('Chief Technology Officer, Teacher', 'Технологийн захирал, Багш'), img: '/media/erkhem-teacher.jpg', poster: true },
-    { ini: 'МЧ', name: L('Michid-Erdene Chadraabal', 'Мичид-Эрдэнэ Чадраабал'), role: L('Website Developer, Teacher', 'Вэб хөгжүүлэгч, Багш'), tag: L('Website Developer, Teacher', 'Вэб хөгжүүлэгч, Багш'), img: '/media/michid-erdene-teacher.jpg', poster: true },
+    { ini: 'МЧ', name: L('Michid-Erdene Chadraabal', 'Мичид-Эрдэнэ Чадраабал'), role: L('Website Developer, Teacher', 'Вэб хөгжүүлэгч, Багш'), tag: 'Website Developer, Teacher' /* English, like the labels printed on the other posters */, img: '/media/michid-erdene-teacher.jpg', poster: true },
     { ini: 'НО', name: L('Nomu-luun Olonbayar', 'Номуулун Олонбаяр'), role: L('Teacher', 'Багш'), img: '/media/nomuluun-olonbayar.jpg', poster: true }
   ] as Person[]
   ).map(person);
   const members = (
     [
-    { ini: 'ДУ', name: L('Dulguun Uuganbaatar', 'Дөлгөөн Ууганбаатар'), role: L('UW Chapter Leader, Teacher', 'Вашингтоны их сургуулийн салбарын ахлагч, Багш'), img: '/media/dulguun-teacher.jpg', poster: true },
+    { ini: 'ДУ', name: L('Dulguun Uuganbaatar', 'Дөлгөөн Ууганбаатар'), role: L('UW Chapter Leader, Teacher', 'UW салбарын ахлагч, Багш'), img: '/media/dulguun-teacher.jpg', poster: true },
     { ini: 'МБ', name: L('Munkhdalai Batbayar', 'Мөнхдалай Батбаяр'), role: L('School Administrator, Teacher', 'Сургуулийн администратор, Багш'), img: '/media/munkhdalai-teacher.jpg', poster: true },
     { ini: 'УГ', name: L('Undram Ganzorig', 'Ундрам Ганзориг'), role: L('School Administrator, Teacher', 'Сургуулийн администратор, Багш'), img: '/media/undram-teacher.jpg', poster: true },
-    { ini: 'ОН', name: L('Odbayar Nyambayar', 'Одбаяр Нямбаяр'), role: L('Website Developer, Teacher', 'Вэб хөгжүүлэгч, Багш'), tag: L('Website Developer, Teacher', 'Вэб хөгжүүлэгч, Багш'), img: '/media/odbayar-teacher.jpg', poster: true }
+    { ini: 'ОН', name: L('Odbayar Nyambayar', 'Одбаяр Нямбаяр'), role: L('Website Developer, Teacher', 'Вэб хөгжүүлэгч, Багш'), img: '/media/odbayar-nyambayar.png', poster: true }
   ] as Person[]
   ).map(person);
   // Sliding rows repeat the people until each half is wider than a big screen; repeats are hidden from screen readers.

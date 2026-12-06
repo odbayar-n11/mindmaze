@@ -11,21 +11,32 @@ export default function Story({ v }: { v: HomeVals }) {
         <p className="story-lead">{t.storyLead}</p>
       </div>
       <div className="story-row">
-        <blockquote className="story-quote">
-          <p>“{t.storyQuote}”</p>
-          <div className="story-by">— {t.storyQuoteBy}</div>
-        </blockquote>
+        {/* the three beats as a process flow: three white cards on one line, joined by arrows */}
         <ol className="story-beats">
           {storyBeats.map((sb, i) => (
-            <li key={i}>
-              <span aria-hidden="true" style={{ background: sb.sq }} />
-              <div>
-                <h3>{sb.title}</h3>
-                <p>{sb.text}</p>
-              </div>
+            <li key={i} className="beat-card" data-beat={i}>
+              <h3>{sb.title}</h3>
+              <p>{sb.text}</p>
             </li>
           ))}
         </ol>
+        {/* underneath: the quote as a testimonial card — quote marks on the left and who said it on the right
+            along the top, the quote, then a link on */}
+        <blockquote className="story-quote">
+          <div className="sq-top">
+            {/* a bold pair of opening quote marks */}
+            <svg className="sq-mark" viewBox="0 0 48 36" aria-hidden="true">
+              <path d="M0 36V22.5C0 9.6 6.4 2.2 19.2 0l1.9 5.2C14.6 7.3 11.4 11 11 16.6h9.4V36H0Zm26.9 0V22.5C26.9 9.6 33.3 2.2 46.1 0L48 5.2c-6.5 2.1-9.7 5.8-10.1 11.4h9.4V36H26.9Z" />
+            </svg>
+            <span className="sq-author">{t.storyQuoteBy}</span>
+          </div>
+          <p>“{t.storyQuote}”</p>
+          <footer className="sq-foot">
+            <a className="sq-link" href="#our-programs">
+              {t.storyQuoteLink} <span aria-hidden="true">→</span>
+            </a>
+          </footer>
+        </blockquote>
       </div>
       <div className="story-eye">
         <svg
@@ -157,3 +168,4 @@ export default function Story({ v }: { v: HomeVals }) {
     </section>
   );
 }
+

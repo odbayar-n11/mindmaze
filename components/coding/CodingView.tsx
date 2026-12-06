@@ -4,6 +4,7 @@ import WhyCoding from './sections/WhyCoding';
 import WhatWeTeach from './sections/WhatWeTeach';
 import HowWeTeach from './sections/HowWeTeach';
 import Formats from './sections/Formats';
+import Teachers from './sections/Teachers';
 import Projects from './sections/Projects';
 import Questions from './sections/Questions';
 import Apply from './sections/Apply';
@@ -19,6 +20,7 @@ export default function CodingView({ v }: { v: CodingVals }) {
       <WhatWeTeach v={v} />
       <HowWeTeach v={v} />
       <Formats v={v} />
+      <Teachers v={v} />
       <Projects v={v} />
       <Questions v={v} />
       <Apply v={v} />

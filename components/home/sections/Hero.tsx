@@ -14,7 +14,7 @@ export default function Hero({ v }: { v: HomeVals }) {
         setEn={setEn}
         setMn={setMn}
         loginHref="/login"
-        loginLabel="Log In"
+        loginLabel={isEn === 'true' ? 'Log In' : 'Нэвтрэх'}
       />
       <img
         className="hero-img"

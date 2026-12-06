@@ -1,4 +1,5 @@
 import type { HomeVals } from '../HomePage';
+import { requireLogin } from '@/lib/auth';
 
 export default function Contact({ v }: { v: HomeVals }) {
   const { t } = v;
@@ -8,7 +9,8 @@ export default function Contact({ v }: { v: HomeVals }) {
       style={{
         position: 'relative',
         background: 'var(--hm-bg)',
-        padding: 'clamp(64px, 7vw, 112px) max(clamp(24px, 5vw, 64px), calc((100% - 1360px) / 2))',
+        // less room underneath: the footer follows closely
+        padding: 'clamp(64px, 7vw, 112px) max(clamp(24px, 5vw, 64px), calc((100% - 1360px) / 2)) clamp(16px, 2vw, 28px)',
       }}
     >
       {/* in a card like "What we serve" (.why-card in home.css) */}
@@ -42,7 +44,7 @@ export default function Contact({ v }: { v: HomeVals }) {
             <h2
               style={{
                 margin: '32px 0 0',
-                fontFamily: "'Instrument Serif', Georgia, serif",
+                fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif",
                 fontWeight: '400',
                 fontSize: 'clamp(36px, 4vw, 56px)',
                 lineHeight: '1.05',
@@ -73,13 +75,13 @@ export default function Contact({ v }: { v: HomeVals }) {
               }}
             >
               <div>
-                <dt style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: '18px' }}>
+                <dt style={{ fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif", fontSize: '18px' }}>
                   {t.email}
                 </dt>
                 <dd style={{ margin: '6px 0 0', fontWeight: '500' }}>mindmaze.mongolia@gmail.com</dd>
               </div>
               <div>
-                <dt style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: '18px' }}>
+                <dt style={{ fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif", fontSize: '18px' }}>
                   {t.phone}
                 </dt>
                 <dd style={{ margin: '6px 0 0', fontWeight: '500' }}>
@@ -89,7 +91,7 @@ export default function Contact({ v }: { v: HomeVals }) {
                 </dd>
               </div>
               <div>
-                <dt style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: '18px' }}>
+                <dt style={{ fontFamily: "'Instrument Serif', 'Noto Serif', Georgia, serif", fontSize: '18px' }}>
                   Instagram
                 </dt>
                 <dd style={{ margin: '6px 0 0', fontWeight: '500' }}>
@@ -224,21 +226,12 @@ export default function Contact({ v }: { v: HomeVals }) {
               gap: '16px',
             }}
           >
+            {/* the same button as "Join a chapter" (home.css .inv-btn), a size larger */}
             <button
               type="button"
-              style={{
-                border: '0',
-                cursor: 'pointer',
-                minHeight: '48px',
-                background: '#072039',
-                color: '#FFFFFF',
-                fontFamily: 'inherit',
-                fontWeight: '600',
-                fontSize: '15px',
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                padding: '0 28px',
-              }}
+              className="inv-btn"
+              onClick={() => requireLogin('message', '/#contact')}
+              style={{ border: '0', cursor: 'pointer', fontFamily: 'inherit', minHeight: '54px', padding: '0 30px', fontSize: '19px', borderRadius: '12px' }}
             >
               {t.send}
             </button>
