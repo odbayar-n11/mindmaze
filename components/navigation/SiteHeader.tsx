@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import PinnedHeader from './PinnedHeader';
 import ThemeToggle from './ThemeToggle';
+import { clearSession, isLoggedIn } from '@/lib/auth';
 // kept out of app/globals.css: its last block is an unclosed media query, so rules added there don't apply
 import './navlinks.css';
 
@@ -149,6 +150,13 @@ export default function SiteHeader({
   const endRef = useRef<HTMLDivElement>(null);
   useFitLinks(navRef, startRef, endRef, links);
   const active = useActiveSection(links);
+  // read after mount so the server HTML and first client render match
+  const [loggedIn, setLoggedIn] = useState(false);
+  useEffect(() => setLoggedIn(isLoggedIn()), []);
+  const logOut = () => {
+    clearSession();
+    setLoggedIn(false);
+  };
   const on = { background: '#F3EFE6', color: '#0B1528' };
   const off = { background: 'transparent', color: '#F3EFE6' };
   const langBtn = {
@@ -220,6 +228,49 @@ export default function SiteHeader({
             МН
           </button>
         </div>
+        {loggedIn ? (
+        <button
+          type="button"
+          onClick={logOut}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            minHeight: '44px',
+            border: '0',
+            cursor: 'pointer',
+            background: '#E2574C',
+            color: '#FFFFFF',
+            fontFamily: 'inherit',
+            fontWeight: '600',
+            fontSize: '12px',
+            letterSpacing: '0.14em',
+            textTransform: 'uppercase',
+            padding: '0 22px',
+          }}
+        >
+          {isEn ? 'Log out' : 'Гарах'}
+        </button>
+        ) : (
+          <>
+        <a
+          href="/signup"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            minHeight: '44px',
+            background: 'transparent',
+            border: '1px solid rgba(243,239,230,0.6)',
+            color: '#F3EFE6',
+            textDecoration: 'none',
+            fontWeight: '600',
+            fontSize: '12px',
+            letterSpacing: '0.14em',
+            textTransform: 'uppercase',
+            padding: '0 22px',
+          }}
+        >
+          {isEn ? 'Sign up' : 'Бүртгүүлэх'}
+        </a>
         <a
           href={loginHref}
           style={{
@@ -238,6 +289,8 @@ export default function SiteHeader({
         >
           {loginLabel}
         </a>
+          </>
+        )}
       </div>
     </PinnedHeader>
   );

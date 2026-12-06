@@ -156,7 +156,7 @@ export function homeContent(lang: Lang) {
     [
     { ini: 'АӨ', name: L('Anujin Ulziidelger', 'Анужин Өлзийдэлгэр'), role: L('Founder & President, Teacher', 'Үүсгэн байгуулагч, Ерөнхийлөгч, Багш'), img: '/media/anujin-teacher.jpg', poster: true },
     { ini: 'ЭГ', name: L('Erkhem Ganzorig', 'Эрхэм Ганзориг'), role: L('Chief Technology Officer, Teacher', 'Технологийн захирал, Багш'), img: '/media/erkhem-teacher.jpg', poster: true },
-    { ini: 'МЧ', name: L('Michid-Erdene Chadraabal', 'Мичид-Эрдэнэ Чадраабал'), role: L('Teacher', 'Багш'), img: '/media/michid-erdene-teacher.jpg', poster: true },
+    { ini: 'МЧ', name: L('Michid-Erdene Chadraabal', 'Мичид-Эрдэнэ Чадраабал'), role: L('Website Developer, Teacher', 'Вэб хөгжүүлэгч, Багш'), tag: L('Website Developer, Teacher', 'Вэб хөгжүүлэгч, Багш'), img: '/media/michid-erdene-teacher.jpg', poster: true },
     { ini: 'НО', name: L('Nomu-luun Olonbayar', 'Номуулун Олонбаяр'), role: L('Teacher', 'Багш'), img: '/media/nomuluun-olonbayar.jpg', poster: true }
   ] as Person[]
   ).map(person);

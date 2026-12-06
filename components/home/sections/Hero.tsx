@@ -13,7 +13,7 @@ export default function Hero({ v }: { v: HomeVals }) {
         isEn={isEn === 'true'}
         setEn={setEn}
         setMn={setMn}
-        loginHref="#contact"
+        loginHref="/login"
         loginLabel="Log In"
       />
       <img

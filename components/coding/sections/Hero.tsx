@@ -12,7 +12,7 @@ export default function Hero({ v }: { v: CodingVals }) {
         isEn={isEn === 'true'}
         setEn={setEn}
         setMn={setMn}
-        loginHref="#apply"
+        loginHref="/login"
         loginLabel={t.login}
       />
 
