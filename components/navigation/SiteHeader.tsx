@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import PinnedHeader from './PinnedHeader';
 import ThemeToggle from './ThemeToggle';
 import { clearSession, isLoggedIn } from '@/lib/auth';
@@ -153,9 +154,12 @@ export default function SiteHeader({
   // read after mount so the server HTML and first client render match
   const [loggedIn, setLoggedIn] = useState(false);
   useEffect(() => setLoggedIn(isLoggedIn()), []);
+  const onHome = usePathname() === '/'; // the Profile button is shown on the homepage only
   const logOut = () => {
     clearSession();
     setLoggedIn(false);
+    // the profile shows account details: leave it once logged out
+    if (window.location.pathname === '/profile') window.location.href = '/';
   };
   const on = { background: '#F3EFE6', color: '#0B1528' };
   const off = { background: 'transparent', color: '#F3EFE6' };
@@ -220,6 +224,15 @@ export default function SiteHeader({
         ))}
       </nav>
       <div ref={endRef} className="site-header-end">
+        {loggedIn && onHome && (
+          // colours are in navlinks.css, so the icon turns dark with the rest of the bar once scrolled
+          <a href="/profile" className="header-profile" aria-label={isEn ? 'Profile' : 'Профайл'} title={isEn ? 'Profile' : 'Профайл'}>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+            </svg>
+          </a>
+        )}
         <div role="group" aria-label="Language" style={{ display: 'flex', border: '1px solid rgba(243,239,230,0.6)' }}>
           <button type="button" onClick={setEn} aria-pressed={isEn} style={{ ...langBtn, ...(isEn ? on : off) }}>
             EN
@@ -229,6 +242,7 @@ export default function SiteHeader({
           </button>
         </div>
         {loggedIn ? (
+          <>
         <button
           type="button"
           onClick={logOut}
@@ -250,6 +264,7 @@ export default function SiteHeader({
         >
           {isEn ? 'Log out' : 'Гарах'}
         </button>
+          </>
         ) : (
           <>
         <a

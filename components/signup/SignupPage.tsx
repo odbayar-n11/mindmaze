@@ -26,7 +26,7 @@ export default function SignupPage() {
     setLoading(true);
     try {
       saveSession(await signup({ username: form.username, email: form.email, password: form.password }));
-      window.location.href = next ?? '/'; // signed up and logged in: go to the site
+      window.location.href = next ?? '/profile'; // signed up and logged in: go to the redirect target, else the profile
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
       setLoading(false);

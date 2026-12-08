@@ -3,7 +3,7 @@
 // which is what .env.development does for anyone without the database password.
 const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
 
-export type AuthUser = { id: string; username: string; email: string };
+export type AuthUser = { id: string; username: string; email: string; phone?: string; linkedin?: string; photo?: string; activeDays?: string[] };
 export type AuthResponse = { message: string; token: string; user: AuthUser };
 
 async function post<T>(path: string, body: unknown): Promise<T> {
@@ -28,6 +28,60 @@ export const signup = (input: { username: string; email: string; password: strin
 
 export const login = (input: { email: string; password: string }) =>
   post<AuthResponse>('/api/auth/login', input);
+
+export const getToken = (): string | null => {
+  try {
+    return localStorage.getItem('mm_token');
+  } catch {
+    return null;
+  }
+};
+
+async function authed<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const token = getToken();
+  if (!token) throw new Error('Please log in again.');
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      ...init,
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(15000),
+    });
+  } catch {
+    throw new Error('Cannot reach the server. Please try again in a moment.');
+  }
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && path === '/api/auth/me') throw new Error('SESSION_EXPIRED');
+  if (!res.ok) throw new Error(data.message || 'Something went wrong');
+  return data as T;
+}
+
+export const getMe = () => authed<{ user: AuthUser }>('/api/auth/me');
+
+export const updateProfile = (input: {
+  username: string;
+  email: string;
+  phone: string;
+  linkedin: string;
+  currentPassword: string;
+}) =>
+  authed<{ user: AuthUser }>('/api/auth/profile', { method: 'POST', body: JSON.stringify(input) });
+
+export const updatePhoto = (photo: string) =>
+  authed<{ user: AuthUser }>('/api/auth/photo', { method: 'POST', body: JSON.stringify({ photo }) });
+
+/** 'YYYY-MM-DD' in the visitor's own time zone. */
+export const dayKey = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+/** Call when someone plays (hologram puzzle; riddles later): marks today on their profile's day streak. */
+export const recordPlay = () => {
+  if (!getToken()) return;
+  void authed('/api/auth/activity', { method: 'POST', body: JSON.stringify({ day: dayKey(new Date()) }) }).catch(() => {});
+};
+
+export const changePassword = (input: { currentPassword: string; newPassword: string }) =>
+  authed<{ message: string }>('/api/auth/change-password', { method: 'POST', body: JSON.stringify(input) });
 
 export const saveSession = (r: AuthResponse) => {
   try {

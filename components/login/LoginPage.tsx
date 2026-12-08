@@ -10,7 +10,7 @@ export default function LoginPage() {
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  // where to go once logged in: ?next= (set when an action like "Apply now" needed an account), else the homepage
+  // where to go once logged in: ?next= (set when an action like "Apply now" needed an account), else the profile
   const [next, setNext] = useState<string | null>(null);
   useEffect(() => setNext(safeNext(new URLSearchParams(window.location.search).get('next'))), []);
 
@@ -24,7 +24,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       saveSession(await login(form));
-      window.location.href = next ?? '/'; // logged in: go to the site
+      window.location.href = next ?? '/profile'; // logged in: go to the redirect target, else the profile
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
       setLoading(false);
