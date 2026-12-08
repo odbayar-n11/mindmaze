@@ -29,3 +29,29 @@
     transition: none;
   }
 }
+
+/* the user icon beside EN/МН (homepage, signed in): framed like the light/dark button (app/globals.css, .theme-toggle) */
+.site-header .header-profile {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(243, 239, 230, 0.6);
+  color: #f3efe6;
+}
+.site-header .header-profile:hover {
+  background: rgba(243, 239, 230, 0.12);
+}
+.site-header .header-profile:focus-visible {
+  outline: 3px solid #e2574c;
+  outline-offset: 2px;
+}
+[data-scroll-header][data-scrolled='true'] .header-profile {
+  color: #0b1528;
+  border-color: rgba(11, 21, 40, 0.45);
+}
+html[data-theme='dark'] [data-scroll-header][data-scrolled='true'] .header-profile {
+  color: #ffffff;
+  border-color: rgba(236, 231, 220, 0.5);
+}

@@ -16,10 +16,14 @@ export const signToken = (user: Pick<UserDoc, '_id'>) =>
     expiresIn: (process.env.JWT_EXPIRES_IN || '1d') as jwt.SignOptions['expiresIn'],
   });
 
-export const publicUser = (user: Pick<UserDoc, '_id' | 'username' | 'email'>) => ({
+export const publicUser = (user: Pick<UserDoc, '_id' | 'username' | 'email' | 'phone' | 'linkedin' | 'photo' | 'activeDays'>) => ({
   id: String(user._id),
   username: user.username,
   email: user.email,
+  phone: user.phone ?? '',
+  linkedin: user.linkedin ?? '',
+  photo: user.photo ?? '',
+  activeDays: [...(user.activeDays ?? [])],
 });
 
 /* ---------------------------------------------------------------- CORS
