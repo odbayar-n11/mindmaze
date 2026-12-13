@@ -8,3 +8,6 @@ next-env.d.ts
 # env files: secrets stay local (.env.development and .env.example are committed and hold no secrets)
 .env
 .env*.local
+
+# over GitHub's 100 MB file limit; kept locally only
+public/media/Pinecone_Academy_Intro.mov
