@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { TKey } from '@/lib/i18n';
 import { useInView } from '@/lib/useInView';
+import { prefersReducedMotion } from '@/lib/motion';
 import { useLang } from './LanguageProvider';
 import Rise from './Rise';
 
@@ -26,7 +27,7 @@ function CountUp({ end }: { end: number }) {
   const [value, setValue] = useState(end);
 
   useEffect(() => {
-    if (!inView || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!inView || prefersReducedMotion()) return;
     const t0 = performance.now();
     let raf = 0;
     const tick = (t: number) => {

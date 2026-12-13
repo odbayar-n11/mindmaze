@@ -96,12 +96,7 @@ html:has(.page-coding) {
   scroll-padding-top: calc(var(--site-nav-height, 65px) + 12px);
   scroll-behavior: smooth;
 }
-@media (prefers-reduced-motion: reduce) {
-  html:has(.page-home),
-  html:has(.page-coding) {
-    scroll-behavior: auto;
-  }
-}
+
 .page-home .hero {
   padding-top: var(--site-nav-height, 65px);
 }
@@ -280,9 +275,6 @@ html[data-theme='dark'] [data-scroll-header][data-scrolled='true'] .theme-toggle
   color: #ffffff;
   border-color: rgba(236, 231, 220, 0.5);
 }
-@media (prefers-reduced-motion: reduce) {
-  [data-scroll-header] { transition: none; }
-}
 
 /* Scroll pop-up (components/transition/ScrollReveal.tsx) */
 .sr {
@@ -300,14 +292,6 @@ html[data-theme='dark'] [data-scroll-header][data-scrolled='true'] .theme-toggle
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sr {
-    opacity: 1;
-  }
-  .sr-in {
-    animation: none;
   }
 }
 

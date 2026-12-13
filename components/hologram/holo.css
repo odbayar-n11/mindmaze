@@ -406,11 +406,6 @@
     font-size: 18px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .holo-solved {
-    animation: none;
-  }
-}
 
 /* the level picker, styled like the buttons */
 .holo-level select {
@@ -491,9 +486,6 @@
 }
 @keyframes holo-spin {
   to { rotate: 360deg; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .holo-pill[data-spin] .holo-ico { animation: none; }
 }
 
 /* the stats, the top-right buttons and the bottom buttons are all quiet grey; colour is kept for the hint */

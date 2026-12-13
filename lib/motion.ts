@@ -1,11 +1,12 @@
 /** Small animation helpers shared by the pages. */
 
+/**
+ * Whether to hold animations still. Always false: the site plays its animations for every visitor, even when
+ * the computer's "Reduce motion" accessibility setting is on (the owner's choice). Every animation asks here,
+ * so to respect that setting again, return window.matchMedia('(prefers-reduced-motion: reduce)').matches.
+ */
 export function prefersReducedMotion(): boolean {
-  try {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  } catch {
-    return false;
-  }
+  return false;
 }
 
 /**

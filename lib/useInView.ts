@@ -1,5 +1,6 @@
 'use client';
 
+import { prefersReducedMotion } from './motion';
 import { useEffect, useRef, useState, type RefObject } from 'react';
 
 type Options = { rootMargin?: string; threshold?: number };
@@ -38,15 +39,7 @@ export function useInView<T extends Element>({ rootMargin = '0px', threshold = 0
   return [ref, inView];
 }
 
-/** Reads `prefers-reduced-motion` once on the client (false during server rendering). */
+/** Whether to hold animations still: always false, see prefersReducedMotion in lib/motion.ts. */
 export function useReducedMotion(): boolean {
-  const [reduce, setReduce] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduce(mq.matches);
-    const on = () => setReduce(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-  return reduce;
+  return prefersReducedMotion();
 }

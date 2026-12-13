@@ -24,8 +24,4 @@
   opacity: 1;
   transform: scaleX(1);
 }
-@media (prefers-reduced-motion: reduce) {
-  .site-header .navlink::after {
-    transition: none;
-  }
-}
+

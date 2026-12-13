@@ -283,7 +283,7 @@ html[data-theme='light'] body:has(.page-coding) {
     box-shadow: 0 28px 64px var(--c-shadow-2);
   }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) {
   .page-coding .why-card:hover {
     transform: translateY(calc(var(--rest) - 8px));
   }
@@ -1306,13 +1306,7 @@ html[data-theme='light'] body:has(.page-coding) {
   pointer-events: none;
   transform: translateX(calc(var(--p, 0) * (var(--dot) + var(--gap))));
 }
-@media (prefers-reduced-motion: reduce) {
-  .page-coding .reel-title.is-in,
-  .page-coding .reel-title.is-out {
-    animation-duration: 0.01s;
-    animation-delay: 0s;
-  }
-}
+
 /* too narrow for the title beside the button: title and controls stack underneath the film */
 @media (max-width: 1100px) {
   .page-coding .reel-stage {

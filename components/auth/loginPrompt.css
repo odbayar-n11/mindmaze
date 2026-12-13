@@ -36,11 +36,7 @@ html[data-theme='dark'] .login-prompt {
     transform: translateY(10px) scale(0.98);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .login-prompt[open] {
-    animation: none;
-  }
-}
+
 .login-prompt .lp-card {
   padding: 30px 28px 22px;
   text-align: center;

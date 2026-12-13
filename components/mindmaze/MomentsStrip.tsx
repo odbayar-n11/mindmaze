@@ -3,6 +3,7 @@
 import { getImageProps } from 'next/image';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import type { TKey } from '@/lib/i18n';
+import { prefersReducedMotion } from '@/lib/motion';
 import { useLang } from './LanguageProvider';
 import Rise from './Rise';
 
@@ -42,7 +43,7 @@ export default function MomentsStrip() {
     const ul = stage.current;
     if (!ul) return;
     const items = Array.from(ul.children) as HTMLElement[];
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = prefersReducedMotion();
     let raf = 0;
     let last = 0;
     let offset = 0;

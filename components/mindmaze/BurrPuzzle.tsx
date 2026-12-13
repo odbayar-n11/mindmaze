@@ -4,6 +4,7 @@ import { useEffect, useRef, type RefObject } from 'react';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { holdReveal, whenRevealed } from '@/lib/pageReady';
+import { prefersReducedMotion } from '@/lib/motion';
 
 type Props = {
   /** the hero's `.slot`: the puzzle is drawn over it and dragging it turns the puzzle */
@@ -110,7 +111,7 @@ export default function BurrPuzzle({ slotRef, sectionRef, onSupport }: Props) {
     }
     support.current(true);
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = prefersReducedMotion();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;

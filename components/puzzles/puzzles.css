@@ -759,11 +759,7 @@ body:has(.page-puzzles) {
     transform: rotate(1.4deg) translateY(-1.5px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .page-puzzles .edu-fig .fig-head {
-    animation: none;
-  }
-}
+
 .page-puzzles .edu-fig .fig-l {
   position: absolute;
   inset: 0;
@@ -997,11 +993,6 @@ body:has(.page-puzzles) {
 @media (max-width: 520px) {
   .page-puzzles .learn {
     grid-template-columns: 1fr;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html:has(.page-puzzles) {
-    scroll-behavior: auto;
   }
 }
 

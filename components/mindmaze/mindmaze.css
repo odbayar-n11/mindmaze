@@ -35,11 +35,7 @@ html:has(.mm) {
   /* no background here: the body's must propagate to the canvas, or it would paint over
      the pattern and the pinned hero (both use negative z-index, as in the prototype) */
 }
-@media (prefers-reduced-motion: reduce) {
-  html:has(.mm) {
-    scroll-behavior: auto;
-  }
-}
+
 body:has(.mm) {
   margin: 0;
   background: #0d1324;
@@ -971,12 +967,7 @@ html[data-theme='light'] .mm .khee::before {
   transform: translateY(70px) scale(0.94);
   opacity: 0.35;
 }
-@media (prefers-reduced-motion: reduce) {
-  .mm.js .edu-body > .rise:not(.in) {
-    transform: none;
-    opacity: 1;
-  }
-}
+
 .mm .glance {
   width: 100%;
   border-collapse: collapse;
@@ -1132,11 +1123,6 @@ html[data-theme='light'] .mm .khee::before {
 }
 .mm .rise {
   transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .mm.js .rise:not(.in) {
-    transform: none;
-  }
 }
 
 /* header in the hero style (same as the homepage and /coding): solid navy, serif caps, small icon + lettering logo */
@@ -1698,11 +1684,7 @@ html .mm.mm .school figcaption span {
 html .mm.mm figure.school:hover {
   animation: mm-sway 1.4s ease-in-out;
 }
-@media (prefers-reduced-motion: reduce) {
-  html .mm.mm figure.school:hover {
-    animation: none;
-  }
-}
+
 /* one column (phones, small tablets): no wire, the cards stand straight */
 @media (max-width: 860px) {
   html .mm.mm .schools {
@@ -1815,11 +1797,6 @@ html .mm.mm .ticket-stub small {
   font-size: clamp(9px, 1.3vh, 11px);
   font-style: italic;
   opacity: 0.7;
-}
-@media (prefers-reduced-motion: reduce) {
-  html .mm.mm .next-schools li {
-    transition: none;
-  }
 }
 
 /* light mode: no white halo or patch behind the text over the dunes background (the navy versions
@@ -2002,11 +1979,6 @@ html .mm.mm #edu .impact-card .stats span {
 .mm .mm-header .links a.active::after {
   opacity: 1;
   transform: scaleX(1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .mm .mm-header .links a::after {
-    transition: none;
-  }
 }
 
 /* Partner schools: more room above (away from the hanging school cards) and below (before the next section) */

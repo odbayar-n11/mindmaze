@@ -141,12 +141,7 @@ html[data-theme='dark'] .page-home .map-img {
 .page-home .card.tm:hover .zoom {
   transform: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .page-home .tm,
-  .page-home .tm > div:first-child {
-    transition: none;
-  }
-}
+
 .page-home .pill {
   transition:
     background 0.2s ease,
@@ -864,16 +859,7 @@ html[data-theme='dark'] .page-home .beat-card p {
 .page-home .pcard:hover .pc-code {
   transform: perspective(1100px) rotateY(-9deg) rotateX(4deg) translateY(-4px);
 }
-@media (prefers-reduced-motion: reduce) {
-  .page-home .pcard,
-  .page-home .pc-more svg,
-  .page-home .pc-art {
-    transition: none;
-  }
-  .page-home .pcard:hover {
-    transform: none;
-  }
-}
+
 @media (max-width: 760px) {
   .page-home .pcard {
     padding-bottom: 150px;
@@ -1279,16 +1265,6 @@ html[data-theme='dark'] .page-home .play-card {
   line-height: 1;
   letter-spacing: -0.03em;
 }
-@media (prefers-reduced-motion: reduce) {
-  .page-home .play-card,
-  .page-home .pl-art {
-    transition: none;
-  }
-  .page-home a.play-card:hover,
-  .page-home a.play-card:hover .pl-art {
-    transform: none;
-  }
-}
 
 /* coming-soon posters look switched off: flat grey paper with a dashed edge and no shadow, the number, drawing
    and words faded to grey, and the label a quiet outlined tag instead of a blue button */
@@ -1385,11 +1361,6 @@ html[data-theme='dark'] .page-home .play-card.is-soon {
   100% {
     transform: scale(4.2);
     opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .page-home .school-radar {
-    display: none;
   }
 }
 

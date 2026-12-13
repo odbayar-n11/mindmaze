@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { CodingVals } from '../CodingPage';
+import { prefersReducedMotion } from '@/lib/motion';
 
 /**
  * How we teach: five steps along a dotted line. When the row scrolls into view the steps play in
@@ -17,7 +18,7 @@ export default function HowWeTeach({ v }: { v: CodingVals }) {
   useEffect(() => {
     const el = list.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersReducedMotion()) return;
     setArmed(true);
     const io = new IntersectionObserver(
       (entries) => {
