@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { recordPlay } from '@/lib/auth';
 import { getLang, pick } from '@/lib/lang';
 import { BONES, HandSet, loadTracker, releaseTracker, type Tracker } from './hands';
 import { HoloBurrScene, type HudState, type Pointer } from './holoScene';
@@ -164,7 +165,10 @@ export default function HoloBurr() {
 
       // timer: from the first grab until solved
       const s = holo.hud;
-      if (started.current === null && (s.carrying || s.moves > 0)) started.current = now;
+      if (started.current === null && (s.carrying || s.moves > 0)) {
+        started.current = now;
+        recordPlay();
+      }
       if (s.solved && finished.current === null && started.current !== null) finished.current = now;
       if (!s.solved) finished.current = null;
       if (now - hudTick > 100) {
