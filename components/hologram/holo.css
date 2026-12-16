@@ -112,6 +112,11 @@
 .holo-gl:active {
   cursor: grabbing;
 }
+/* playing with the camera: the hands are the pointers, so the mouse cursor is hidden over the puzzle
+   (it still shows over the buttons) */
+.holo[data-mode='camera'] .holo-gl {
+  cursor: none;
+}
 .holo-hands {
   pointer-events: none;
 }

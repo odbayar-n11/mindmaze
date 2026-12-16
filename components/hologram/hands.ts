@@ -3,14 +3,19 @@
  * camera picture never leaves the device). Turns the 21 landmarks of up to two hands into
  * "pointers" on the screen: where the thumb and index fingertips meet, and whether they pinch.
  */
-import type { NormalizedLandmark } from '@mediapipe/tasks-vision';
+import type { Landmark, NormalizedLandmark } from '@mediapipe/tasks-vision';
 
 // pinned to the installed package version; the official hand model from Google
 const WASM = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.2/wasm';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 
+/** One frame's hands: `screen` are positions in the camera picture (0..1); `world` are the same 21 points in
+ *  metres around the hand's centre, true 3D, which is what tells a real pinch from fingers that only overlap
+ *  in the picture when the hand is turned. */
+export type Detection = { screen: NormalizedLandmark[][]; world: Landmark[][] };
+
 export type Tracker = {
-  detect: (video: HTMLVideoElement, now: number) => NormalizedLandmark[][];
+  detect: (video: HTMLVideoElement, now: number) => Detection;
   close: () => void;
 };
 
@@ -41,9 +46,10 @@ async function createTracker(): Promise<Tracker> {
       baseOptions: { modelAssetPath: MODEL, delegate },
       runningMode: 'VIDEO',
       numHands: 2,
-      minHandDetectionConfidence: 0.6,
-      minHandPresenceConfidence: 0.6,
-      minTrackingConfidence: 0.5,
+      // a little stricter than the defaults, so a half-seen hand isn't tracked (and doesn't flicker into a pinch)
+      minHandDetectionConfidence: 0.7,
+      minHandPresenceConfidence: 0.7,
+      minTrackingConfidence: 0.6,
     });
   let lm;
   try {
@@ -52,12 +58,13 @@ async function createTracker(): Promise<Tracker> {
     lm = await make('CPU');
   }
   let lastTime = -1;
-  let last: NormalizedLandmark[][] = [];
+  let last: Detection = { screen: [], world: [] };
   return {
     detect(video, now) {
       if (video.readyState < 2 || video.currentTime === lastTime) return last;
       lastTime = video.currentTime;
-      last = lm.detectForVideo(video, now).landmarks ?? [];
+      const r = lm.detectForVideo(video, now);
+      last = { screen: r.landmarks ?? [], world: r.worldLandmarks ?? [] };
       return last;
     },
     close: () => lm.close(),
@@ -84,7 +91,19 @@ export type Hand = {
   /** 0 = fingers apart, 1 = touching */
   closeness: number;
   seen: number;
+  /** thumb-to-index gap as a share of the palm's length, smoothed over a few frames */
+  gap: number;
+  /** frames in a row that looked like a pinch (a grab needs two, so a single bad frame can't grab) */
+  closeFrames: number;
 };
+
+// Pinch thresholds, in thumb-to-index distance over palm length (wrist to the middle finger's knuckle, about
+// 8-9 cm on a child's or an adult's hand alike), measured in 3D. Fingertips touching measure about 0.1-0.15;
+// a relaxed open hand 0.6 or more.
+const PINCH_ON = 0.24; // closer than this (for two frames) = pinching
+const PINCH_OFF = 0.34; // further than this = let go: close to PINCH_ON, so a half-open hand doesn't stay "held"
+
+const dist3 = (a: Landmark, b: Landmark) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
 /**
  * Keeps up to two hands across frames: new detections are matched to the nearest hand from the
@@ -95,11 +114,18 @@ export class HandSet {
   hands: Hand[] = [];
   private next = 0;
 
-  update(found: NormalizedLandmark[][], map: (x: number, y: number) => { x: number; y: number }, now: number) {
-    const fresh = found.map((lms) => {
+  update(found: Detection, map: (x: number, y: number) => { x: number; y: number }, now: number) {
+    const fresh = found.screen.map((lms, i) => {
       const pts = lms.map((p) => map(p.x, p.y));
-      const size = Math.hypot(pts[0].x - pts[9].x, pts[0].y - pts[9].y) || 1;
-      const gap = Math.hypot(pts[4].x - pts[8].x, pts[4].y - pts[8].y) / size;
+      const w = found.world[i];
+      let gap: number;
+      if (w && w.length >= 21) {
+        gap = dist3(w[4], w[8]) / (dist3(w[0], w[9]) || 1);
+      } else {
+        // no 3D points (shouldn't happen): fall back to the picture, which overstates closeness when turned
+        const size = Math.hypot(pts[0].x - pts[9].x, pts[0].y - pts[9].y) || 1;
+        gap = Math.hypot(pts[4].x - pts[8].x, pts[4].y - pts[8].y) / size;
+      }
       return { pts, gap, x: (pts[4].x + pts[8].x) / 2, y: (pts[4].y + pts[8].y) / 2 };
     });
     const used = new Set<Hand>();
@@ -115,7 +141,7 @@ export class HandSet {
         }
       }
       if (!best || bestD > 260) {
-        best = { id: `hand${this.next++}`, pts: f.pts, x: f.x, y: f.y, pinch: false, closeness: 0, seen: now };
+        best = { id: `hand${this.next++}`, pts: f.pts, x: f.x, y: f.y, pinch: false, closeness: 0, seen: now, gap: f.gap, closeFrames: 0 };
         this.hands.push(best);
       }
       used.add(best);
@@ -123,8 +149,18 @@ export class HandSet {
       best.x += (f.x - best.x) * k;
       best.y += (f.y - best.y) * k;
       best.pts = f.pts;
-      best.closeness = Math.max(0, Math.min(1, (0.6 - f.gap) / 0.45));
-      if (best.pinch ? f.gap > 0.48 : f.gap < 0.3) best.pinch = !best.pinch;
+      // light smoothing: one jittery frame can't flip the pinch, but opening the fingers still lets go at once
+      best.gap = f.gap > best.gap ? f.gap * 0.8 + best.gap * 0.2 : f.gap * 0.6 + best.gap * 0.4;
+      best.closeness = Math.max(0, Math.min(1, (0.55 - best.gap) / (0.55 - PINCH_ON)));
+      if (best.pinch) {
+        if (best.gap > PINCH_OFF) {
+          best.pinch = false;
+          best.closeFrames = 0;
+        }
+      } else {
+        best.closeFrames = best.gap < PINCH_ON ? best.closeFrames + 1 : 0;
+        if (best.closeFrames >= 2) best.pinch = true;
+      }
       best.seen = now;
     }
     // a hand that has been out of sight for a moment is let go

@@ -211,6 +211,7 @@ export default function HoloBurr() {
       const v = video.current!;
       v.srcObject = media;
       await v.play();
+      mouse.current = null; // from here on only the hands move the puzzle
       setMode('camera'); // show the picture right away; the hands join in once the model is ready
       setTrackerReady(false);
       tracker.current = await pending;
@@ -240,13 +241,12 @@ export default function HoloBurr() {
     clearClock();
   };
 
-  // the mouse (or a finger on a touch screen) works as one hand: press = pinch
+  // the mouse (or a finger on a touch screen) works as one hand: press = pinch. While the camera is on, the
+  // hands are the only pointers: a mouse resting on the puzzle would otherwise grab or turn it mid-pinch.
   const onPointer = (e: React.PointerEvent, pinch?: boolean) => {
-    if (mode === 'intro' || mode === 'loading') return;
-    if (e.pointerType === 'mouse' || mode === 'mouse') {
-      const down = pinch ?? mouse.current?.pinch ?? false;
-      mouse.current = { id: 'mouse', x: e.clientX, y: e.clientY, pinch: down };
-    }
+    if (mode !== 'mouse') return;
+    const down = pinch ?? mouse.current?.pinch ?? false;
+    mouse.current = { id: 'mouse', x: e.clientX, y: e.clientY, pinch: down };
   };
 
   // the hint's colour and icon follow what is happening (pill tones in holo.css)
@@ -308,7 +308,9 @@ export default function HoloBurr() {
         onPointerLeave={(e) => {
           if (e.pointerType === 'mouse' && !mouse.current?.pinch) mouse.current = null;
         }}
-        onWheel={(e) => scene.current?.zoomBy(e.deltaY > 0 ? 0.93 : 1.07)}
+        onWheel={(e) => {
+          if (mode === 'mouse') scene.current?.zoomBy(e.deltaY > 0 ? 0.93 : 1.07);
+        }}
       />
       <canvas ref={overlay} className="holo-hands" aria-hidden="true" />
       <div className="holo-scan" aria-hidden="true" />

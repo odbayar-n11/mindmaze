@@ -72,30 +72,6 @@ export default function Story({ v }: { v: HomeVals }) {
               />
             </filter>
           </defs>
-          <g fill="none" stroke="#072039" strokeLinecap="round" filter="url(#eye-ink)">
-            <path d="M70,310 Q500,-100 930,310" strokeWidth="1.60" opacity="0.55" />
-            <path d="M64,304 Q500,-116 936,304" strokeWidth="1.50" opacity="0.50" />
-            <path d="M58,298 Q500,-132 942,298" strokeWidth="1.40" opacity="0.45" />
-            <path d="M52,293 Q500,-148 948,293" strokeWidth="1.30" opacity="0.40" />
-            <path d="M46,287 Q500,-164 954,287" strokeWidth="1.20" opacity="0.35" />
-            <path d="M40,282 Q500,-180 960,282" strokeWidth="1.10" opacity="0.30" />
-            <path d="M34,276 Q500,-196 966,276" strokeWidth="1.00" opacity="0.25" />
-            <path d="M28,270 Q500,-212 972,270" strokeWidth="0.90" opacity="0.20" />
-            <path d="M22,265 Q500,-228 978,265" strokeWidth="0.80" opacity="0.15" />
-            <path d="M110,326 Q500,614 890,326" strokeWidth="1.40" opacity="0.45" />
-            <path d="M120,329 Q500,629 880,329" strokeWidth="1.28" opacity="0.39" />
-            <path d="M130,332 Q500,644 870,332" strokeWidth="1.16" opacity="0.33" />
-            <path d="M140,335 Q500,659 860,335" strokeWidth="1.04" opacity="0.27" />
-            <path d="M150,338 Q500,674 850,338" strokeWidth="0.92" opacity="0.21" />
-            <path d="M160,341 Q500,689 840,341" strokeWidth="0.80" opacity="0.15" />
-            <path d="M70,300 l-22,-6" strokeWidth="1.2" opacity="0.5" />
-            <path d="M66,306 l-24,-3" strokeWidth="1.2" opacity="0.5" />
-            <path d="M62,312 l-26,0" strokeWidth="1.2" opacity="0.5" />
-            <path d="M58,318 l-28,3" strokeWidth="1.2" opacity="0.5" />
-            <path d="M54,324 l-30,6" strokeWidth="1.2" opacity="0.5" />
-            <path d="M50,330 l-32,9" strokeWidth="1.2" opacity="0.5" />
-            <path d="M46,336 l-34,12" strokeWidth="1.2" opacity="0.5" />
-          </g>
           <g clipPath="url(#eye-open)">
             <g data-eye="draw">
               <rect x="60" y="0" width="880" height="640" fill="#F5F6F8" />
