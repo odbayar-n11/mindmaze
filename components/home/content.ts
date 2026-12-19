@@ -62,6 +62,7 @@ export function homeContent(lang: Lang) {
     { href: '#story', label: L('Our story', 'Түүх') },
     { href: '#our-programs', label: L('approach', 'Арга барил') },
     { href: '#impact', label: L('Impact', 'Үр нөлөө') },
+    { href: '/research', label: L('Research', 'Судалгаа') },
     { href: '#team', label: L('Team', 'Баг') },
     { href: '#involved', label: L('Get involved', 'Нэгдэх') },
     { href: '#contact', label: L('Contact', 'Холбоо барих') }
