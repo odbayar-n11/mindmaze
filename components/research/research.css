@@ -81,17 +81,22 @@ html[data-theme='dark'] body:has(.page-research) {
 
 /* hero */
 .page-research .rs-hero {
+  /* exactly one screen: viewport minus navbar and main's top padding */
+  min-height: calc(100svh - var(--site-nav-height, 65px) - clamp(32px, 5vw, 64px) * 2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   padding-bottom: clamp(32px, 5vw, 56px);
 }
 .page-research .rs-hero h1 {
   max-width: none;
-  font-size: clamp(40px, 6.4vw, 88px);
+  font-size: clamp(36px, min(7vw, 12vh), 96px);
   line-height: 1.04;
 }
 .page-research .rs-subtitle {
   max-width: 44ch;
   margin: 20px 0 0;
-  font-size: clamp(20px, 2vw, 26px);
+  font-size: clamp(22px, 2.6vw, 34px);
   line-height: 1.35;
   color: var(--hm-muted);
 }
